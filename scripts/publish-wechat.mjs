@@ -614,8 +614,11 @@ async function main() {
   const examCover = path.join(SITE_DIR, 'public', 'images', 'gesp_exam_default_cover.png');
   const fixedUniversalCover = path.join(SITE_DIR, 'public', 'images', 'gesp_csp_default_cover.png');
   const dedicatedCover = path.join(SITE_DIR, 'public', 'images', 'covers', `${slug}.png`);
+  const explicitCover = data.cover
+    ? (path.isAbsolute(data.cover) ? data.cover : path.join(SITE_DIR, 'public', 'images', data.cover))
+    : null;
 
-  const coverCandidates = isKnowledge ? [
+  const baseCandidates = isKnowledge ? [
     knowledgeCover,
     fixedUniversalCover,
     examCover,
@@ -642,6 +645,7 @@ async function main() {
     cspExamCover,
     dedicatedCover,
   ])));
+  const coverCandidates = explicitCover ? [explicitCover, ...baseCandidates] : baseCandidates;
 
   for (const candidate of coverCandidates) {
     if (fs.existsSync(candidate)) {
@@ -681,7 +685,7 @@ async function main() {
 
   // 4. Create Draft via WeChat Official API
   console.log(`[WeChat] Submitting article to WeChat Drafts...`);
-  const postUrl = `${SITE_URL}/${slug}/`;
+  const postUrl = data.source_url || `${SITE_URL}/${slug}/`;
 
   const draftPayload = {
     articles: [
