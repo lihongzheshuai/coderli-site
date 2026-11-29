@@ -322,6 +322,185 @@ async function resolveAndUploadImage(token, src) {
 // 3. Format Markdown into WeChat Rich HTML (mdnice Compatible Code & Lists)
 // ---------------------------------------------------------------------------
 
+/**
+ * WeChat's ProseMirror editor and mobile client break <ul>/<ol> lists when
+ * multi-<section> code/sample cards are nested inside <li>.
+ * Hoist any <pre><code>...</code></pre> out of <li> to top-level while
+ * preserving surrounding list items and <ol start="N"> numbering.
+ */
+function hoistCodeBlocksFromLists(html) {
+  if (!html.includes('<pre><code')) return html;
+
+  function processSegment(segment) {
+    if (!segment.includes('<pre><code')) return segment;
+
+    const listTagRe = /<(\/)?(ul|ol)(\b[^>]*)>/gi;
+    let out = '';
+    let pos = 0;
+    const len = segment.length;
+
+    while (pos < len) {
+      listTagRe.lastIndex = pos;
+      const openMatch = listTagRe.exec(segment);
+      if (!openMatch) {
+        out += segment.slice(pos);
+        break;
+      }
+      if (openMatch[1]) {
+        // Unexpected closing tag; emit verbatim
+        out += segment.slice(pos, openMatch.index + openMatch[0].length);
+        pos = openMatch.index + openMatch[0].length;
+        continue;
+      }
+
+      const listTag = openMatch[2].toLowerCase();
+      const openAttrs = openMatch[3] || '';
+      const listStart = openMatch.index;
+      const innerStart = openMatch.index + openMatch[0].length;
+
+      // Find matching closing </ul> or </ol> tracking depth of same/any list tags
+      let depth = 1;
+      let scanPos = innerStart;
+      let listEnd = -1;
+      let closeEnd = -1;
+      while (depth > 0) {
+        listTagRe.lastIndex = scanPos;
+        const m = listTagRe.exec(segment);
+        if (!m) break;
+        if (m[1]) depth--;
+        else depth++;
+        scanPos = m.index + m[0].length;
+        if (depth === 0) {
+          listEnd = m.index;
+          closeEnd = scanPos;
+        }
+      }
+
+      if (listEnd === -1) {
+        out += segment.slice(pos);
+        break;
+      }
+
+      out += segment.slice(pos, listStart);
+      const inner = segment.slice(innerStart, listEnd);
+      pos = closeEnd;
+
+      if (!inner.includes('<pre><code')) {
+        out += `<${listTag}${openAttrs}>${inner}</${listTag}>`;
+        continue;
+      }
+
+      // Extract direct child <li>...</li> elements
+      const liRe = /<(\/)?li(\b[^>]*)>/gi;
+      const items = [];
+      let liDepth = 0;
+      let curLiOpenEnd = -1;
+      let curLiAttrs = '';
+      let mLi;
+      while ((mLi = liRe.exec(inner)) !== null) {
+        if (!mLi[1]) {
+          if (liDepth === 0) {
+            curLiAttrs = mLi[2] || '';
+            curLiOpenEnd = mLi.index + mLi[0].length;
+          }
+          liDepth++;
+        } else {
+          liDepth--;
+          if (liDepth === 0 && curLiOpenEnd !== -1) {
+            items.push({ attrs: curLiAttrs, body: inner.slice(curLiOpenEnd, mLi.index) });
+            curLiOpenEnd = -1;
+          }
+        }
+      }
+
+      if (items.length === 0) {
+        out += `<${listTag}${openAttrs}>${inner}</${listTag}>`;
+        continue;
+      }
+
+      // Determine starting number if <ol start="N">
+      const startMatch = openAttrs.match(/\bstart=["']?(\d+)["']?/i);
+      const baseStart = startMatch ? parseInt(startMatch[1], 10) : 1;
+      const cleanAttrs = openAttrs.replace(/\s*\bstart=["']?\d+["']?/i, '');
+
+      const makeOpenTag = (idx) => {
+        if (listTag === 'ol' && idx > 1) {
+          return `<ol${cleanAttrs} start="${idx}">`;
+        }
+        return `<${listTag}${cleanAttrs}>`;
+      };
+
+      let buffered = [];
+      let bufferStartNum = baseStart;
+      let curNum = baseStart;
+
+      const flushBuffer = () => {
+        if (buffered.length > 0) {
+          out += `${makeOpenTag(bufferStartNum)}${buffered.join('')}</${listTag}>`;
+          buffered = [];
+        }
+      };
+
+      const preSplitRe = /(<pre><code(?:\s+class="[^"]+")?>[\s\S]*?<\/code><\/pre>)/g;
+
+      for (const item of items) {
+        // First recursively process any nested lists inside this <li>
+        const processedBody = processSegment(item.body);
+
+        if (!processedBody.includes('<pre><code')) {
+          if (buffered.length === 0) bufferStartNum = curNum;
+          buffered.push(`<li${item.attrs}>${processedBody}</li>`);
+          curNum++;
+          continue;
+        }
+
+        const parts = processedBody.split(preSplitRe);
+        let emittedLeadLi = false;
+
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i];
+          if (!part || !part.trim()) continue;
+
+          if (/^<pre><code(?:\s+class="[^"]+")?>[\s\S]*?<\/code><\/pre>$/.test(part)) {
+            flushBuffer();
+            out += `\n${part}\n`;
+          } else if (!emittedLeadLi && i === 0) {
+            // Text before the first <pre> stays as the bullet label
+            let lead = part.trim();
+            // Unwrap single outer <p>...</p> for tight bullet label rendering
+            const singleP = lead.match(/^<p>([\s\S]*?)<\/p>$/);
+            if (singleP && !singleP[1].includes('<p>')) {
+              lead = singleP[1].trim();
+            }
+            if (lead) {
+              if (buffered.length === 0) bufferStartNum = curNum;
+              buffered.push(`<li${item.attrs}>${lead}</li>`);
+              emittedLeadLi = true;
+            }
+            flushBuffer();
+          } else {
+            // Trailing explanation after a hoisted code block
+            flushBuffer();
+            const tail = part.trim();
+            if (/^<(p|ul|ol|blockquote|table|section|div|h[1-6])\b/i.test(tail)) {
+              out += `\n${tail}\n`;
+            } else {
+              out += `\n<p>${tail}</p>\n`;
+            }
+          }
+        }
+        curNum++;
+      }
+
+      flushBuffer();
+    }
+
+    return out;
+  }
+
+  return processSegment(html);
+}
+
 async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
   let content = rawContent;
 
@@ -351,6 +530,10 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
 
   const file = await processor.process(content);
   let html = String(file);
+
+  // 3b. Hoist <pre><code> blocks out of <ul>/<ol>/<li> so WeChat's ProseMirror
+  // editor never breaks lists or strips dark code card styles when nested inside <li>.
+  html = hoistCodeBlocksFromLists(html);
 
   // 4. Transform Code Blocks using mdnice's Proven Architecture:
   // - Line-by-line syntax highlighting
@@ -396,12 +579,8 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
         return l.replace(/ /g, '&nbsp;');
       }).join('<br/>');
 
-      const sampleBox = `
-        <section style="margin: 4px 0 14px 0; padding: 8px 12px; background-color: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; text-align: left;">
-          <p style="margin: 0; padding: 0; font-family: Consolas, Monaco, 'Courier New', Courier, monospace; font-size: 13.5px; line-height: 1.55; color: #24292e; text-align: left; white-space: pre-wrap; word-break: break-all;">${cleanLines}</p>
-        </section>
-      `;
-      html = html.replace(fullMatch, sampleBox);
+      const sampleBox = `<section style="margin: 8px 0 14px 0; padding: 8px 12px; background-color: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; text-align: left;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, 'Courier New', Courier, monospace; font-size: 13.5px; line-height: 1.55; color: #24292e; text-align: left; white-space: pre-wrap; word-break: break-all;">${cleanLines}</p></section>`;
+      html = html.replace(fullMatch, () => sampleBox);
       continue;
     }
 
@@ -475,18 +654,9 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
 
     const codeBody = highlightedLines.join('<br/>');
 
-    const macCodeCard = `
-      <section style="margin: 18px 0; border-radius: 6px; overflow: hidden; background-color: #24292e; border: 1px solid #1b1f23; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
-        <section style="padding: 8px 14px; background-color: #1f2428; border-bottom: 1px solid #2f363d; text-align: left; line-height: 1.2;">
-          <p style="margin: 0; padding: 0; line-height: 1.2; text-align: left;"><span style="color: #ff5f56; font-size: 12px; margin-right: 6px;">●</span><span style="color: #ffbd2e; font-size: 12px; margin-right: 6px;">●</span><span style="color: #27c93f; font-size: 12px; margin-right: 10px;">●</span><span style="color: #8b949e; font-size: 11px; font-family: Consolas, Monaco, monospace; text-transform: uppercase; font-weight: 600;">${lang}</span></p>
-        </section>
-        <section style="margin: 0; padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; background-color: #24292e; text-align: left;">
-          <p style="margin: 0; padding: 0; font-family: Consolas, Monaco, 'Courier New', Courier, monospace; font-size: 12.5px; line-height: 1.65; color: #e1e4e8; background: transparent; border: none; text-align: left; white-space: pre-wrap; word-break: break-all;">${codeBody}</p>
-        </section>
-      </section>
-    `;
+    const macCodeCard = `<section style="margin: 14px 0 18px 0; border-radius: 6px; overflow: hidden; background-color: #24292e; border: 1px solid #1b1f23; box-shadow: 0 2px 6px rgba(0,0,0,0.12);"><section style="padding: 8px 14px; background-color: #1f2428; border-bottom: 1px solid #2f363d; text-align: left; line-height: 1.2;"><p style="margin: 0; padding: 0; line-height: 1.2; text-align: left;"><span style="color: #ff5f56; font-size: 12px; margin-right: 6px;">●</span><span style="color: #ffbd2e; font-size: 12px; margin-right: 6px;">●</span><span style="color: #27c93f; font-size: 12px; margin-right: 10px;">●</span><span style="color: #8b949e; font-size: 11px; font-family: Consolas, Monaco, monospace; text-transform: uppercase; font-weight: 600;">${lang}</span></p></section><section style="margin: 0; padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; background-color: #24292e; text-align: left;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, 'Courier New', Courier, monospace; font-size: 12.5px; line-height: 1.65; color: #e1e4e8; background: transparent; border: none; text-align: left; white-space: pre-wrap; word-break: break-all;">${codeBody}</p></section></section>`;
 
-    html = html.replace(fullMatch, macCodeCard);
+    html = html.replace(fullMatch, () => macCodeCard);
   }
 
   // 5. Transform Images: upload both local & remote images to WeChat CDN & Material Library
