@@ -692,6 +692,18 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
   // Use <section> instead of <blockquote> to avoid WeChat Web Editor's 300-character blockquote limit
   html = html.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, '<section style="border-left: 3.5px solid #0d9488; background-color: #f0fdfa; padding: 10px 14px; margin: 14px 0; color: #0f766e; font-size: 14px; border-radius: 0 4px 4px 0; line-height: 1.7;">$1</section>');
 
+  // 6b. WeChat external-link policy: WeChat articles do not allow clicking external <a> links
+  // in body text; all actionable URLs must live in "阅读原文" (content_source_url).
+  // Clean out dead external <a> tags & duplicate parenthesized raw URLs so mobile readers
+  // are never misled by unclickable links.
+  html = html.replace(/<a\s+[^>]*href=["']https?:\/\/[^"']+["'][^>]*>([\s\S]*?)<\/a>/gi, (_, text) => {
+    const cleanText = text.replace(/^(?:点击直达|点击查看|点击进入|点击访问)\s*/u, '');
+    return `<strong style="color: #0f766e;">${cleanText}</strong>`;
+  });
+  html = html.replace(/[（(]\s*(?:<code[^>]*>)?https?:\/\/[^\s<）)]+(?:<\/code>)?\s*[）)]/gi, '');
+  // Clean web-only "在网站阅读的同学也可直接点击..." parentheticals from WeChat output
+  html = html.replace(/[（(]在网站阅读的同学也可直接点击[^）)]*[）)]/gi, '');
+
   // 7. CRITICAL FIX: Eliminate phantom bullets in lists
   html = html.replace(/<ul([^>]*)>[\s\r\n]*/gi, '<ul$1 style="padding-left: 20px; margin: 10px 0; font-size: 14.5px; color: #334155; line-height: 1.75;">');
   html = html.replace(/[\s\r\n]*<\/ul>/gi, '</ul>');
@@ -718,16 +730,25 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
     </section>
   `;
 
-  // 9. Clean Footer Call-to-Action Card
-  const footerCard = `
-    <section style="margin-top: 32px; padding-top: 20px; border-top: 1px dashed #cbd5e1; text-align: center;">
-      <section style="margin-bottom: 18px; padding: 14px; background-color: #f8fafc; border-radius: 6px; border-left: 4px solid #0d9488; text-align: left;">
-        <p style="font-size: 13.5px; font-weight: bold; color: #0f766e; margin: 0 0 5px 0; line-height: 1.5;">📚 往期关联真题与系统化备考：</p>
-        <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">本站已收录超 900+ 篇计算机与算法专题。由于微信公众号不支持外部链接直接跳转，建议点击左下角<strong>「阅读原文」</strong>直达个人网站，即可使用全局检索（<code>Ctrl+K</code>）、在线复制代码与浏览完整知识库！</p>
-      </section>
-      ${metadata.qrcodeUrl ? `<p style="margin: 14px 0;"><img src="${metadata.qrcodeUrl}" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br><span style="font-size: 12px; color: #94a3b8;">长按关注「OneCoder」公众号</span></p>` : ''}
-    </section>
-  `;
+  // 9. Clean Footer Call-to-Action Card (explicit "阅读原文" guidance)
+  const hasCustomSource = Boolean(metadata.sourceUrl);
+  const rawSourceTitle = (metadata.sourceLabel || '').trim();
+  const sourceTitle = rawSourceTitle
+    ? (/^[《「【]/.test(rawSourceTitle) ? rawSourceTitle : `「${rawSourceTitle}」`)
+    : (hasCustomSource ? '「本文专属免登录在线自测 / 互动页面」' : '「OneCoder 个人网站完整网页版」');
+  const footerBox = hasCustomSource
+    ? `<section style="margin-bottom: 18px; padding: 15px 16px; background-color: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; text-align: left;">
+        <p style="font-size: 14.5px; font-weight: bold; color: #1e3a8a; margin: 0 0 6px 0; line-height: 1.5;">🎯 温馨提示：如何进入${sourceTitle}？</p>
+        <p style="font-size: 13.5px; color: #334155; margin: 0 0 8px 0; line-height: 1.65;">由于微信公众号正文不支持直接点击外部链接，本文配套的<strong>永久直达链接</strong>已统一放置在文章最底部的<strong>「阅读原文」</strong>中。</p>
+        <p style="font-size: 14px; font-weight: bold; color: #2563eb; margin: 0; line-height: 1.6;">↙️ 请直接滑至本文最底部，点击左下角蓝字「阅读原文」，1 秒免登录直达！</p>
+      </section>`
+    : `<section style="margin-bottom: 18px; padding: 14px 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; text-align: left;">
+        <p style="font-size: 14px; font-weight: bold; color: #0f766e; margin: 0 0 6px 0; line-height: 1.5;">📚 温馨提示：查看完整网页版与往期系统真题</p>
+        <p style="font-size: 13px; color: #475569; margin: 0 0 6px 0; line-height: 1.65;">由于微信公众号正文不支持外部链接直接跳转，本文网页版与全站 1000+ 篇信奥专题链接已统一放入<strong>「阅读原文」</strong>中。</p>
+        <p style="font-size: 13.5px; font-weight: bold; color: #0d9488; margin: 0; line-height: 1.5;">↙️ 请滑至文末点击左下角蓝字「阅读原文」，即可使用全局搜索（Ctrl+K）与一键复制代码！</p>
+      </section>`;
+
+  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${footerBox}${metadata.qrcodeUrl ? `<p style="margin: 14px 0;"><img src="${metadata.qrcodeUrl}" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #94a3b8;">长按关注「OneCoder」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
 
   return `
     <section style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
@@ -846,16 +867,19 @@ async function main() {
 
   // 3. Format Markdown into WeChat Rich HTML
   console.log(`[WeChat] Converting Markdown & LaTeX to MathJax SVG Rich Text...`);
+  const postUrl = data.source_url || `${SITE_URL}/${slug}/`;
   const wechatHtml = await formatMarkdownForWechat(content, token, {
     title: data.title || slug,
     author: data.author || 'OneCoder',
     categories: data.categories || [],
     qrcodeUrl,
+    sourceUrl: data.source_url || '',
+    sourceLabel: data.source_label || '',
+    postUrl,
   });
 
   // 4. Create Draft via WeChat Official API
   console.log(`[WeChat] Submitting article to WeChat Drafts...`);
-  const postUrl = data.source_url || `${SITE_URL}/${slug}/`;
 
   const draftPayload = {
     articles: [
