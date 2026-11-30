@@ -5,8 +5,139 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：DFS 深度优先搜索——为什么找路径方案必须 vis[x]=false 恢复现场，而连通块染色却不用？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-dfs-backtracking-pruning/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-dfs-backtracking-pruning/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>初学深度优先搜索（DFS）的同学几乎都会在同一个问题上反复栽跟头：写全排列、迷宫求路径方案数时，模板在递归之后郑重其事地写着一行 vis[x] = false；可转头做“水洼计数”“岛屿面积”这类连通块题目时，同样是网格四方向 DFS，代码里却死活不能写 vis[x] = fal...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>12月GESP考前必看：为什么思路全对却拿了超时/0分？看懂“数据范围”10秒选对写法，1到8级都能少丢30分！</title>
+      <link>https://www.coderli.com/gesp-2026-12-data-range-tle-mle-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-data-range-tle-mle-guide/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>很多孩子考完 GESP 走出考场信心满满：“两道编程题我都写出来了，样例全过！”结果一查成绩，第二题只拿了 30 分，评测结果清一色写着 TLE（时间超限）、MLE（内存超限） 或 RE（运行时错误）。 原因其实特别扎心：考场里真正筛掉一半考生的，往往不是“完全想不到解法”，而是...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>经验交流</category>
+      <category>C++</category>
+      <category>时间复杂度</category>
+      <category>防超时</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J/S 必背：哈夫曼树（WPL）秒算公式、前缀编码判定与格雷码（Gray Code）生成规律</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-huffman-tree-gray-code/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-huffman-tree-gray-code/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>在 GESP 六级认证与 CSP-J/S 初复赛的编码与树论专题里，哈夫曼树（Huffman Tree）与格雷码（Gray Code）是公认的“理解原理 10 秒出答案，死背套路必踩深坑”的双子星考点。考场上最常见的翻车现场有三类：算哈夫曼树带权路径长度（WPL）时，要么错把根节...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>距12月GESP开考不到1个月：这5段“看似全对”的C++代码，80%的孩子白丢20分！</title>
+      <link>https://www.coderli.com/gesp-2026-12-pre-exam-5-bug-challenge/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-pre-exam-5-bug-challenge/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>每次 GESP 认证出分，后台总能收到不少家长和同学的懊恼留言： “老师，编程题思路全对，样例也过了，怎么一提交就只有 30 分？” “差 4 分就能跳过这一级，结果两道单选题把输出算错了……” 离 2026 年 12 月 CCF GESP 认证开考 只剩不到一个月。真到了考场，...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>经验交流</category>
+      <category>C++</category>
+      <category>考前避坑</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：已知【前序+中序】能唯一还原二叉树，为什么【前序+后序】偏偏不行？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-tree-traversals-reconstruction/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-tree-traversals-reconstruction/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>在 GESP 六级认证与 CSP-J/S 初赛的树论考题里，“已知两种遍历序列，求第三种遍历序列”或者“判断能否唯一确定一棵二叉树”几乎是年年必现的压轴常客。很多同学拿到“已知前序 ABDECF、中序 DBEACF，求后序遍历”这类题目时，只能凭感觉在草稿纸上边猜边画，一遇到空左...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：为什么任意二叉树叶子数 n0 = n2 + 1？满二叉树与完全二叉树编号规律全解</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-binary-tree-properties/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-binary-tree-properties/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>在 GESP 六级认证与 CSP-J/S 初赛考场上，树与二叉树性质题几乎是必出的“送分与丢分一线之隔”大户。一道看似简单的题目：“一棵有 768 个节点的完全二叉树，叶子节点有多少个？度为 1 的节点有多少个？树高是多少？”往往把不少考生卡在草稿纸上——有人从第 1 层 1,...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：单链表与双向链表插入删除时，为什么两行指针颠倒顺序就会导致“内存断链”？</title>
+      <link>https://www.coderli.com/gesp-5-knowledge-linked-list-pointer-order/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-linked-list-pointer-order/</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>写数组时只要记住下标，几乎很少遇到“写反两行赋值就让整个数据瞬间人间蒸发”的惨案；可一旦进入链表世界，这种惊魂时刻就会频频上演。GESP 五级选择题和 CSP-J 初赛最爱考这样一道“看似送分、实则杀人诛心”的代码题：要在单链表节点 p 后面插入新节点 s，把 s-&gt;next =...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：栈（LIFO）与队列（FIFO）核心模型——出栈序列判定与前/中/后缀表达式转换</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-stack-queue-expressions/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-stack-queue-expressions/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>在 GESP 六级与 CSP-J/S 初赛考场上，有三大“几乎年年露面、看似送分却总有人阴沟翻船”的线性结构经典题型：合法出栈序列判定、循环队列指针与容量计算、前/中/后缀表达式转换与求值。很多同学碰到出栈序列题，只能拿草稿纸对 4 个选项逐一硬画入栈出栈过程，既耗时又容易漏看一...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：贪心算法什么时候会失效？从硬币找零、区间调度看贪心选择性质与邻项交换法</title>
+      <link>https://www.coderli.com/gesp-5-knowledge-greedy-strategy-proof/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-greedy-strategy-proof/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>信息学竞赛圈里流传着一句大实话：“贪心算法写起来最像送分题，错起来最像玄学题。”很多同学在做 GESP 五级和 CSP-J 题目时，一旦看到“求最多能参加几个活动”“求最少需要几枚硬币”“求最小总等待时间”，第一反应就是拍脑袋排个序、每一步挑眼前最划算的那个。可一交评测机却大面积...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：高精度运算（加、减、乘、除）为什么要倒序存数组？进位、借位与去前导零全解析</title>
+      <link>https://www.coderli.com/gesp-5-knowledge-high-precision-arithmetic/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-high-precision-arithmetic/</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>在信息学竞赛中，一旦题目要求计算 100! 的精确值，或者求两个长达 500 位的超级大整数之和、之差、之积与商，C++ 内置的 int（上限约 2.14 × 10^9）和 long long（上限约 9.22 × 10^18）甚至 unsigned long long（上限约...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
     <item>
       <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：算术基本定理（唯一分解定理）与约数个数、约数和公式推导</title>
       <link>https://www.coderli.com/gesp-5-knowledge-unique-factorization-divisors/</link>
@@ -572,176 +703,6 @@
       <category>NOIP1998</category>
       <category>CSP-J</category>
       <category>GESP四级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】2002 选数 luogu-P1036 | 适用于 GESP四级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-2002-luogu-p1036/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-2002-luogu-p1036/</guid>
-      <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在给定 n 个正整数中任选 k 个数求和并统计其中素数的个数，这一经典问题将“动态层数的组合枚举”与“单点素数判定”两大基础算法无缝融合。与直接枚举 1 n 自然数（如 P1157 组合的输出）不同，洛谷 P1036「[NOIP2002 普及组] 选数」中的待选元素存储在数组 x...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>递归</category>
-      <category>枚举</category>
-      <category>排列组合</category>
-      <category>质数判断</category>
-      <category>NOIP2002</category>
-      <category>CSP-J</category>
-      <category>GESP四级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP四级 / CSP-J 题解：luogu-P1157 组合的输出</title>
-      <link>https://www.coderli.com/gesp-4-luogu-p1157/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-luogu-p1157/</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-      <description>当从 n 个元素中抽取固定数量（如 3 个）元素时，初学者往往习惯直接编写三层嵌套的 for 循环完成暴力枚举；然而一旦抽取个数 r 是由输入动态决定的变量（0 ≤ r ≤ n &lt; 21），静态层数的循环便彻底失效。洛谷 P1157「组合的输出」正是引导选手从“静态多重循环”迈向...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>递归</category>
-      <category>枚举</category>
-      <category>排列组合</category>
-      <category>GESP四级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】2009 分数线划定 luogu-P1068 | 适用于 GESP四级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-2009-luogu-p1068/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-2009-luogu-p1068/</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
-      <description>洛谷经典算法真题 P1068「[NOIP2009 普及组] 分数线划定」，以世博会志愿者选拔笔试为现实场景，是信息学竞赛中考查“结构体建模（struct）”、“多关键字自定义排序”以及“实际业务规则模拟（按比例划线与重分入围）”的标志性基础试题。本题完美契合 CCF GESP 四...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>结构体</category>
-      <category>排序</category>
-      <category>多关键字排序</category>
-      <category>NOIP2009</category>
-      <category>CSP-J</category>
-      <category>GESP四级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP四级 / CSP-J 题解：luogu-P1104 生日</title>
-      <link>https://www.coderli.com/gesp-4-luogu-p1104/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-luogu-p1104/</guid>
-      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在信息学奥林匹克竞赛中，处理包含多维度关联信息的数据集合并对其进行有序化重组，是考查选手算法设计与数据建模能力的核心基石。洛谷 P1104「生日」作为考查多关键字排序的经典入门试题，完美契合 CCF GESP 四级（结构体建模、多关键字排序规则设计）与 CSP-J 普及组的入门要...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>结构体</category>
-      <category>排序</category>
-      <category>多关键字排序</category>
-      <category>GESP四级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP八级 / CSP-S 题解：luogu-P3388 【模板】割点（割顶）</title>
-      <link>https://www.coderli.com/gesp-8-luogu-p3388/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-luogu-p3388/</guid>
-      <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在网络拓扑与通信基础设施分析中，评估图的联通健壮性与识别单点故障（Single Point of Failure, SPOF）是核心课题。对于给定的无向图 G = (V, E)，若移去某顶点 u 及其关联的所有边后，图的连通分量数严格增加，则称顶点 u 为图的一个割点（Cut V...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-S</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>图论</category>
-      <category>Tarjan</category>
-      <category>割点</category>
-      <category>无向图</category>
-      <category>GESP八级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】2011 统计单词数 luogu-P1308 | 适用于 GESP三级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-2011-luogu-p1308/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-2011-luogu-p1308/</guid>
-      <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
-      <description>洛谷经典真题 P1308「[NOIP2011 普及组] 统计单词数」，是全国青少年信息学奥林匹克联赛中极具代表性的字符串处理经典范例，同时也是 CCF GESP 三级（字符串基础操作与字符数组）和 CSP-J 普及组初学阶段必刷的算法基石。题目的核心诉求是模拟现代文本编辑器的“整...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>字符串</category>
-      <category>NOIP2011</category>
-      <category>CSP-J</category>
-      <category>GESP三级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】2006 明明的随机数 luogu-P1059 | 适用于 GESP四级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-2006-luogu-p1059/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-2006-luogu-p1059/</guid>
-      <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
-      <description>洛谷经典算法真题 P1059「[NOIP2006 普及组] 明明的随机数」，是信息学竞赛中几乎所有初学者接触“数据去重与排序”业务场景时的经典启蒙之作。本题完美契合 CCF GESP 四级考纲（基础排序、线性表操作与标记思想）以及 CSP-J 普及组入门练习。题目的核心需求非常直...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>排序</category>
-      <category>桶排序</category>
-      <category>NOIP2006</category>
-      <category>CSP-J</category>
-      <category>GESP四级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP八级 / CSP-S 题解：luogu-P3375 【模板】KMP</title>
-      <link>https://www.coderli.com/gesp-8-luogu-p3375/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-luogu-p3375/</guid>
-      <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在单模式串匹配（Single String Pattern Matching）问题中，判断一个长度为 m 的目标模式串 s_2 是否在长度为 n 的主串 s_1 中出现并找出所有匹配位置，是计算机科学与算法竞赛中最基础且核心的课题之一。朴素的暴力匹配（Brute-force）算法...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-S</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>字符串算法</category>
-      <category>KMP</category>
-      <category>前缀函数</category>
-      <category>border</category>
-      <category>GESP八级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP八级 / CSP-S 题解：luogu-P3372 【模板】线段树 1</title>
-      <link>https://www.coderli.com/gesp-8-luogu-p3372/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-luogu-p3372/</guid>
-      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在序列维护与动态区间统计问题中，同时支持「区间批量增量修改」与「区间任意求和查询」是高阶算法竞赛的核心分水岭：朴素静态数组在进行区间 [x, y] 逐项累加时单次开销高达 O(n)，多次操作会导致严重超时；静态前缀和数组虽能以 O(1) 实现区间求和，但在区间修改后需重构整个前缀...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-S</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>数据结构</category>
-      <category>线段树</category>
-      <category>延迟标记</category>
-      <category>进阶算法</category>
-      <category>GESP八级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP八级 / CSP-S 题解：luogu-P3368 【模板】树状数组 2</title>
-      <link>https://www.coderli.com/gesp-8-luogu-p3368/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-luogu-p3368/</guid>
-      <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在序列维护与动态统计问题中，区间修改与单点查询是一对经典的操作矛盾：朴素数组方案虽然能够以 O(1) 的高速常数读取任意单个位置的数值，但在面对区间 [x, y] 的批量累加修改时，必须逐个遍历修改区间内的每个元素，单次操作开销高达 O(n)；若直接套用标准树状数组（BIT）维护...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-S</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>数据结构</category>
-      <category>树状数组</category>
-      <category>差分</category>
-      <category>进阶算法</category>
-      <category>GESP八级</category>
     </item>
   </channel>
 </rss>
