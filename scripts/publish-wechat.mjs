@@ -763,10 +763,45 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
 // 4. Main Publishing Pipeline
 // ---------------------------------------------------------------------------
 
+function getWechatTitleUnits(str) {
+  let units = 0;
+  for (const ch of String(str || '')) {
+    units += ch.codePointAt(0) > 127 ? 2 : 1;
+  }
+  return units;
+}
+
+function fitWechatTitle(rawTitle, maxUnits = 128) {
+  let title = String(rawTitle || '').trim();
+  if (getWechatTitleUnits(title) <= maxUnits) return title;
+  // Compact spaces around slashes/ASCII before resorting to truncation
+  const compacted = title.replace(/\s+\/\s+/g, '/').replace(/\s+/g, ' ').trim();
+  if (getWechatTitleUnits(compacted) <= maxUnits) return compacted;
+  let out = '';
+  let units = 0;
+  for (const ch of compacted) {
+    const w = ch.codePointAt(0) > 127 ? 2 : 1;
+    if (units + w > maxUnits - 2) break;
+    out += ch;
+    units += w;
+  }
+  console.warn(`[WeChat] Title exceeded 64 full-width chars (${getWechatTitleUnits(title)} units); compacted to: ${out}…`);
+  return `${out}…`;
+}
+
 async function main() {
-  const targetFile = process.argv[2];
+  const args = process.argv.slice(2);
+  let targetFile = '';
+  let cliWechatTitle = '';
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--wechat-title' && i + 1 < args.length) {
+      cliWechatTitle = args[++i];
+    } else if (!targetFile) {
+      targetFile = args[i];
+    }
+  }
   if (!targetFile) {
-    console.error('Usage: node scripts/publish-wechat.mjs <path-to-markdown>');
+    console.error('Usage: node scripts/publish-wechat.mjs <path-to-markdown> [--wechat-title <title>]');
     process.exit(1);
   }
 
@@ -881,12 +916,13 @@ async function main() {
   // 4. Create Draft via WeChat Official API
   console.log(`[WeChat] Submitting article to WeChat Drafts...`);
 
+  const wechatTitle = fitWechatTitle(cliWechatTitle || data.wechat_title || data.title || slug, 128);
   const draftPayload = {
     articles: [
       {
-        title: data.title || slug,
+        title: wechatTitle,
         author: data.author || 'OneCoder',
-        digest: data.excerpt || (data.title ? `${data.title} - C++ 完整题解与考点剖析` : ''),
+        digest: data.excerpt || (wechatTitle ? `${wechatTitle} - C++ 完整题解与考点剖析` : ''),
         content: wechatHtml,
         content_source_url: postUrl,
         thumb_media_id: thumbMediaId,
@@ -911,7 +947,7 @@ async function main() {
 
   console.log(`====================================================`);
   console.log(`🎉 成功推送到微信公众号草稿箱！`);
-  console.log(`Article Title: ${data.title}`);
+  console.log(`Article Title: ${wechatTitle}`);
   console.log(`WeChat Media ID: ${draftRes.media_id}`);
   console.log(`Blog Permalink: ${postUrl}`);
   console.log(`请在手机“订阅号助手” App 或微信公众平台草稿箱中查看并群发！`);
