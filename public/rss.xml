@@ -5,8 +5,48 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级/七级 / CSP-J/S 必背：动态规划三要素与背包终极拷问——为什么 01 背包一维优化必须倒序，而完全背包却是正序？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-dp-01-complete-knapsack/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-dp-01-complete-knapsack/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>做背包动态规划时，几乎所有选手都能脱口而出两句长得一模一样的模板循环：01 背包写 for (int j = W; j &gt;= w[i]; j--)，完全背包写 for (int j = w[i]; j &lt;= W; j++)。仅仅把内层循环的方向倒了个个儿，居然就从“每件物品最多拿...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>12月GESP考前必看：50分客观题总栽在“读程序”？这6段反直觉C++代码，会写题的孩子也常算错！</title>
+      <link>https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 50 分的客观题（单选 30 分 + 判断 20 分）。 很多孩子平时编程题都能 AC，一到考场却因为客观题只拿了 30 分，硬生生与 80 分跳级线 或 60 分及格线 擦肩而过。复盘卷面你会发现，错...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>经验交流</category>
+      <category>C++</category>
+      <category>读程序写结果</category>
+      <category>客观题提分</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：BFS 广度优先搜索——为什么队列首次搜到终点一定是最短路？为什么必须在入队时标记 vis？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-bfs-shortest-path/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-bfs-shortest-path/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>写迷宫最短步数问题时，绝大多数初学者都会背熟一套 queue 的广度优先搜索（BFS）模板，却在 GESP 六级笔试与 CSP-J 复赛中反复撞上两堵隐形墙：第一，模板里明明只要“第一次摸到终点就能直接输出步数”，可换到格子带不同体力消耗的地图，这套“首次到达即最优”的结论瞬间失...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
     <item>
       <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：DFS 深度优先搜索——为什么找路径方案必须 vis[x]=false 恢复现场，而连通块染色却不用？</title>
       <link>https://www.coderli.com/gesp-6-knowledge-dfs-backtracking-pruning/</link>
@@ -650,59 +690,6 @@
       <category>区间调度</category>
       <category>结构体排序</category>
       <category>GESP五级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】2007 纪念品分组 luogu-P1094 | 适用于 GESP五级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-2007-luogu-p1094/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-2007-luogu-p1094/</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在容量上限固定为 w 的礼袋中装载 n（n ≤ 3 × 10^4）件纪念品，若仅限制总价值不超过 w 而对件数无要求，这便是一个 NP-Hard 的经典装箱问题（Bin Packing Problem）；然而，洛谷 P1094「[NOIP2007 普及组] 纪念品分组」给出了一个...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>贪心</category>
-      <category>双指针</category>
-      <category>排序</category>
-      <category>NOIP2007</category>
-      <category>CSP-J</category>
-      <category>GESP五级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P3383 【模板】线性筛素数</title>
-      <link>https://www.coderli.com/gesp-5-luogu-p3383/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-luogu-p3383/</guid>
-      <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
-      <description>当质数筛查的范围推升至 n = 10^8，且需要在极短时限内连续响应多达 q = 10^6 次“第 k 小素数”的随机询问时，单点 O(√x) 试除法早已无力招架，甚至连经典的埃拉托斯特尼筛法（埃氏筛）也会因为像 30 = 2 × 15 = 3 × 10 = 5 × 6 这样的合...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>数论</category>
-      <category>质数</category>
-      <category>欧拉筛</category>
-      <category>线性筛</category>
-      <category>GESP五级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】1998 拼数 luogu-P1012 | 适用于 GESP四级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-1998-luogu-p1012/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-1998-luogu-p1012/</guid>
-      <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
-      <description>将 n 个正整数首尾相接拼成一个尽可能大的整数，表面上看似乎只需将数字“从大到小”排列，实则暗藏两重极易踩中的经典陷阱：第一，多达 20 个不超过 10^9 的正整数拼接后总位数最高可达 200 位，远超 64 位整型 unsigned long long 的表示极限，因此必须将...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>贪心</category>
-      <category>排序</category>
-      <category>字符串</category>
-      <category>NOIP1998</category>
-      <category>CSP-J</category>
-      <category>GESP四级</category>
     </item>
   </channel>
 </rss>
