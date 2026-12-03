@@ -129,6 +129,24 @@ function resolveTopic(categories = [], tags = [], title = '') {
     };
   }
 
+  const isAiCategory =
+    cat0 === 'AI工程' ||
+    cat0 === 'AI与大模型' ||
+    cat0 === 'AI前沿' ||
+    cat0 === '大模型' ||
+    cat0.toUpperCase() === 'AI';
+  const hasAiTag = tagsLower.some(t =>
+    ['ai', 'llm', 'agent', 'rag', 'mcp', '大模型', 'ai工程', 'ai agent', 'vllm', 'context engineering'].includes(t)
+  );
+  if (isAiCategory || (!combinedStr.includes('java') && !combinedStr.includes('spring') && hasAiTag)) {
+    return {
+      topic: 'ai',
+      topicName: 'AI 工程与大模型实战',
+      subtopic: categories[1] || 'AI 工程实战',
+      previewGraphic: { symbol: '✦ AI', title: 'AI 工程与 Agent 实战', desc: 'LLM 架构、MCP 协议、RAG 与 Agent 生产落地' },
+    };
+  }
+
   if (combinedStr.includes('java') || combinedStr.includes('spring') || combinedStr.includes('netty') || combinedStr.includes('log') || combinedStr.includes('junit')) {
     const sub = categories[1] || (title.includes('日志') ? '日志篇' : '架构实践');
     return {

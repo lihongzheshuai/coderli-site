@@ -134,6 +134,18 @@ function resolveTopic(categories = [], tags = [], title = '') {
       '考级精选题解';
     return { topic: 'gesp', topicName: 'GESP C++ 编程考级', subtopic: level };
   }
+  const isAiCategory =
+    cat0 === 'AI工程' ||
+    cat0 === 'AI与大模型' ||
+    cat0 === 'AI前沿' ||
+    cat0 === '大模型' ||
+    cat0.toUpperCase() === 'AI';
+  const hasAiTag = tagsLower.some(t =>
+    ['ai', 'llm', 'agent', 'rag', 'mcp', '大模型', 'ai工程', 'ai agent', 'vllm', 'context engineering'].includes(t)
+  );
+  if (isAiCategory || (!combinedStr.includes('java') && !combinedStr.includes('spring') && hasAiTag)) {
+    return { topic: 'ai', topicName: 'AI 工程与大模型实战', subtopic: categories[1] || 'AI 工程实战' };
+  }
   if (combinedStr.includes('java') || combinedStr.includes('spring') || combinedStr.includes('netty') || combinedStr.includes('log') || combinedStr.includes('junit')) {
     return { topic: 'java', topicName: 'Java 架构演进与实战', subtopic: categories[1] || '架构实践' };
   }
@@ -235,6 +247,7 @@ const llmsLines = [
   `- [GESP C++ 1-8级考级专栏](${BASE_URL}/topics/gesp/): 覆盖一级至八级考纲考点拆解、易错陷阱与洛谷/官方真题题解`,
   `- [CSP-J/S & NOIP 信奥竞赛专栏](${BASE_URL}/topics/csp/): 初赛客观题/阅读程序考点与复赛算法真题推导`,
   `- [算法与数据结构专题](${BASE_URL}/topics/algo/): 排序、二分、前缀和差分、DFS/BFS搜索、动态规划与图论`,
+  `- [AI 工程与大模型实战专栏](${BASE_URL}/topics/ai/): MCP 协议、AI Agent 编排、RAG 混合检索、推理优化与企业级安全实践`,
   `- [Java 架构演进专栏](${BASE_URL}/topics/java/): Netty 网络通信、Spring 生态、并发编程与架构设计`,
   `- [Python 与数据工程专栏](${BASE_URL}/topics/python-data/): Python 工具链、MySQL/PostgreSQL 与大数据实战`,
   `- [GESP / CSP 体系化知识百科 (Wiki)](https://wiki.coderli.com/): 按等级结构化编排的 GESP/CSP/NOIP 知识库`,
@@ -265,6 +278,7 @@ const topicOrder = [
   { key: 'gesp', title: 'GESP C++ 编程考级（1～8级考纲精讲与真题题解）' },
   { key: 'csp', title: 'CSP-J/S 与 NOIP 信息学奥赛专栏' },
   { key: 'algo', title: '数据结构、核心算法与 LeetCode 专题' },
+  { key: 'ai', title: 'AI 工程与大模型架构实战' },
   { key: 'java', title: 'Java 服务端架构演进与工程实战' },
   { key: 'python-data', title: 'Python、数据库与大数据工程' },
 ];

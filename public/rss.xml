@@ -5,8 +5,34 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：有向无环图（DAG）与拓扑排序——如何用入度表（Kahn 算法）判环与求关键路径？</title>
+      <link>https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>无论是在大学选课表里“必须先修完《数据结构》才能修《算法设计》”，还是大型工程项目里“只有地基与钢构两道前置工序全部完工，才能开始主体封顶”，亦或是编译器解析模块之间的依赖关系，本质上都是在面对一张带先后约束的有向图。面对错综复杂的依赖网，GESP 七级/八级与 CSP-S 考场...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>七级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP七级 / CSP-J/S 必背：图论基石——握手定理、欧拉回路（一笔画）判定与邻接矩阵 vs 邻接表选型指南</title>
+      <link>https://www.coderli.com/gesp-7-knowledge-graph-representation-degrees/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-7-knowledge-graph-representation-degrees/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>很多同学刚在树结构里站稳脚跟，一迈进图论（Graph Theory）的大门就立刻在两个看似最基础的关口上丢分：初赛笔试里，题目丢出一串顶点度数问“这样的简单无向图存不存在？”或者给出一张边线交错的网络问“至少要几笔才能画完？”，靠画草图硬试半天还是容易算漏；到了复赛机试，拿到一张...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>七级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
     <item>
       <title>【GESP/CSP考点精讲】GESP六级/七级 / CSP-J/S 必背：动态规划三要素与背包终极拷问——为什么 01 背包一维优化必须倒序，而完全背包却是正序？</title>
       <link>https://www.coderli.com/gesp-6-knowledge-dp-01-complete-knapsack/</link>
@@ -655,40 +681,6 @@
       <category>深度优先搜索</category>
       <category>DFS</category>
       <category>回溯</category>
-      <category>GESP五级</category>
-    </item>
-    <item>
-      <title>【NOIP真题】2003 乒乓球 luogu-P1042 | 适用于 GESP五级 / CSP-J 练习</title>
-      <link>https://www.coderli.com/noip-2003-luogu-p1042/</link>
-      <guid isPermaLink="true">https://www.coderli.com/noip-2003-luogu-p1042/</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
-      <description>将一串连续的乒乓球胜负记录分别按 11 分制与 21 分制还原出每一局的比分，洛谷 P1042「[NOIP 2003 普及组] 乒乓球」看似只是最基础的加分计数，实则是信奥赛场上检验“真实赛制规则建模与极端边界防御”的经典试金石。许多初学者在写这道题时频频痛失满分（只拿 60 8...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>NOIP</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>模拟</category>
-      <category>字符串</category>
-      <category>状态机</category>
-      <category>NOIP2003</category>
-      <category>CSP-J</category>
-      <category>GESP五级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1803 凌乱的yyy / 线段覆盖</title>
-      <link>https://www.coderli.com/gesp-5-luogu-p1803/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-luogu-p1803/</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在一条有限的时间轴上面对 n（n ≤ 10^6）场起止时间各异的比赛，要求从中选出互不重叠的最多场次，初学者最容易掉入两个直觉陷阱：要么优先挑选“开始时间最早”的比赛（却可能被一场从早持续到晚的马拉松赛事霸占整条时间轴），要么优先挑选“持续时间最短”的比赛（却可能因为一场短赛恰好...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>贪心</category>
-      <category>区间调度</category>
-      <category>结构体排序</category>
       <category>GESP五级</category>
     </item>
   </channel>

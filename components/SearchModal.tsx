@@ -12,7 +12,7 @@ interface SearchIndexItem {
   date: string;
   categories: string[];
   tags: string[];
-  topic: 'gesp' | 'csp' | 'java' | 'algo' | 'python-data';
+  topic: 'gesp' | 'csp' | 'java' | 'ai' | 'algo' | 'python-data';
   topicName: string;
   subtopic: string;
   excerpt: string;

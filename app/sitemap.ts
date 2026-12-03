@@ -59,10 +59,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/topics/ai/`,
+      lastModified: latestByTopic('ai'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/topics/java/`,
       lastModified: latestByTopic('java'),
-      changeFrequency: 'monthly',
-      priority: 0.85,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/topics/python-data/`,

@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { BookOpen, Trophy, Code2, Monitor, Database } from 'lucide-react';
+import { BookOpen, Trophy, Code2, Cpu, Monitor, Database } from 'lucide-react';
 import { getAllPosts, toPostCardMeta } from '@/lib/posts';
 import GoogleAd from '@/components/GoogleAd';
 import TopicPostList from '@/components/TopicPostList';
@@ -16,6 +16,10 @@ const topicMetaMap: Record<
   gesp: {
     name: 'GESP 考级真题专栏',
     desc: '从一级到八级，包含历年官方真题推导、八方向矩阵探测、几何浮点计算、DFS 递归搜索与剪枝实战。',
+  },
+  ai: {
+    name: 'AI 工程与大模型实战',
+    desc: '聚焦大模型应用工程化落地：MCP 协议、AI Agent 编排、RAG 混合检索、推理优化与企业级安全合规实践。',
   },
   java: {
     name: 'Java 架构演进与实战',
@@ -43,6 +47,8 @@ function renderTopicIcon(key: string, className = 'w-4 h-4') {
       return <Trophy className={className} />;
     case 'algo':
       return <Code2 className={className} />;
+    case 'ai':
+      return <Cpu className={className} />;
     case 'java':
       return <Monitor className={className} />;
     default:
@@ -53,6 +59,7 @@ function renderTopicIcon(key: string, className = 'w-4 h-4') {
 export async function generateStaticParams() {
   return [
     { topic: 'gesp' },
+    { topic: 'ai' },
     { topic: 'java' },
     { topic: 'csp' },
     { topic: 'algo' },

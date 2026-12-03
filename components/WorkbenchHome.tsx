@@ -8,6 +8,7 @@ import {
   Trophy,
   Star,
   Code2,
+  Cpu,
   Monitor,
   Database,
   Filter,
@@ -38,6 +39,7 @@ type ScopeFilter =
   | { kind: 'csp' }
   | { kind: 'noip' }
   | { kind: 'algo' }
+  | { kind: 'ai' }
   | { kind: 'java' }
   | { kind: 'python-data' };
 
@@ -160,6 +162,8 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
         if (post.topic !== 'csp' || post.subtopic !== 'NOIP') return false;
       } else if (scope.kind === 'algo') {
         if (post.topic !== 'algo') return false;
+      } else if (scope.kind === 'ai') {
+        if (post.topic !== 'ai') return false;
       } else if (scope.kind === 'java') {
         if (post.topic !== 'java') return false;
       } else if (scope.kind === 'python-data') {
@@ -206,6 +210,8 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
         return 'NOIP 全国联赛真题索引';
       case 'algo':
         return 'LeetCode 与经典算法索引';
+      case 'ai':
+        return 'AI 工程与大模型实战';
       case 'java':
         return 'Java 服务端架构与日志笔记';
       case 'python-data':
@@ -372,6 +378,20 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
               </Link>
               <span className="font-mono tnum">{stats.engTotal}</span>
             </div>
+            <a
+              href="/topics/ai/"
+              onClick={e => handleScopeLinkClick(e, { kind: 'ai' })}
+              className="wb-sb-item"
+              data-active={scope.kind === 'ai'}
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Cpu className="w-4 h-4 flex-shrink-0" />
+                <span className="truncate">AI 工程与大模型</span>
+              </span>
+              <span className="font-mono tnum wb-sb-count text-[var(--ink-faint)]">
+                {stats.aiCount}
+              </span>
+            </a>
             <a
               href="/topics/java/"
               onClick={e => handleScopeLinkClick(e, { kind: 'java' })}

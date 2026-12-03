@@ -120,6 +120,8 @@ export default async function PostPage({ params }: PageProps) {
     ? 'C++11'
     : post.topic === 'java'
     ? 'Java'
+    : post.topic === 'ai'
+    ? 'Python / TypeScript'
     : post.topic === 'python-data'
     ? 'Python'
     : undefined;

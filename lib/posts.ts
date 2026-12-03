@@ -249,6 +249,30 @@ export function resolveTopic(categories: string[] = [], tags: string[] = [], tit
     };
   }
 
+  // 2.5 AI Engineering & LLM
+  const isAiCategory =
+    cat0 === 'AI工程' ||
+    cat0 === 'AI与大模型' ||
+    cat0 === 'AI前沿' ||
+    cat0 === '大模型' ||
+    cat0.toUpperCase() === 'AI';
+  const hasAiTag = tagsLower.some(t =>
+    ['ai', 'llm', 'agent', 'rag', 'mcp', '大模型', 'ai工程', 'ai agent', 'vllm', 'context engineering'].includes(t)
+  );
+  if (isAiCategory || (!combinedStr.includes('java') && !combinedStr.includes('spring') && hasAiTag)) {
+    const sub = categories[1] || 'AI 工程实战';
+    return {
+      topic: 'ai' as const,
+      topicName: 'AI 工程与大模型实战',
+      subtopic: sub,
+      previewGraphic: {
+        symbol: '✦ AI',
+        title: 'AI 工程与 Agent 实战',
+        desc: 'LLM 架构、MCP 协议、RAG 与 Agent 生产落地',
+      },
+    };
+  }
+
   // 3. Java
   if (combinedStr.includes('java') || combinedStr.includes('spring') || combinedStr.includes('netty') || combinedStr.includes('log') || combinedStr.includes('junit')) {
     const sub = categories[1] || (title.includes('日志') ? '日志篇' : '架构实践');
@@ -559,6 +583,7 @@ export function getWorkbenchStats(postsInput?: PostMeta[]): WorkbenchSidebarStat
   let cspCount = 0;
   let noipCount = 0;
   let algoCount = 0;
+  let aiCount = 0;
   let javaCount = 0;
   let pythonDataCount = 0;
 
@@ -575,6 +600,8 @@ export function getWorkbenchStats(postsInput?: PostMeta[]): WorkbenchSidebarStat
       else cspCount++;
     } else if (p.topic === 'algo') {
       algoCount++;
+    } else if (p.topic === 'ai') {
+      aiCount++;
     } else if (p.topic === 'java') {
       javaCount++;
     } else {
@@ -591,7 +618,8 @@ export function getWorkbenchStats(postsInput?: PostMeta[]): WorkbenchSidebarStat
     cspCount,
     noipCount,
     algoCount,
-    engTotal: javaCount + pythonDataCount,
+    engTotal: aiCount + javaCount + pythonDataCount,
+    aiCount,
     javaCount,
     pythonDataCount,
   };
