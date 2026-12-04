@@ -114,34 +114,39 @@ $$dp[v] = \max_{(u \to v) \in E} \big(dp[u] + w(u, v)\big), \qquad \text{ways}[v
 #include <queue>
 using namespace std;
 
-vector<int> adj[10];
-int inDeg[10];
+vector<int> adj[10]; // 邻接表：adj[u] 存储从 u 出发指向的所有终点
+int inDeg[10];       // 入度数组：inDeg[v] 记录指向 v 的有向边数量
 
 int main() {
-    int n = 6, m = 7;
+    int n = 6, m = 7; // 6 个顶点、7 条有向边
     int edges[7][2] = {
         {1, 2}, {1, 3}, {2, 4}, {2, 5}, {3, 4}, {4, 6}, {5, 6}
     };
+    // 建图并同步统计每个顶点的初始入度
     for (int i = 0; i < m; i++) {
         int u = edges[i][0], v = edges[i][1];
         adj[u].push_back(v);
         inDeg[v]++;
     }
+    // 将所有初始入度为 0（无前置依赖）的顶点压入队列
     queue<int> q;
     for (int i = 1; i <= n; i++) {
         if (inDeg[i] == 0) q.push(i);
     }
-    vector<int> order;
+    vector<int> order; // 记录最终得到的拓扑序列
     while (!q.empty()) {
-        int u = q.front();
+        int u = q.front(); // 取出当前可执行的队头顶点
         q.pop();
         order.push_back(u);
+        // 剥离顶点 u：将其所有邻接点的入度减 1
         for (size_t i = 0; i < adj[u].size(); i++) {
             int v = adj[u][i];
             inDeg[v]--;
+            // 若邻接点 v 入度归零，说明前置依赖已全部满足，立刻入队
             if (inDeg[v] == 0) q.push(v);
         }
     }
+    // 判环铁标准：若出队总点数少于 n，说明剩余节点互相死锁（必含环）
     if ((int)order.size() < n) cout << "Has Cycle!\n";
     else {
         cout << "Topo Order:";
@@ -185,38 +190,44 @@ Topo Order: 1 2 3 5 4 6
 #include <algorithm>
 using namespace std;
 
-struct Edge { int to, w; };
-vector<Edge> adj[10];
-int inDeg[10], distDp[10], ways[10];
+struct Edge { int to, w; };          // 有向带权边：终点 to 与边权 w
+vector<Edge> adj[10];                // 带权邻接表
+int inDeg[10], distDp[10], ways[10]; // 入度表、最长到达路径权和、路径方案数
 
 int main() {
-    int n = 5, m = 7;
+    int n = 5, m = 7; // 5 个顶点、7 条带权有向边
     int edges[7][3] = {
         {1, 3, 4}, {1, 4, 2}, {2, 3, 3}, {2, 4, 5},
         {3, 4, 2}, {3, 5, 6}, {4, 5, 5}
     };
+    // 建图并累计每个终点的入度
     for (int i = 0; i < m; i++) {
         int u = edges[i][0], v = edges[i][1], w = edges[i][2];
         adj[u].push_back({v, w});
         inDeg[v]++;
     }
+    // 找出所有入度为 0 的起点：压入队列并将方案数初始化为 1
     queue<int> q;
     for (int i = 1; i <= n; i++) {
         if (inDeg[i] == 0) {
             q.push(i);
-            ways[i] = 1;
+            ways[i] = 1; // 起点自身构成 1 条初始路径
         }
     }
+    // 沿拓扑序同步做刷表法（Push DP）转移
     while (!q.empty()) {
         int u = q.front();
         q.pop();
         for (size_t i = 0; i < adj[u].size(); i++) {
             int v = adj[u][i].to, w = adj[u][i].w;
+            // 关键：每扫描一条出边就立刻更新最长路与方案数，切勿放进 if 里
             distDp[v] = max(distDp[v], distDp[u] + w);
             ways[v] += ways[u];
+            // 只有当 v 的所有前驱都处理完（入度归零）时才让 v 入队
             if (--inDeg[v] == 0) q.push(v);
         }
     }
+    // 输出每个顶点的最长到达路径长度与路径条数
     for (int i = 1; i <= n; i++) {
         cout << "Node " << i << ": maxDist=" << distDp[i] << ", ways=" << ways[i] << "\n";
     }
@@ -379,17 +390,19 @@ if (q.empty()) cout << "Cycle\n"; // Bug：1 -> 2 -> 3 -> 2 时，点 1 入度�
 using namespace std;
 
 const int MAXN = 100005;
-vector<int> adj[MAXN];
-int inDeg[MAXN];
-long long t[MAXN], dp[MAXN];
+vector<int> adj[MAXN];       // 邻接表存任务依赖边 u -> v
+int inDeg[MAXN];             // 每个任务当前剩余的前置依赖数量
+long long t[MAXN], dp[MAXN]; // t[i] 为自身耗时，dp[i] 为任务 i 最早完工时刻（防爆 int）
 
 int main() {
     int n, m;
     cin >> n >> m;
+    // 读入每项任务耗时，并初始化最早完工时刻为自身耗时
     for (int i = 1; i <= n; i++) {
         cin >> t[i];
         dp[i] = t[i];
     }
+    // 读入 m 条依赖关系，建图并统计入度
     for (int i = 0; i < m; i++) {
         int u, v;
         cin >> u >> v;
@@ -397,6 +410,7 @@ int main() {
         inDeg[v]++;
     }
 
+    // 使用小根堆维护可执行任务，保证每次优先弹出编号最小者（字典序最小）
     priority_queue<int, vector<int>, greater<int> > pq;
     for (int i = 1; i <= n; i++) {
         if (inDeg[i] == 0) {
@@ -404,29 +418,33 @@ int main() {
         }
     }
 
-    vector<int> order;
+    vector<int> order; // 保存字典序最小的合法拓扑序列
     while (!pq.empty()) {
-        int u = pq.top();
+        int u = pq.top(); // 取出编号最小且已解锁的任务
         pq.pop();
         order.push_back(u);
         for (size_t i = 0; i < adj[u].size(); i++) {
             int v = adj[u][i];
+            // 刷表法更新后继任务 v 的最早完工时间（必须在判断入度归零前执行）
             dp[v] = max(dp[v], dp[u] + t[v]);
             inDeg[v]--;
             if (inDeg[v] == 0) {
-                pq.push(v);
+                pq.push(v); // 所有前置依赖均已完工，任务 v 解锁入堆
             }
         }
     }
 
+    // 若已执行任务总数小于 n，说明存在循环依赖死锁
     if ((int)order.size() < n) {
         cout << "Cycle\n";
     } else {
+        // 全局最短总工期即所有任务最早完工时刻的最大值
         long long ans = 0;
         for (int i = 1; i <= n; i++) {
             ans = max(ans, dp[i]);
         }
         cout << ans << "\n";
+        // 按空格分隔输出字典序最小的拓扑序列
         for (size_t i = 0; i < order.size(); i++) {
             if (i > 0) cout << " ";
             cout << order[i];
