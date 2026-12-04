@@ -21,6 +21,21 @@
       <category>考点精讲</category>
     </item>
     <item>
+      <title>GESP 1-2级这6个低级失误，考场白丢20分！</title>
+      <link>https://www.coderli.com/gesp-1-2-silly-mistakes-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-1-2-silly-mistakes-guide/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向GESP C++ 1-2级入门考生与家长，用通俗例子和带中文注释的C++11短代码拆解6个最高发的低级失误，附手机竖版一图通与免费8题在线排雷自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>GESP一级</category>
+      <category>GESP二级</category>
+      <category>C++</category>
+      <category>考前避坑</category>
+      <category>互动自测</category>
+    </item>
+    <item>
       <title>MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲</title>
       <link>https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</link>
       <guid isPermaLink="true">https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</guid>
@@ -647,19 +662,6 @@
       <guid isPermaLink="true">https://www.coderli.com/gesp-3-knowledge-twos-complement/</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
       <description>为什么 8 位有符号整数（signed char）的取值范围是 -128 127，而不是对称的 -127 127？为什么 32 位 int 的最大值是 2147483647，而最小值却能多出一个，达到 -2147483648？在 GESP 三级认证与 CSP-J 初赛（第一轮）客...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>三级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP三级 / CSP-J 必背：进制的本质与按权展开秒算技巧</title>
-      <link>https://www.coderli.com/gesp-3-knowledge-day01-number-base-conversion/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-3-knowledge-day01-number-base-conversion/</guid>
-      <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-      <description>为什么人类习惯用“满十进一”的十进制计数，而现代电子计算机的底层却偏偏只认 0 和 1 组成的二进制？在 GESP 三级认证与 CSP-J 初赛（第一轮）的客观题中，二进制、八进制、十进制与十六进制之间的混合运算与极速转换是每年雷打不动的必考基石。许多同学在考场上遇到诸如 (10...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>三级</category>
