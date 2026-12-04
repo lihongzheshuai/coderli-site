@@ -10,9 +10,15 @@ interface TopicPostListProps {
   posts: PostCardMeta[];
   subtopics: string[];
   pageSize?: number;
+  filterLabel?: string;
 }
 
-export default function TopicPostList({ posts, subtopics, pageSize = 24 }: TopicPostListProps) {
+export default function TopicPostList({
+  posts,
+  subtopics,
+  pageSize = 24,
+  filterLabel = '子分支筛选',
+}: TopicPostListProps) {
   const [selectedSubtopic, setSelectedSubtopic] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [displayCount, setDisplayCount] = useState(pageSize);
@@ -33,7 +39,7 @@ export default function TopicPostList({ posts, subtopics, pageSize = 24 }: Topic
 
   const filteredPosts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
-    return posts.filter(post => {
+    const matched = posts.filter(post => {
       const matchSub = !selectedSubtopic || post.subtopic === selectedSubtopic;
       const matchSearch =
         !q ||
@@ -42,6 +48,10 @@ export default function TopicPostList({ posts, subtopics, pageSize = 24 }: Topic
         post.tags.some(t => t.toLowerCase().includes(q));
       return matchSub && matchSearch;
     });
+    if (selectedSubtopic && matched.some(p => typeof p.seriesOrder === 'number')) {
+      return [...matched].sort((a, b) => (a.seriesOrder ?? 9999) - (b.seriesOrder ?? 9999));
+    }
+    return matched;
   }, [posts, selectedSubtopic, searchTerm]);
 
   const visiblePosts = filteredPosts.slice(0, displayCount);
@@ -54,7 +64,7 @@ export default function TopicPostList({ posts, subtopics, pageSize = 24 }: Topic
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 text-[13px]">
             <Filter className="w-3.5 h-3.5 text-[var(--brand)]" />
-            <span className="font-semibold text-[var(--ink-primary)]">子分支筛选</span>
+            <span className="font-semibold text-[var(--ink-primary)]">{filterLabel}</span>
             <span className="font-mono tnum text-[12px] text-[var(--ink-muted)]">
               ({filteredPosts.length} / {posts.length} 篇)
             </span>

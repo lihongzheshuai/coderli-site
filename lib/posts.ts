@@ -36,6 +36,8 @@ export function toPostCardMeta(post: PostMeta): PostCardMeta {
     topic: post.topic,
     topicName: post.topicName,
     subtopic: post.subtopic,
+    series: post.series,
+    seriesOrder: post.seriesOrder,
     previewImg: post.previewImg,
     previewGraphic: {
       symbol: post.previewGraphic.symbol,
@@ -467,6 +469,13 @@ export function getAllPosts(): PostMeta[] {
       hasMath: !!data.math,
       pinned,
       pinOrder,
+      series: data.series ? String(data.series).trim() : undefined,
+      seriesOrder:
+        typeof data.series_order === 'number'
+          ? data.series_order
+          : typeof data.seriesOrder === 'number'
+          ? data.seriesOrder
+          : undefined,
     });
   }
 
@@ -638,14 +647,29 @@ export function getSiblingSeriesPosts(
   limit = 10
 ): { heading: string; totalInSeries: number; items: SiblingPostItem[] } {
   const allPosts = allPostsInput || getAllPosts();
-  let pool = allPosts.filter(p => p.topic === current.topic && p.subtopic === current.subtopic);
-  let heading = current.topic === 'gesp' && current.subtopic?.includes('级')
-    ? `GESP ${current.subtopic} · 同级连读`
-    : `${current.subtopic || current.topicName} · 同栏连读`;
+  let pool: PostMeta[];
+  let heading: string;
 
-  if (pool.length < 3) {
-    pool = allPosts.filter(p => p.topic === current.topic);
-    heading = `${current.topicName} · 同栏连读`;
+  if (current.series) {
+    pool = allPosts
+      .filter(p => p.series === current.series)
+      .sort((a, b) => {
+        const oa = a.seriesOrder ?? 9999;
+        const ob = b.seriesOrder ?? 9999;
+        if (oa !== ob) return oa - ob;
+        return a.date > b.date ? 1 : -1;
+      });
+    heading = `${current.series} · 连载目录`;
+  } else {
+    pool = allPosts.filter(p => p.topic === current.topic && p.subtopic === current.subtopic);
+    heading = current.topic === 'gesp' && current.subtopic?.includes('级')
+      ? `GESP ${current.subtopic} · 同级连读`
+      : `${current.subtopic || current.topicName} · 同栏连读`;
+
+    if (pool.length < 3) {
+      pool = allPosts.filter(p => p.topic === current.topic);
+      heading = `${current.topicName} · 同栏连读`;
+    }
   }
 
   const idx = pool.findIndex(p => p.slug === current.slug);

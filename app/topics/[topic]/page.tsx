@@ -116,6 +116,22 @@ export default function TopicPage({ params }: { params: { topic: string } }) {
       if (ib !== -1) return 1;
       return a.localeCompare(b);
     });
+  } else if (params.topic === 'ai') {
+    const aiSeriesOrder = [
+      'MCP 协议实战系列',
+      'Agent 上下文工程系列',
+      '生产级 RAG 检索系列',
+      '大模型推理与部署系列',
+      'AI 安全与企业网关系列',
+    ];
+    subtopics.sort((a, b) => {
+      const ia = aiSeriesOrder.indexOf(a);
+      const ib = aiSeriesOrder.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
   }
 
   const canonicalUrl = `https://www.coderli.com/topics/${params.topic}/`;
@@ -204,7 +220,11 @@ export default function TopicPage({ params }: { params: { topic: string } }) {
       {/* Main Content & Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
         <div>
-          <TopicPostList posts={topicPosts.map(toPostCardMeta)} subtopics={subtopics} />
+          <TopicPostList
+            posts={topicPosts.map(toPostCardMeta)}
+            subtopics={subtopics}
+            filterLabel={params.topic === 'ai' || params.topic === 'java' ? '专题系列筛选' : '子分支筛选'}
+          />
         </div>
 
         <aside className="lg:sticky lg:top-[68px] space-y-4">
