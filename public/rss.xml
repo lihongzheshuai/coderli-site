@@ -8,6 +8,20 @@
     <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>彻底讲透 MCP（Model Context Protocol）：从 JSON-RPC 传输架构到企业级安全 MCP Server 落地实战</title>
+      <link>https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>深度拆解 MCP 2026-07-28 规范：从三层架构、三大原语、Streamable HTTP 无状态演进到 OAuth 2.1 与 Python SDK v2 安全实战。</description>
+      <category>AI 工程与大模型实战</category>
+      <category>AI工程</category>
+      <category>Agent架构</category>
+      <category>AI</category>
+      <category>MCP</category>
+      <category>Agent</category>
+      <category>LLM</category>
+    </item>
+    <item>
       <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：有向无环图（DAG）与拓扑排序——如何用入度表（Kahn 算法）判环与求关键路径？</title>
       <link>https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/</guid>
@@ -19,6 +33,20 @@
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
+    </item>
+    <item>
+      <title>GESP考级值不值得跳级？几级免CSP-J初赛？家长一图看懂</title>
+      <link>https://www.coderli.com/gesp-2026-12-level-roadmap-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-level-roadmap-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>依据 CCF 2026 官方最新规则，一图讲清 GESP 90分跳级与锁级红线、C++ 7级≥80 / 8级≥60免CSP-J初赛门槛、1-8级真实难度陡坡与家长避坑路线，附免费3分钟在线定级自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>GESP跳级</category>
+      <category>免CSP-J初赛</category>
+      <category>信奥规划</category>
+      <category>C++</category>
     </item>
     <item>
       <title>【GESP/CSP考点精讲】GESP七级 / CSP-J/S 必背：图论基石——握手定理、欧拉回路（一笔画）判定与邻接矩阵 vs 邻接表选型指南</title>
@@ -647,41 +675,6 @@
       <category>FloodFill</category>
       <category>USACO</category>
       <category>GESP六级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P1162 填涂颜色</title>
-      <link>https://www.coderli.com/gesp-6-luogu-p1162/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-luogu-p1162/</guid>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在一个由 0 和 1 构成的 n × n（1 ≤ n ≤ 30）方阵中，将由 1 围成的任意形状闭合圈内部的所有 0 替换为 2，洛谷 P1162「填涂颜色」是引导信奥选手掌握连通块染色（洪水填充 Flood Fill）与正难则反逆向搜索思维的教科书级经典题。初学者面对本题时，往...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>搜索</category>
-      <category>广度优先搜索</category>
-      <category>BFS</category>
-      <category>洪水填充</category>
-      <category>FloodFill</category>
-      <category>GESP六级</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1605 迷宫</title>
-      <link>https://www.coderli.com/gesp-5-luogu-p1605/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-luogu-p1605/</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在一个 N × M（N, M ≤ 5）且散布着 T 处障碍的网格迷宫中，统计从起点到终点且每个方格最多经过一次的不同路径总数，洛谷 P1605「迷宫」是引领信奥选手从基础枚举迈向网格图深度优先搜索（DFS）与状态回溯（Backtracking）的标志性启蒙题。与求“最短步数”通常...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>搜索</category>
-      <category>深度优先搜索</category>
-      <category>DFS</category>
-      <category>回溯</category>
-      <category>GESP五级</category>
     </item>
   </channel>
 </rss>

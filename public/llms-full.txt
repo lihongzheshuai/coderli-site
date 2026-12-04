@@ -1,10 +1,11 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1042 | 最新更新：2026-12-04 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1044 | 最新更新：2026-12-04 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (565 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (566 篇)
 
 - [七级] [【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：有向无环图（DAG）与拓扑排序——如何用入度表（Kahn 算法）判环与求关键路径？](https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/) ([MD](https://www.coderli.com/md/gesp-7-knowledge-topological-sort-dag.md), 2026-12-04): 无论是在大学选课表里“必须先修完《数据结构》才能修《算法设计》”，还是大型工程项目里“只有地基与钢构两道前置工序全部完工，才能开始主体封顶”，亦或是编译器解析模块之间的依赖关系，本质上都是在面对一张带先后约束的有向图。面对错综复杂的依赖网，GESP 七级/八级与 CSP-S 考场...
+- [考级精选题解] [GESP考级值不值得跳级？几级免CSP-J初赛？家长一图看懂](https://www.coderli.com/gesp-2026-12-level-roadmap-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-level-roadmap-guide.md), 2026-12-04): 依据 CCF 2026 官方最新规则，一图讲清 GESP 90分跳级与锁级红线、C++ 7级≥80 / 8级≥60免CSP-J初赛门槛、1-8级真实难度陡坡与家长避坑路线，附免费3分钟在线定级自测。
 - [七级] [【GESP/CSP考点精讲】GESP七级 / CSP-J/S 必背：图论基石——握手定理、欧拉回路（一笔画）判定与邻接矩阵 vs 邻接表选型指南](https://www.coderli.com/gesp-7-knowledge-graph-representation-degrees/) ([MD](https://www.coderli.com/md/gesp-7-knowledge-graph-representation-degrees.md), 2026-12-03): 很多同学刚在树结构里站稳脚跟，一迈进图论（Graph Theory）的大门就立刻在两个看似最基础的关口上丢分：初赛笔试里，题目丢出一串顶点度数问“这样的简单无向图存不存在？”或者给出一张边线交错的网络问“至少要几笔才能画完？”，靠画草图硬试半天还是容易算漏；到了复赛机试，拿到一张...
 - [六级] [【GESP/CSP考点精讲】GESP六级/七级 / CSP-J/S 必背：动态规划三要素与背包终极拷问——为什么 01 背包一维优化必须倒序，而完全背包却是正序？](https://www.coderli.com/gesp-6-knowledge-dp-01-complete-knapsack/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-dp-01-complete-knapsack.md), 2026-12-02): 做背包动态规划时，几乎所有选手都能脱口而出两句长得一模一样的模板循环：01 背包写 for (int j = W; j >= w[i]; j--)，完全背包写 for (int j = w[i]; j <= W; j++)。仅仅把内层循环的方向倒了个个儿，居然就从“每件物品最多拿...
 - [考级精选题解] [12月GESP考前必看：50分客观题总栽在“读程序”？这6段反直觉C++代码，会写题的孩子也常算错！](https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-dry-run-trace-guide.md), 2026-12-02): 每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 50 分的客观题（单选 30 分 + 判断 20 分）。 很多孩子平时编程题都能 AC，一到考场却因为客观题只拿了 30 分，硬生生与 80 分跳级线 或 60 分及格线 擦肩而过。复盘卷面你会发现，错...
@@ -754,8 +755,9 @@
 - [核心算法] [LeetCode[Algorithms] Add Two Numbers](https://www.coderli.com/leetcode-algorithms-add-two-numbers/) ([MD](https://www.coderli.com/md/leetcode-algorithms-add-two-numbers.md), 2015-09-06): You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain...
 - [核心算法] [数据结构 有序数组表示稀疏矩阵](https://www.coderli.com/datastructure-sparse-matrix/) ([MD](https://www.coderli.com/md/datastructure-sparse-matrix.md), 2013-03-17): 一般存储矩阵，自然想到二维数据。但是对于稀疏矩阵（0项很多），这无疑浪费的大量的空间。所以，这里考虑换一种表示方法。用一个三元组表示矩阵中的非零元素。 可以看到，相对于传统的使用二维数据的方式存储矩阵，该存储方式对于稀疏矩阵来说，无疑节省了大量空间。 但是对于矩阵的打印和转置来说...
 
-## AI 工程与大模型架构实战 (0 篇)
+## AI 工程与大模型架构实战 (1 篇)
 
+- [Agent架构] [彻底讲透 MCP（Model Context Protocol）：从 JSON-RPC 传输架构到企业级安全 MCP Server 落地实战](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 深度拆解 MCP 2026-07-28 规范：从三层架构、三大原语、Streamable HTTP 无状态演进到 OAuth 2.1 与 Python SDK v2 安全实战。
 
 ## Java 服务端架构演进与工程实战 (187 篇)
 
