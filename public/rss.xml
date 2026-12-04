@@ -5,17 +5,30 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>彻底讲透 MCP（Model Context Protocol）：从 JSON-RPC 传输架构到企业级安全 MCP Server 落地实战</title>
+      <title>【GESP/CSP考点精讲】GESP八级 / CSP-S 必背：三大最短路算法终极辨析——为什么 Floyd 的 k 必须在最外层？为什么 Dijkstra 怕负权边？</title>
+      <link>https://www.coderli.com/gesp-8-knowledge-shortest-path-algorithms/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-shortest-path-algorithms/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>打开手机地图查路线，导航软件要解决的核心问题就是图论最短路。在每条边长度都相等的无权图里，用普通队列做一次广度优先搜索（BFS）就能搞定；但只要每条路有了不同的里程或过路费（变成带权图），BFS 立刻就会算错。进入 GESP 八级与 CSP-S 考场后，Floyd、Dijkstr...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>八级</category>
+      <category>CSP-S</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲</title>
       <link>https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</link>
       <guid isPermaLink="true">https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>深度拆解 MCP 2026-07-28 规范：从三层架构、三大原语、Streamable HTTP 无状态演进到 OAuth 2.1 与 Python SDK v2 安全实战。</description>
+      <description>《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。</description>
       <category>AI 工程与大模型实战</category>
       <category>AI工程</category>
-      <category>Agent架构</category>
+      <category>MCP 协议实战系列</category>
       <category>AI</category>
       <category>MCP</category>
       <category>Agent</category>
@@ -653,28 +666,6 @@
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P1596 [USACO10OCT] Lake Counting S</title>
-      <link>https://www.coderli.com/gesp-6-luogu-p1596/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-luogu-p1596/</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>在 N × M（1 ≤ N, M ≤ 100）的矩形田地网格中，统计由积水字符 &apos;W&apos; 按八个相邻方向（上、下、左、右及四个对角线方向）相互连接所形成的水塘总数，洛谷 P1596「[USACO10OCT] Lake Counting S」是网格图连通块计数与洪水填充（Flood...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>搜索</category>
-      <category>广度优先搜索</category>
-      <category>BFS</category>
-      <category>深度优先搜索</category>
-      <category>DFS</category>
-      <category>连通块</category>
-      <category>洪水填充</category>
-      <category>FloodFill</category>
-      <category>USACO</category>
-      <category>GESP六级</category>
     </item>
   </channel>
 </rss>
