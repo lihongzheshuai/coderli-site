@@ -184,13 +184,26 @@ export default function TopicPostList({
           {visiblePosts.map((post, idx) => (
             <React.Fragment key={post.slug}>
               <ArticleCard post={post} />
-              {/* Cap topic in-feed ads to at most 2 slots */}
-              {(idx === 4 || idx === 19) && (
+              {/* Native In-Feed Ads inside Topic Article Lists (high viewability, unique instanceKey) */}
+              {idx === 4 && (
                 <GoogleAd
                   slot="9656071817"
                   format="fluid"
-                  minHeight={90}
-                  label="信息流广告"
+                  layoutKey="-eu-2+fi-5k-by"
+                  variant="banner"
+                  minHeight={104}
+                  instanceKey={`topic-feed-1-${selectedSubtopic || 'all'}`}
+                  label="赞助推荐 · 信息流精选"
+                />
+              )}
+              {idx === 12 && (
+                <GoogleAd
+                  slot="2477304429"
+                  format="auto"
+                  variant="banner"
+                  minHeight={104}
+                  instanceKey={`topic-feed-2-${selectedSubtopic || 'all'}`}
+                  label="赞助推荐 · 开发者生态"
                 />
               )}
             </React.Fragment>

@@ -11,6 +11,8 @@ interface GoogleAdProps {
   minHeight?: number;
   className?: string;
   label?: string;
+  variant?: 'banner' | 'in-feed' | 'sidebar';
+  instanceKey?: string;
 }
 
 export default function GoogleAd({
@@ -20,52 +22,67 @@ export default function GoogleAd({
   responsive = true,
   minHeight = 100,
   className = '',
-  label = 'Google AdSense',
+  label = '赞助推荐',
+  variant = 'banner',
+  instanceKey = 'default',
 }: GoogleAdProps) {
   const pathname = usePathname();
   const adRef = useRef<HTMLModElement | null>(null);
+  const pushedKeyRef = useRef<string | null>(null);
+  const compositeKey = `${pathname}-${slot}-${instanceKey}`;
 
   useEffect(() => {
+    if (pushedKeyRef.current === compositeKey) return;
     try {
       if (typeof window !== 'undefined') {
         const adsbygoogle = (window as any).adsbygoogle || [];
         adsbygoogle.push({});
+        pushedKeyRef.current = compositeKey;
       }
     } catch {
       // Ignore Adsbygoogle duplicate push errors on SPA navigation
     }
-  }, [pathname, slot]);
+  }, [compositeKey]);
 
-  const isDev = process.env.NODE_ENV === 'development';
+  const variantCls =
+    variant === 'in-feed'
+      ? 'wb-ad-shell wb-ad-infeed'
+      : variant === 'sidebar'
+      ? 'wb-ad-shell wb-ad-sidebar mt-3'
+      : 'wb-ad-shell wb-ad-banner my-4';
 
   return (
     <div
-      className={`my-4 text-center overflow-hidden transition-colors ${
-        isDev
-          ? 'border border-dashed border-slate-300 dark:border-slate-800 rounded-lg p-3 bg-slate-50/50 dark:bg-slate-900/30'
-          : ''
-      } ${className}`}
-      style={isDev ? { minHeight: `${minHeight}px` } : undefined}
+      className={`${variantCls} text-center overflow-hidden ${className}`}
+      aria-label={label}
     >
-      {isDev && (
-        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2 px-1">
-          <span className="bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold">
-            {label}
-          </span>
-          <span className="opacity-70">Slot: {slot}</span>
-        </div>
-      )}
+      <div className="flex items-center justify-between gap-2 mb-1.5 text-[10.5px] font-mono text-[var(--ink-faint)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="inline-block w-1.5 h-1.5 rounded-full"
+            style={{ backgroundColor: 'var(--brand)', opacity: 0.65 }}
+          />
+          <span className="uppercase tracking-[0.06em]">{label}</span>
+        </span>
+        <span className="px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-canvas)] text-[9.5px] uppercase tracking-[0.05em]"
+              style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}>
+          AD
+        </span>
+      </div>
 
-      <ins
-        key={`${pathname}-${slot}`}
-        ref={adRef}
-        className="adsbygoogle block"
-        data-ad-client="ca-pub-7615326632728696"
-        data-ad-slot={slot}
-        data-ad-format={format}
-        data-ad-layout-key={layoutKey}
-        data-full-width-responsive={responsive ? 'true' : 'false'}
-      />
+      <div style={{ minHeight: `${minHeight}px` }} className="w-full">
+        <ins
+          key={compositeKey}
+          ref={adRef}
+          className="adsbygoogle block w-full"
+          style={{ display: 'block', minHeight: `${minHeight}px` }}
+          data-ad-client="ca-pub-7615326632728696"
+          data-ad-slot={slot}
+          data-ad-format={format}
+          data-ad-layout-key={layoutKey}
+          data-full-width-responsive={responsive ? 'true' : 'false'}
+        />
+      </div>
     </div>
   );
 }

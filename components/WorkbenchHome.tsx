@@ -441,53 +441,103 @@ export default function WorkbenchHome({
           </div>
         </div>
 
-        {/* Bottom Compact OI-Game Card */}
+        {/* Bottom Compact OI-Game Card + Sticky Sidebar AdSense Slot */}
         <div className="space-y-2.5 flex-shrink-0 pt-2">
           <OiGamePromo variant="compact" />
+          <GoogleAd
+            slot="6734143049"
+            format="auto"
+            variant="sidebar"
+            minHeight={180}
+            instanceKey="home-sidebar"
+            label="赞助推荐"
+          />
         </div>
       </aside>
 
       {/* =========================================================
-          RIGHT MAIN INDEX WORKBENCH PANE
+          RIGHT MAIN INDEX WORKBENCH PANE (v3.0 Editorial Magazine)
          ========================================================= */}
       <div className="px-3 sm:px-5 lg:px-7 py-4 lg:py-5 min-w-0">
-        {/* Compact Workbench Header + KPI Strip */}
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 mb-3 border-b"
-          style={{ borderColor: 'var(--border-hairline)' }}
-        >
-          <div>
-            <h1 className="text-[19px] sm:text-[20px] font-semibold tracking-[-0.02em] leading-snug text-[var(--ink-primary)]">
-              {paneTitle}
-            </h1>
-            <p className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-              按 GESP 等级、洛谷题号与技术栈极速定位 · 严格 C++11 规范
-              <span className="hidden sm:inline">
-                {' '}· 按 <kbd className="wb-kbd mx-0.5">⌘K</kbd> 键盘直达
-              </span>
-            </p>
-          </div>
+        {/* Bold Editorial Masthead Banner + Quick Jump + KPI Tiles */}
+        <div className="wb-masthead p-4 sm:p-5 lg:p-6 mb-5">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold mb-2.5 bg-[var(--brand-surface)] text-[var(--brand)]"
+                   style={{ boxShadow: '0 0 0 1px var(--brand-border)' }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)]" />
+                <span>ONECODER ARCHIVE · 始于 2012 · 严格 C++11 / AI / JAVA</span>
+              </div>
+              <h1 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.025em] leading-tight text-[var(--ink-primary)]">
+                {paneTitle}
+              </h1>
+              <p className="text-[13.5px] text-[var(--ink-secondary)] mt-1.5 max-w-2xl leading-relaxed">
+                系统沉淀 CCF GESP 1~8 级与 CSP/NOIP 信奥真题解析，同步连载 AI 大模型工程与现代 Java 架构实战笔记。
+                <span className="hidden sm:inline whitespace-nowrap text-[var(--ink-muted)]">
+                  {' '}按 <kbd className="wb-kbd mx-0.5">⌘K</kbd> 毫秒直达任意题号。
+                </span>
+              </p>
 
-          <div className="flex items-center gap-3.5 tnum text-[12px] text-[var(--ink-muted)] flex-shrink-0">
-            <div className="flex items-baseline gap-1">
-              <strong className="text-[15px] font-semibold text-[var(--ink-primary)]">
-                {stats.total.toLocaleString()}
-              </strong>
-              <span>原创文章</span>
+              {/* Quick Scope Pills */}
+              <div className="flex flex-wrap items-center gap-2 mt-3.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectScope({ kind: 'gesp-level', level: '六级' })}
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold bg-[var(--brand-surface)] text-[var(--brand)] hover:opacity-90 transition-opacity cursor-pointer"
+                  style={{ boxShadow: '0 0 0 1px var(--brand-border)' }}
+                >
+                  GESP 真题精讲 ({stats.gespTotal})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectScope({ kind: 'ai' })}
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold bg-[var(--ai-bg)] text-[var(--ai-fg)] hover:opacity-90 transition-opacity cursor-pointer"
+                  style={{ boxShadow: '0 0 0 1px var(--ai-bd)' }}
+                >
+                  AI 工程连载 ({stats.aiCount})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectScope({ kind: 'java' })}
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold bg-[var(--arch-bg)] text-[var(--arch-fg)] hover:opacity-90 transition-opacity cursor-pointer"
+                  style={{ boxShadow: '0 0 0 1px var(--arch-bd)' }}
+                >
+                  Java 架构实战 ({stats.javaCount})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectScope({ kind: 'csp' })}
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold bg-[var(--contest-bg)] text-[var(--contest-fg)] hover:opacity-90 transition-opacity cursor-pointer"
+                  style={{ boxShadow: '0 0 0 1px var(--contest-bd)' }}
+                >
+                  CSP / NOIP ({stats.cspCount + stats.noipCount})
+                </button>
+              </div>
             </div>
-            <span className="w-px h-3.5" style={{ backgroundColor: 'var(--border-hairline)' }} />
-            <div className="flex items-baseline gap-1">
-              <strong className="text-[15px] font-semibold text-[var(--ink-primary)]">
-                {stats.gespTotal}
-              </strong>
-              <span>GESP 考级</span>
-            </div>
-            <span className="w-px h-3.5" style={{ backgroundColor: 'var(--border-hairline)' }} />
-            <div className="flex items-baseline gap-1">
-              <strong className="text-[15px] font-semibold text-[var(--ink-primary)]">
-                {yearsSince2012} 年
-              </strong>
-              <span>始于 2012</span>
+
+            {/* Right: 3 Elevated KPI Stat Tiles */}
+            <div className="grid grid-cols-3 gap-2.5 shrink-0 xl:w-[320px]">
+              <div className="wb-kpi-tile p-3 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: 'var(--brand)' }} />
+                <div className="font-mono tnum text-[20px] sm:text-[22px] font-bold leading-none text-[var(--ink-primary)] mt-0.5">
+                  {stats.total.toLocaleString()}
+                </div>
+                <div className="text-[11px] font-medium text-[var(--ink-muted)] mt-1.5">原创文章</div>
+              </div>
+              <div className="wb-kpi-tile p-3 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: 'var(--arch-fg)' }} />
+                <div className="font-mono tnum text-[20px] sm:text-[22px] font-bold leading-none text-[var(--ink-primary)] mt-0.5">
+                  {stats.gespTotal}
+                </div>
+                <div className="text-[11px] font-medium text-[var(--ink-muted)] mt-1.5">GESP 考级</div>
+              </div>
+              <div className="wb-kpi-tile p-3 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: 'var(--contest-fg)' }} />
+                <div className="font-mono tnum text-[20px] sm:text-[22px] font-bold leading-none text-[var(--ink-primary)] mt-0.5">
+                  {yearsSince2012}年
+                </div>
+                <div className="text-[11px] font-medium text-[var(--ink-muted)] mt-1.5">持续沉淀</div>
+              </div>
             </div>
           </div>
         </div>
@@ -496,16 +546,16 @@ export default function WorkbenchHome({
         {scope.kind === 'all' && typeTab === 'all' && !quickQuery.trim() && (featuredSeries.length > 0 || spotlightPosts.length > 0) && (
           <section
             aria-label="精选技术连载与考级聚焦"
-            className="grid grid-cols-1 xl:grid-cols-12 gap-3 mb-4"
+            className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 mb-5"
           >
-            {/* Left 7 cols: Ongoing Technical Series Shelf */}
-            <div className="xl:col-span-7 wb-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+            {/* Left 7 cols: Ongoing Technical Series Showcase */}
+            <div className="xl:col-span-7 wb-card p-4 sm:p-4.5 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] bg-[var(--brand-surface)] text-[var(--brand)]">
-                    SERIES
+                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.07em] px-2 py-0.5 rounded-[5px] bg-[var(--brand-surface)] text-[var(--brand)]">
+                    FEATURED SERIES
                   </span>
-                  <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                  <h2 className="text-[15px] font-bold text-[var(--ink-primary)]">
                     精选工程连载与专题
                   </h2>
                 </div>
@@ -520,35 +570,38 @@ export default function WorkbenchHome({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {featuredSeries.slice(0, 2).map(s => (
                   <Link
                     key={s.name}
                     href={`/${s.latestSlug}/`}
                     prefetch={false}
-                    className="group rounded-[7px] p-3 flex flex-col justify-between gap-2 transition-colors bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)]"
-                    style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+                    className="wb-series-card group p-3.5 pt-4 flex flex-col justify-between gap-2.5"
                   >
+                    <div
+                      className="absolute top-0 left-0 right-0 h-[3px]"
+                      style={{ backgroundColor: s.topic === 'ai' ? 'var(--ai-fg)' : 'var(--arch-fg)' }}
+                    />
                     <div>
-                      <div className="flex items-center justify-between gap-1.5 mb-1">
+                      <div className="flex items-center justify-between gap-1.5 mb-2">
                         <span className={`wb-pill ${s.topic === 'ai' ? 'wb-pill-ai' : 'wb-pill-arch'}`}>
                           {s.topicName}
                         </span>
-                        <span className="font-mono tnum text-[11px] text-[var(--ink-muted)]">
-                          共 {s.count} 篇
+                        <span className="font-mono tnum text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--ink-secondary)]">
+                          连载 · {s.count} 篇
                         </span>
                       </div>
-                      <div className="text-[14px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-1">
+                      <div className="text-[15px] font-bold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-1">
                         {s.name}
                       </div>
-                      <p className="text-[12px] text-[var(--ink-muted)] line-clamp-2 mt-1 leading-relaxed">
-                        {s.latestExcerpt || formatCompactTitle(s.latestTitle)}
+                      <p className="text-[12.5px] text-[var(--ink-muted)] line-clamp-2 mt-1.5 leading-relaxed">
+                        {(s.latestExcerpt || formatCompactTitle(s.latestTitle)).replace(/^《[^》]+》第\s*\d+\s*篇[：:]\s*/, '')}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between text-[11.5px] pt-1.5 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <div className="flex items-center justify-between text-[11.5px] pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
                       <span className="font-mono tnum text-[var(--ink-faint)]">更新 {s.latestDate}</span>
-                      <span className="font-medium text-[var(--brand)] inline-flex items-center gap-0.5">
-                        进入连读 <ChevronRight className="w-3.5 h-3.5" />
+                      <span className="font-semibold text-[var(--brand)] inline-flex items-center gap-0.5">
+                        进入连读 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </div>
                   </Link>
@@ -558,26 +611,26 @@ export default function WorkbenchHome({
                   <Link
                     href="/topics/java/"
                     prefetch={false}
-                    className="group rounded-[7px] p-3 flex flex-col justify-between gap-2 transition-colors bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)]"
-                    style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+                    className="wb-series-card group p-3.5 pt-4 flex flex-col justify-between gap-2.5"
                   >
+                    <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: 'var(--arch-fg)' }} />
                     <div>
-                      <div className="flex items-center justify-between gap-1.5 mb-1">
+                      <div className="flex items-center justify-between gap-1.5 mb-2">
                         <span className="wb-pill wb-pill-arch">Java 架构</span>
-                        <span className="font-mono tnum text-[11px] text-[var(--ink-muted)]">
+                        <span className="font-mono tnum text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--ink-secondary)]">
                           {stats.javaCount} 篇沉淀
                         </span>
                       </div>
-                      <div className="text-[14px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-1">
+                      <div className="text-[15px] font-bold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-1">
                         现代 Java 服务端架构与源码演进
                       </div>
-                      <p className="text-[12px] text-[var(--ink-muted)] line-clamp-2 mt-1 leading-relaxed">
+                      <p className="text-[12.5px] text-[var(--ink-muted)] line-clamp-2 mt-1.5 leading-relaxed">
                         涵盖虚拟线程并发、JVM 底层机制、高可用中间件与工程重构复盘。
                       </p>
                     </div>
-                    <div className="flex items-center justify-between text-[11.5px] pt-1.5 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-                      <span className="font-mono tnum text-[var(--ink-faint)]">系列连载中</span>
-                      <span className="font-medium text-[var(--brand)] inline-flex items-center gap-0.5">
+                    <div className="flex items-center justify-between text-[11.5px] pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                      <span className="font-mono tnum text-[var(--ink-faint)]">持续更新中</span>
+                      <span className="font-semibold text-[var(--brand)] inline-flex items-center gap-0.5">
                         浏览专栏 <ChevronRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
@@ -587,34 +640,37 @@ export default function WorkbenchHome({
             </div>
 
             {/* Right 5 cols: GESP / CSP Latest Spotlight */}
-            <div className="xl:col-span-5 wb-card p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+            <div className="xl:col-span-5 wb-card p-4 sm:p-4.5 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] bg-[var(--brand-surface)] text-[var(--brand)]">
+                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.07em] px-2 py-0.5 rounded-[5px] bg-[var(--brand-surface)] text-[var(--brand)]">
                     GESP / CSP
                   </span>
-                  <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                  <h2 className="text-[15px] font-bold text-[var(--ink-primary)]">
                     近期信奥考级精选
                   </h2>
                 </div>
-                <Link href="/topics/gesp/" prefetch={false} className="text-[12px] font-medium text-[var(--brand)] hover:underline">
+                <Link href="/topics/gesp/" prefetch={false} className="text-[12px] font-semibold text-[var(--brand)] hover:underline">
                   考级全集 →
                 </Link>
               </div>
 
               <div className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
-                {spotlightPosts.slice(0, 4).map(sp => (
+                {spotlightPosts.slice(0, 4).map((sp, spIdx) => (
                   <Link
                     key={sp.slug}
                     href={`/${sp.slug}/`}
                     prefetch={false}
-                    className="group flex items-center justify-between gap-2.5 py-1.5 first:pt-0 last:pb-0"
+                    className="group flex items-center justify-between gap-2.5 py-2 first:pt-0.5 last:pb-0.5"
                   >
                     <div className="min-w-0 flex items-center gap-2">
-                      <span className="wb-pill wb-pill-gesp flex-shrink-0">
-                        {getBadgeMeta(sp).label}
+                      <span className="font-mono tnum text-[11px] font-bold text-[var(--ink-faint)] w-4 shrink-0">
+                        0{spIdx + 1}
                       </span>
-                      <span className="text-[13px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand)] truncate transition-colors">
+                      <span className="wb-pill wb-pill-gesp flex-shrink-0">
+                        {getBadgeMeta(sp).label.replace(/^GESP\s*/, '')}
+                      </span>
+                      <span className="text-[13px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] truncate transition-colors">
                         {formatCompactTitle(sp.title)}
                       </span>
                     </div>
@@ -625,18 +681,24 @@ export default function WorkbenchHome({
                 ))}
               </div>
 
-              <div className="pt-2 border-t flex items-center justify-between gap-2 text-[12px]" style={{ borderColor: 'var(--border-hairline)' }}>
-                <span className="text-[var(--ink-muted)] truncate">配套 240 关互动刷题与 108 套真题</span>
-                <a
-                  href="https://oi.coderli.com/?utm_source=coderli_spotlight"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 font-semibold text-[var(--brand)] hover:underline flex-shrink-0"
-                >
-                  <span>进入 OI 闯关</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
+              <a
+                href="https://oi.coderli.com/?utm_source=coderli_spotlight"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group px-3 py-2 rounded-[8px] flex items-center justify-between gap-2 text-[12px] transition-colors"
+                style={{
+                  backgroundColor: 'var(--brand-surface)',
+                  boxShadow: '0 0 0 1px var(--brand-border)',
+                }}
+              >
+                <span className="font-medium text-[var(--ink-primary)] truncate">
+                  配套 <strong className="text-[var(--brand)]">240 关互动刷题</strong> + 108 套真题实战
+                </span>
+                <span className="inline-flex items-center gap-0.5 font-bold text-[var(--brand)] flex-shrink-0">
+                  <span>去刷题</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </span>
+              </a>
             </div>
           </section>
         )}
@@ -807,29 +869,46 @@ export default function WorkbenchHome({
               style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
             >
               <AlignJustify className="w-3.5 h-3.5" />
-              <span>{compact ? '标准模式' : '紧凑模式'}</span>
+              <span>{compact ? '卡片流视图' : '紧凑索引表'}</span>
             </button>
           </div>
         </div>
 
-        {/* Precision Index Data Table */}
+        {/* v3.0 Editorial Article Feed + In-Feed Native Monetization Ads */}
         <div className="wb-card overflow-hidden">
-          {/* Desktop Table Header */}
-          <div
-            aria-hidden="true"
-            className="hidden md:grid grid-cols-[88px_96px_minmax(0,1fr)_90px_58px_18px] items-center gap-3 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--ink-muted)] border-b"
-            style={{
-              backgroundColor: 'var(--bg-subtle)',
-              borderColor: 'var(--border-strong)',
-            }}
-          >
-            <span>级别 / 专栏</span>
-            <span>题号 / 类型</span>
-            <span>标题与核心考点</span>
-            <span className="text-right">发布日期</span>
-            <span className="text-right">时长</span>
-            <span />
-          </div>
+          {/* Desktop Header (Compact Table Mode Only) */}
+          {compact ? (
+            <div
+              aria-hidden="true"
+              className="hidden md:grid grid-cols-[88px_96px_minmax(0,1fr)_90px_58px_18px] items-center gap-3 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--ink-muted)] border-b"
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                borderColor: 'var(--border-strong)',
+              }}
+            >
+              <span>级别 / 专栏</span>
+              <span>题号 / 类型</span>
+              <span>标题与核心考点</span>
+              <span className="text-right">发布日期</span>
+              <span className="text-right">时长</span>
+              <span />
+            </div>
+          ) : (
+            <div
+              className="flex items-center justify-between px-4 sm:px-5 py-2.5 text-[12px] text-[var(--ink-muted)] border-b"
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                borderColor: 'var(--border-hairline)',
+              }}
+            >
+              <span className="font-semibold text-[var(--ink-secondary)]">
+                精选内容清单 · 按更新时间倒序
+              </span>
+              <span className="font-mono tnum text-[11.5px]">
+                第 {safePage} / {totalPages} 页 · 共 {totalCountDisplay.toLocaleString()} 篇
+              </span>
+            </div>
+          )}
 
           {isLoadingFull && pagePosts.length === 0 ? (
             <div className="py-12 text-center text-[13px] text-[var(--ink-muted)]">
@@ -877,7 +956,7 @@ export default function WorkbenchHome({
             </div>
           ) : (
             <div>
-              {pagePosts.map(post => {
+              {pagePosts.map((post, idx) => {
                 const badge = getBadgeMeta(post);
                 const pid = extractProblemId(post.title, post.slug);
                 const kind = classifyPostKind(post);
@@ -890,77 +969,177 @@ export default function WorkbenchHome({
                     ? 'wb-pill-contest'
                     : 'wb-pill-arch';
 
+                const showTopFeedAd = idx === 3 && pagePosts.length >= 6;
+                const showMidFeedAd = idx === 9 && pagePosts.length >= 12;
+
                 return (
-                  <Link
-                    key={post.slug}
-                    href={`/${post.slug}/`}
-                    prefetch={false}
-                    title={post.title}
-                    className={`group flex flex-wrap md:grid md:grid-cols-[88px_96px_minmax(0,1fr)_90px_58px_18px] items-center justify-between gap-x-3 gap-y-1.5 px-3.5 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors ${
-                      compact ? 'py-2' : 'py-2.5 md:py-2.5'
-                    }`}
-                    style={{ borderColor: 'var(--border-hairline)' }}
-                  >
-                    {/* Col 1: Semantic Track Badge */}
-                    <span className={`wb-pill ${pillCls} order-1`}>{badge.label}</span>
+                  <React.Fragment key={post.slug}>
+                    {compact ? (
+                      <Link
+                        href={`/${post.slug}/`}
+                        prefetch={false}
+                        title={post.title}
+                        className="group flex flex-wrap md:grid md:grid-cols-[88px_96px_minmax(0,1fr)_90px_58px_18px] items-center justify-between gap-x-3 gap-y-1.5 px-3.5 py-2 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors"
+                        style={{ borderColor: 'var(--border-hairline)' }}
+                      >
+                        <span className={`wb-pill ${pillCls} order-1`}>{badge.label}</span>
 
-                    {/* Col 2: Problem ID or Content Type (desktop) */}
-                    <span className="hidden md:inline-flex items-center gap-1.5 min-w-0 order-2">
-                      {pid ? (
-                        <span className="font-mono tnum text-[12px] font-semibold text-[var(--ink-primary)]">
-                          {pid}
+                        <span className="hidden md:inline-flex items-center gap-1.5 min-w-0 order-2">
+                          {pid ? (
+                            <span className="font-mono tnum text-[12px] font-semibold text-[var(--ink-primary)]">
+                              {pid}
+                            </span>
+                          ) : kind === 'syllabus' ? (
+                            <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
+                              <PenLine className="w-3.5 h-3.5 flex-shrink-0" />
+                              <span>考纲精讲</span>
+                            </span>
+                          ) : kind === 'arch' ? (
+                            <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
+                              <Monitor className="w-3.5 h-3.5 flex-shrink-0" />
+                              <span className="truncate">{post.series ? '专题连载' : post.subtopic || '工程实战'}</span>
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
+                              <Code2 className="w-3.5 h-3.5 flex-shrink-0" />
+                              <span>题解笔记</span>
+                            </span>
+                          )}
                         </span>
-                      ) : kind === 'syllabus' ? (
-                        <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
-                          <PenLine className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span>考纲精讲</span>
-                        </span>
-                      ) : kind === 'arch' ? (
-                        <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
-                          <Monitor className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span className="truncate">{post.series ? '专题连载' : post.subtopic || '工程实战'}</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
-                          <Code2 className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span>题解笔记</span>
-                        </span>
-                      )}
-                    </span>
 
-                    {/* Col 3: Title + Core Takeaway */}
-                    <div className="order-3 flex-[1_0_100%] md:flex-initial min-w-0">
-                      <div className="wb-table-title font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand)] line-clamp-2 md:line-clamp-1 transition-colors">
-                        {formatCompactTitle(post.title)}
-                      </div>
-                      {!compact && post.excerpt ? (
-                        <div className="wb-table-excerpt text-[var(--ink-muted)] truncate mt-0.5">
-                          {post.excerpt}
+                        <div className="order-3 flex-[1_0_100%] md:flex-initial min-w-0">
+                          <div className="wb-table-title font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand)] line-clamp-2 md:line-clamp-1 transition-colors">
+                            {formatCompactTitle(post.title)}
+                          </div>
                         </div>
-                      ) : null}
-                    </div>
 
-                    {/* Col 4: Date */}
-                    <time
-                      dateTime={post.date}
-                      className="order-2 md:order-4 ml-auto md:ml-0 text-right font-mono tnum text-[11.5px] md:text-[12px] text-[var(--ink-muted)] whitespace-nowrap"
-                    >
-                      {post.date}
-                    </time>
+                        <time
+                          dateTime={post.date}
+                          className="order-2 md:order-4 ml-auto md:ml-0 text-right font-mono tnum text-[11.5px] md:text-[12px] text-[var(--ink-muted)] whitespace-nowrap"
+                        >
+                          {post.date}
+                        </time>
 
-                    {/* Col 5: Read Time (desktop) */}
-                    <span className="hidden md:block order-5 text-right font-mono tnum text-[12px] text-[var(--ink-muted)] whitespace-nowrap">
-                      {formatReadTimeCompact(post.readTime)}
-                    </span>
+                        <span className="hidden md:block order-5 text-right font-mono tnum text-[12px] text-[var(--ink-muted)] whitespace-nowrap">
+                          {formatReadTimeCompact(post.readTime)}
+                        </span>
 
-                    {/* Col 6: Chevron (desktop) */}
-                    <span
-                      aria-hidden="true"
-                      className="hidden md:grid place-items-center order-6 text-[var(--ink-faint)] opacity-70 group-hover:opacity-100 group-hover:text-[var(--brand)] transition-colors"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </span>
-                  </Link>
+                        <span
+                          aria-hidden="true"
+                          className="hidden md:grid place-items-center order-6 text-[var(--ink-faint)] opacity-70 group-hover:opacity-100 group-hover:text-[var(--brand)] transition-colors"
+                        >
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/${post.slug}/`}
+                        prefetch={false}
+                        title={post.title}
+                        className="wb-feed-row group block px-4 sm:px-5 py-3.5 sm:py-4 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors"
+                        style={{ borderColor: 'var(--border-hairline)' }}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
+                          <div className="min-w-0 flex-1">
+                            {/* Top Meta Chip Row */}
+                            <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                              <span className={`wb-pill ${pillCls}`}>{badge.label}</span>
+                              {pid && (
+                                <span
+                                  className="font-mono tnum text-[11px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
+                                  style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+                                >
+                                  {pid}
+                                </span>
+                              )}
+                              {post.series && (
+                                <span
+                                  className="text-[11px] font-medium px-2 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
+                                  style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+                                >
+                                  连载 · {post.series}
+                                </span>
+                              )}
+                              {!pid && !post.series && (
+                                <span className="inline-flex items-center gap-1 text-[11.5px] text-[var(--ink-muted)]">
+                                  {kind === 'syllabus' ? (
+                                    <>
+                                      <PenLine className="w-3 h-3" />
+                                      <span>考纲精讲</span>
+                                    </>
+                                  ) : kind === 'arch' ? (
+                                    <>
+                                      <Monitor className="w-3 h-3" />
+                                      <span>{post.subtopic || '工程实战'}</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Code2 className="w-3 h-3" />
+                                      <span>题解笔记</span>
+                                    </>
+                                  )}
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Prominent Article Headline */}
+                            <h3 className="text-[15.5px] sm:text-[16px] font-semibold tracking-[-0.012em] leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-2">
+                              {formatCompactTitle(post.title)}
+                            </h3>
+
+                            {/* Rich Editorial Summary Excerpt */}
+                            {post.excerpt && (
+                              <p className="text-[13px] text-[var(--ink-muted)] line-clamp-2 mt-1 leading-relaxed">
+                                {post.excerpt}
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Right Column: Clean Date, Reading Time & Action Cue */}
+                          <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-1.5 shrink-0 sm:pt-1">
+                            <time
+                              dateTime={post.date}
+                              className="font-mono tnum text-[12px] font-medium text-[var(--ink-secondary)] whitespace-nowrap"
+                            >
+                              {post.date}
+                            </time>
+                            <div className="inline-flex items-center gap-2 text-[11.5px] text-[var(--ink-muted)] font-mono tnum">
+                              <span>{formatReadTimeCompact(post.readTime)}</span>
+                              <span className="hidden sm:inline-flex items-center gap-0.5 font-sans font-semibold text-[var(--brand)] opacity-80 group-hover:opacity-100">
+                                阅读
+                                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    )}
+
+                    {/* High-Viewability Native In-Feed Ad #1 (After 4th Article) */}
+                    {showTopFeedAd && (
+                      <GoogleAd
+                        slot="9656071817"
+                        format="fluid"
+                        layoutKey="-eu-2+fi-5k-by"
+                        variant="in-feed"
+                        minHeight={104}
+                        instanceKey={`feed-ad-1-p${safePage}-${scope.kind}-${typeTab}`}
+                        label="赞助推荐 · 信息流精选"
+                      />
+                    )}
+
+                    {/* High-Viewability Native In-Feed Ad #2 (After 10th Article) */}
+                    {showMidFeedAd && (
+                      <GoogleAd
+                        slot="2477304429"
+                        format="auto"
+                        variant="in-feed"
+                        minHeight={104}
+                        instanceKey={`feed-ad-2-p${safePage}-${scope.kind}-${typeTab}`}
+                        label="赞助推荐 · 开发者生态"
+                      />
+                    )}
+                  </React.Fragment>
                 );
               })}
             </div>
@@ -1080,13 +1259,14 @@ export default function WorkbenchHome({
           </div>
         </div>
 
-        {/* Single Clean Below-the-Fold AdSense Unit (Preserves monetization without polluting hero) */}
+        {/* Bottom Horizontal Banner AdSense Unit */}
         <GoogleAd
-          slot="9656071817"
-          format="fluid"
-          layoutKey="-eu-2+fi-5k-by"
-          minHeight={90}
-          label="广告位 · 首页索引底部"
+          slot="6416549436"
+          format="auto"
+          variant="banner"
+          minHeight={95}
+          instanceKey="home-bottom-banner"
+          label="赞助推荐 · 合作伙伴"
         />
       </div>
     </div>
