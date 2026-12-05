@@ -45,14 +45,32 @@ type ScopeFilter =
 
 type TypeTab = 'all' | 'syllabus' | 'problem' | 'arch';
 
+export interface FeaturedSeriesItem {
+  name: string;
+  topic: PostCardMeta['topic'];
+  topicName: string;
+  count: number;
+  latestDate: string;
+  latestSlug: string;
+  latestTitle: string;
+  latestExcerpt: string;
+}
+
 interface WorkbenchHomeProps {
   initialPosts: PostCardMeta[];
   stats: WorkbenchSidebarStats;
+  featuredSeries?: FeaturedSeriesItem[];
+  spotlightPosts?: PostCardMeta[];
 }
 
 const PAGE_SIZE = 15;
 
-export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProps) {
+export default function WorkbenchHome({
+  initialPosts,
+  stats,
+  featuredSeries = [],
+  spotlightPosts = [],
+}: WorkbenchHomeProps) {
   const [allPosts, setAllPosts] = useState<PostCardMeta[]>(initialPosts);
   const [hasLoadedFull, setHasLoadedFull] = useState(false);
   const [isLoadingFull, setIsLoadingFull] = useState(false);
@@ -258,7 +276,7 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
             </a>
           </div>
 
-          {/* Group 1: GESP C++ Levels 1-8 */}
+          {/* Group 1: GESP C++ Levels 1-8 (Stitch 2-Col Compact Grid — keeps all 3 tracks above the fold) */}
           <div className="mb-3">
             <div className="flex items-center justify-between px-2.5 pb-1.5 wb-sb-group-title font-semibold uppercase tracking-[0.04em] text-[var(--ink-muted)]">
               <Link
@@ -270,28 +288,28 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
               </Link>
               <span className="font-mono tnum">{stats.gespTotal}</span>
             </div>
-            {GESP_LEVELS.map(spec => {
-              const cnt = stats.gespLevels[spec.level] || 0;
-              const active = scope.kind === 'gesp-level' && scope.level === spec.level;
-              const levelHref = getCategoryLink('GESP', spec.level);
-              return (
-                <a
-                  key={spec.level}
-                  href={levelHref}
-                  onClick={e => handleScopeLinkClick(e, { kind: 'gesp-level', level: spec.level })}
-                  className="wb-sb-item"
-                  data-active={active}
-                >
-                  <span className="flex items-center gap-2 min-w-0">
-                    <BookOpen className="w-4 h-4 flex-shrink-0" />
-                    <span className="truncate">{spec.label}</span>
-                  </span>
-                  <span className="font-mono tnum wb-sb-count text-[var(--ink-faint)]">
-                    {cnt}
-                  </span>
-                </a>
-              );
-            })}
+            <div className="grid grid-cols-2 gap-1 px-1 mb-1">
+              {GESP_LEVELS.map(spec => {
+                const cnt = stats.gespLevels[spec.level] || 0;
+                const active = scope.kind === 'gesp-level' && scope.level === spec.level;
+                const levelHref = getCategoryLink('GESP', spec.level);
+                return (
+                  <a
+                    key={spec.level}
+                    href={levelHref}
+                    onClick={e => handleScopeLinkClick(e, { kind: 'gesp-level', level: spec.level })}
+                    className="wb-level-chip"
+                    data-active={active}
+                    title={`${spec.label} (${cnt} 篇)`}
+                  >
+                    <span className="truncate">{spec.level}</span>
+                    <span className="font-mono tnum text-[11.5px] opacity-70 flex-shrink-0">
+                      {cnt}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
             {stats.gespOther > 0 && (
               <a
                 href="/topics/gesp/"
@@ -473,6 +491,155 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
             </div>
           </div>
         </div>
+
+        {/* Stitch Editorial Featured Series & GESP Spotlight Shelf (Default View Only) */}
+        {scope.kind === 'all' && typeTab === 'all' && !quickQuery.trim() && (featuredSeries.length > 0 || spotlightPosts.length > 0) && (
+          <section
+            aria-label="精选技术连载与考级聚焦"
+            className="grid grid-cols-1 xl:grid-cols-12 gap-3 mb-4"
+          >
+            {/* Left 7 cols: Ongoing Technical Series Shelf */}
+            <div className="xl:col-span-7 wb-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] bg-[var(--brand-surface)] text-[var(--brand)]">
+                    SERIES
+                  </span>
+                  <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                    精选工程连载与专题
+                  </h2>
+                </div>
+                <div className="flex items-center gap-2.5 text-[12px] font-medium">
+                  <Link href="/topics/ai/" prefetch={false} className="text-[var(--ink-secondary)] hover:text-[var(--brand)] transition-colors">
+                    AI 工程 ({stats.aiCount})
+                  </Link>
+                  <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
+                  <Link href="/topics/java/" prefetch={false} className="text-[var(--ink-secondary)] hover:text-[var(--brand)] transition-colors">
+                    Java 架构 ({stats.javaCount})
+                  </Link>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {featuredSeries.slice(0, 2).map(s => (
+                  <Link
+                    key={s.name}
+                    href={`/${s.latestSlug}/`}
+                    prefetch={false}
+                    className="group rounded-[7px] p-3 flex flex-col justify-between gap-2 transition-colors bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)]"
+                    style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1.5 mb-1">
+                        <span className={`wb-pill ${s.topic === 'ai' ? 'wb-pill-ai' : 'wb-pill-arch'}`}>
+                          {s.topicName}
+                        </span>
+                        <span className="font-mono tnum text-[11px] text-[var(--ink-muted)]">
+                          共 {s.count} 篇
+                        </span>
+                      </div>
+                      <div className="text-[14px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-1">
+                        {s.name}
+                      </div>
+                      <p className="text-[12px] text-[var(--ink-muted)] line-clamp-2 mt-1 leading-relaxed">
+                        {s.latestExcerpt || formatCompactTitle(s.latestTitle)}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between text-[11.5px] pt-1.5 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                      <span className="font-mono tnum text-[var(--ink-faint)]">更新 {s.latestDate}</span>
+                      <span className="font-medium text-[var(--brand)] inline-flex items-center gap-0.5">
+                        进入连读 <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+
+                {featuredSeries.length < 2 && (
+                  <Link
+                    href="/topics/java/"
+                    prefetch={false}
+                    className="group rounded-[7px] p-3 flex flex-col justify-between gap-2 transition-colors bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)]"
+                    style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1.5 mb-1">
+                        <span className="wb-pill wb-pill-arch">Java 架构</span>
+                        <span className="font-mono tnum text-[11px] text-[var(--ink-muted)]">
+                          {stats.javaCount} 篇沉淀
+                        </span>
+                      </div>
+                      <div className="text-[14px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-1">
+                        现代 Java 服务端架构与源码演进
+                      </div>
+                      <p className="text-[12px] text-[var(--ink-muted)] line-clamp-2 mt-1 leading-relaxed">
+                        涵盖虚拟线程并发、JVM 底层机制、高可用中间件与工程重构复盘。
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between text-[11.5px] pt-1.5 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                      <span className="font-mono tnum text-[var(--ink-faint)]">系列连载中</span>
+                      <span className="font-medium text-[var(--brand)] inline-flex items-center gap-0.5">
+                        浏览专栏 <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Right 5 cols: GESP / CSP Latest Spotlight */}
+            <div className="xl:col-span-5 wb-card p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] bg-[var(--brand-surface)] text-[var(--brand)]">
+                    GESP / CSP
+                  </span>
+                  <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                    近期信奥考级精选
+                  </h2>
+                </div>
+                <Link href="/topics/gesp/" prefetch={false} className="text-[12px] font-medium text-[var(--brand)] hover:underline">
+                  考级全集 →
+                </Link>
+              </div>
+
+              <div className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
+                {spotlightPosts.slice(0, 4).map(sp => (
+                  <Link
+                    key={sp.slug}
+                    href={`/${sp.slug}/`}
+                    prefetch={false}
+                    className="group flex items-center justify-between gap-2.5 py-1.5 first:pt-0 last:pb-0"
+                  >
+                    <div className="min-w-0 flex items-center gap-2">
+                      <span className="wb-pill wb-pill-gesp flex-shrink-0">
+                        {getBadgeMeta(sp).label}
+                      </span>
+                      <span className="text-[13px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand)] truncate transition-colors">
+                        {formatCompactTitle(sp.title)}
+                      </span>
+                    </div>
+                    <span className="font-mono tnum text-[11px] text-[var(--ink-faint)] flex-shrink-0">
+                      {sp.date.slice(5)}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="pt-2 border-t flex items-center justify-between gap-2 text-[12px]" style={{ borderColor: 'var(--border-hairline)' }}>
+                <span className="text-[var(--ink-muted)] truncate">配套 240 关互动刷题与 108 套真题</span>
+                <a
+                  href="https://oi.coderli.com/?utm_source=coderli_spotlight"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 font-semibold text-[var(--brand)] hover:underline flex-shrink-0"
+                >
+                  <span>进入 OI 闯关</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Mobile-Only Horizontal Scrollable GESP Level Strip */}
         <div
@@ -715,7 +882,9 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
                 const pid = extractProblemId(post.title, post.slug);
                 const kind = classifyPostKind(post);
                 const pillCls =
-                  badge.track === 'gesp'
+                  post.topic === 'ai'
+                    ? 'wb-pill-ai'
+                    : badge.track === 'gesp'
                     ? 'wb-pill-gesp'
                     : badge.track === 'contest'
                     ? 'wb-pill-contest'
@@ -749,7 +918,7 @@ export default function WorkbenchHome({ initialPosts, stats }: WorkbenchHomeProp
                       ) : kind === 'arch' ? (
                         <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">
                           <Monitor className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span className="truncate">{post.subtopic || '工程实战'}</span>
+                          <span className="truncate">{post.series ? '专题连载' : post.subtopic || '工程实战'}</span>
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)] truncate">

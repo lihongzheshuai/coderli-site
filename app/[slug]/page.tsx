@@ -322,9 +322,10 @@ export default async function PostPage({ params }: PageProps) {
       </aside>
 
       {/* =========================================================
-          CENTER READING WORKBENCH CANVAS
+          CENTER READING WORKBENCH CANVAS (Elevated Editorial Sheet)
          ========================================================= */}
-      <article className="w-full max-w-[810px] mx-auto px-4 sm:px-7 lg:px-9 py-5 lg:py-6 min-w-0">
+      <article className="w-full max-w-[856px] mx-auto px-3 sm:px-6 lg:px-7 py-4 lg:py-6 min-w-0">
+        <div className="wb-card px-4 sm:px-7 lg:px-9 py-5 lg:py-7">
         {/* Compact Breadcrumb */}
         <nav
           aria-label="面包屑导航"
@@ -369,6 +370,8 @@ export default async function PostPage({ params }: PageProps) {
             <span className="block text-[12.5px] font-semibold text-[var(--ink-primary)] truncate">
               {post.topic === 'gesp' && post.subtopic?.includes('级')
                 ? `GESP ${post.subtopic}`
+                : post.series
+                ? post.topicName
                 : post.subtopic || post.topicName}
             </span>
           </div>
@@ -377,10 +380,10 @@ export default async function PostPage({ params }: PageProps) {
             style={{ borderColor: 'var(--border-hairline)' }}
           >
             <span className="block text-[11px] text-[var(--ink-muted)] mb-0.5">
-              {problemId ? '题号标识' : '核心标签'}
+              {problemId ? '题号标识' : post.series ? '所属系列' : '核心标签'}
             </span>
             <span className="block text-[12.5px] font-semibold font-mono text-[var(--ink-primary)] truncate">
-              {problemId || post.tags[0] || post.topicName}
+              {problemId || post.series || post.tags[0] || post.topicName}
             </span>
           </div>
           <div
@@ -401,12 +404,63 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* TL;DR Takeaway Box (GEO Direct Answer & Fast Exam Recap) */}
+        {/* Horizontal Series Progress Banner (Stitch Editorial Pattern) */}
+        {post.series && series.items.length > 0 && (
+          <div
+            className="rounded-[8px] px-3.5 py-2.5 mb-4"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              boxShadow: '0 0 0 1px var(--border-hairline)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <BookOpen className="w-3.5 h-3.5 text-[var(--brand)] flex-shrink-0" />
+                <span className="text-[12px] font-semibold text-[var(--ink-primary)] truncate">
+                  系列连载 · {post.series}
+                </span>
+              </div>
+              <span className="font-mono tnum text-[11px] text-[var(--ink-muted)] flex-shrink-0">
+                已发布 {series.totalInSeries} 篇
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {series.items.map((item, idx) => {
+                const isCurrent = item.slug === post.slug;
+                return (
+                  <Link
+                    key={item.slug}
+                    href={`/${item.slug}/`}
+                    prefetch={false}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[12px] transition-colors ${
+                      isCurrent
+                        ? 'font-semibold text-[var(--brand)] bg-[var(--brand-surface)]'
+                        : 'font-medium text-[var(--ink-secondary)] bg-[var(--bg-surface-elevated)] hover:text-[var(--brand)]'
+                    }`}
+                    style={{
+                      boxShadow: isCurrent
+                        ? 'inset 0 0 0 1px var(--brand-border)'
+                        : '0 0 0 1px var(--border-hairline)',
+                    }}
+                  >
+                    <span className="font-mono tnum text-[11px] opacity-75">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="max-w-[380px] truncate">{formatCompactTitle(item.title)}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* TL;DR Takeaway Box (Stitch Mint-Rail Callout) */}
         {post.excerpt && (
           <div
-            className="rounded-[8px] px-3.5 py-2.5 mb-5"
+            className="rounded-[8px] px-4 py-3 mb-5 border-l-[3px]"
             style={{
               backgroundColor: 'var(--brand-surface)',
+              borderLeftColor: 'var(--brand)',
               boxShadow: 'inset 0 0 0 1px var(--brand-border)',
             }}
           >
@@ -564,6 +618,7 @@ export default async function PostPage({ params }: PageProps) {
 
         {/* Comments Section (Phase 1 XSS-hardened) */}
         <Comments slug={post.slug} postTitle={post.title} />
+        </div>
       </article>
 
       {/* =========================================================

@@ -448,6 +448,17 @@ export default function Header({ postCount }: HeaderProps) {
               </span>
             </Link>
             <Link
+              href="/topics/ai/"
+              prefetch={false}
+              className="wb-sb-item"
+              data-active={pathname.startsWith('/topics/ai')}
+            >
+              <span className="flex items-center gap-2">
+                <Zap className="w-3.5 h-3.5" />
+                <span>AI 工程</span>
+              </span>
+            </Link>
+            <Link
               href="/topics/java/"
               prefetch={false}
               className="wb-sb-item"
