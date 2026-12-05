@@ -1,10 +1,11 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1048 | 最新更新：2026-12-06 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1049 | 最新更新：2026-12-06 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (569 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (570 篇)
 
 - [八级] [【GESP/CSP考点精讲】GESP八级 / CSP-S 必背：最小生成树（Kruskal vs Prim）与并查集“路径压缩”的极速原理](https://www.coderli.com/gesp-8-knowledge-mst-kruskal-prim-dsu/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-mst-kruskal-prim-dsu.md), 2026-12-06): 工程队要给山区的 V 个村庄架设光纤，任意两个村庄之间拉线的施工费用各不相同。我们的目标不是让某个村庄单独到中心镇最近，而是让全部 V 个村庄互相连通，同时让整张光纤网的总施工费压到最低——这就是图论中最经典的最小生成树（Minimum Spanning Tree，简称 MST）...
+- [考级精选题解] [小学几年级学C++最合适？别盲报图形化和Python](https://www.coderli.com/child-coding-start-scratch-python-cpp-guide/) ([MD](https://www.coderli.com/md/child-coding-start-scratch-python-cpp-guide.md), 2026-12-06): 面向小学与初中观望家长，用大白话和带中文注释的C++11入门代码讲清Scratch图形化、Python和C++的核心区别、几年级学C++最合适以及报课3大避坑要点，附高清一图通与免登录在线选课匹配自测。
 - [八级] [【GESP/CSP考点精讲】GESP八级 / CSP-S 必背：三大最短路算法终极辨析——为什么 Floyd 的 k 必须在最外层？为什么 Dijkstra 怕负权边？](https://www.coderli.com/gesp-8-knowledge-shortest-path-algorithms/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-shortest-path-algorithms.md), 2026-12-05): 打开手机地图查路线，导航软件要解决的核心问题就是图论最短路。在每条边长度都相等的无权图里，用普通队列做一次广度优先搜索（BFS）就能搞定；但只要每条路有了不同的里程或过路费（变成带权图），BFS 立刻就会算错。进入 GESP 八级与 CSP-S 考场后，Floyd、Dijkstr...
 - [考级精选题解] [GESP 1-2级这6个低级失误，考场白丢20分！](https://www.coderli.com/gesp-1-2-silly-mistakes-guide/) ([MD](https://www.coderli.com/md/gesp-1-2-silly-mistakes-guide.md), 2026-12-05): 面向GESP C++ 1-2级入门考生与家长，用通俗例子和带中文注释的C++11短代码拆解6个最高发的低级失误，附手机竖版一图通与免费8题在线排雷自测。
 - [七级] [【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：有向无环图（DAG）与拓扑排序——如何用入度表（Kahn 算法）判环与求关键路径？](https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/) ([MD](https://www.coderli.com/md/gesp-7-knowledge-topological-sort-dag.md), 2026-12-04): 无论是在大学选课表里“必须先修完《数据结构》才能修《算法设计》”，还是大型工程项目里“只有地基与钢构两道前置工序全部完工，才能开始主体封顶”，亦或是编译器解析模块之间的依赖关系，本质上都是在面对一张带先后约束的有向图。面对错综复杂的依赖网，GESP 七级/八级与 CSP-S 考场...

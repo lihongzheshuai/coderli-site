@@ -21,6 +21,21 @@
       <category>考点精讲</category>
     </item>
     <item>
+      <title>小学几年级学C++最合适？别盲报图形化和Python</title>
+      <link>https://www.coderli.com/child-coding-start-scratch-python-cpp-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/child-coding-start-scratch-python-cpp-guide/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向小学与初中观望家长，用大白话和带中文注释的C++11入门代码讲清Scratch图形化、Python和C++的核心区别、几年级学C++最合适以及报课3大避坑要点，附高清一图通与免登录在线选课匹配自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>少儿编程</category>
+      <category>C++</category>
+      <category>Scratch</category>
+      <category>Python</category>
+      <category>家长规划</category>
+    </item>
+    <item>
       <title>JDK 21/25 现代并发（一）：虚拟线程 M:N 调度原理与高并发 IO 适用边界</title>
       <link>https://www.coderli.com/java-concurrency-01-virtual-threads-mn-scheduling/</link>
       <guid isPermaLink="true">https://www.coderli.com/java-concurrency-01-virtual-threads-mn-scheduling/</guid>
@@ -654,19 +669,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>二级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP三级 / CSP-J 必背：为什么 0.1+0.2≠0.3？十进制小数转二进制与 double 判等规范</title>
-      <link>https://www.coderli.com/gesp-3-knowledge-floating-point-precision/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-3-knowledge-floating-point-precision/</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中写下最简单的条件判断 if (0.1 + 0.2 == 0.3)，程序运行的结果竟然是 false（假）？为什么十进制里短短一位的有限小数 0.1，放进计算机内存后却变成了一串永远写不完的二进制无限循环小数？在 GESP 三级认证客观题以及 CSP-J 初赛进...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>三级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
