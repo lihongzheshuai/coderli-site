@@ -5,8 +5,22 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP八级 / CSP-J/S 初赛必背：排列组合四大经典模型——捆绑法、插空法、隔板法与圆排列秒杀公式</title>
+      <link>https://www.coderli.com/gesp-8-knowledge-combinatorics-models/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-combinatorics-models/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>一到 GESP 八级认证与 CSP-J/S 初赛的数学计数题，很多同学明明背熟了排列数 A_n^m 和组合数 C_n^m 的公式，一上手却还是算得心虚：几个同学排队要求“必须站一起”或“绝不能挨着”怎么算才不重不漏？把完全相同的苹果分给小朋友，“每人至少 1 个”和“允许有人分到...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>八级</category>
+      <category>CSP-J</category>
+      <category>CSP-S</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
     <item>
       <title>【GESP/CSP考点精讲】GESP八级 / CSP-S 必背：最小生成树（Kruskal vs Prim）与并查集“路径压缩”的极速原理</title>
       <link>https://www.coderli.com/gesp-8-knowledge-mst-kruskal-prim-dsu/</link>
@@ -656,19 +670,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>三级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP二级 / CSP-J 必背：ASCII 码表的隐藏规律与字符算术转换技巧</title>
-      <link>https://www.coderli.com/gesp-2-knowledge-ascii-char-arithmetic/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2-knowledge-ascii-char-arithmetic/</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中把字符 &apos;5&apos; 直接赋给整型变量 int a = &apos;5&apos;;，输出的居然是 53 而不是 5？为什么小写字母 &apos;a&apos; 的编码（97）反而比大写字母 &apos;A&apos; 的编码（65）大了整整 32？在 GESP 二级认证客观题以及 CSP-J 初赛阅读程序与复赛字符串处理中...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>二级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
