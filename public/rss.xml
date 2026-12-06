@@ -22,6 +22,21 @@
       <category>考点精讲</category>
     </item>
     <item>
+      <title>GESP 2级循环嵌套总写乱？用电影院选座3步秒懂</title>
+      <link>https://www.coderli.com/gesp-2-nested-loop-patterns-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2-nested-loop-patterns-guide/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向GESP C++ 1-3级学生与家长，用生活比喻和带中文注释的C++11实测代码讲透循环嵌套与图形打印万能三步公式，附1640px高清一图通与永久免登录8题实战自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>GESP二级</category>
+      <category>C++</category>
+      <category>循环嵌套</category>
+      <category>图形打印</category>
+      <category>互动自测</category>
+    </item>
+    <item>
       <title>【GESP/CSP考点精讲】GESP八级 / CSP-S 必背：最小生成树（Kruskal vs Prim）与并查集“路径压缩”的极速原理</title>
       <link>https://www.coderli.com/gesp-8-knowledge-mst-kruskal-prim-dsu/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-mst-kruskal-prim-dsu/</guid>
@@ -660,19 +675,6 @@
       <category>C++</category>
       <category>字符串</category>
       <category>模拟</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP三级 / CSP-J 必背：位运算（&amp;、|、^、~）底层逻辑与异或消去律实战</title>
-      <link>https://www.coderli.com/gesp-3-knowledge-bitwise-operators/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-3-knowledge-bitwise-operators/</guid>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中计算按位取反 ~5，程序输出的结果不是 0 也不是 -5，而是一个让人摸不着头脑的 -6？为什么面对一千万个整数、要求在禁止使用数组（仅限 O(1) 额外内存）的严苛条件下找出唯一落单的那个数字时，仅仅靠一个异或符号 ^ 就能在几行代码内瞬间秒杀？在 GESP...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>三级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
     </item>
   </channel>
 </rss>
