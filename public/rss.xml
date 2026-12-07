@@ -8,6 +8,21 @@
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>数学一般能学C++和信奥吗？1-8级门槛一图看懂</title>
+      <link>https://www.coderli.com/gesp-math-threshold-1-to-8-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-math-threshold-1-to-8-guide/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向全体信奥家长，用大白话和带中文注释的C++11实测代码讲透CCF GESP 1-8级到底需要几年级校内数学基础、为什么1-4级不需要奥数、5-8级数学如何帮程序提速，附1640px高清一图通与永久免登录自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>家长规划</category>
+      <category>数学基础</category>
+      <category>少儿编程</category>
+      <category>互动自测</category>
+    </item>
+    <item>
       <title>【GESP/CSP考点精讲】GESP八级 / CSP-J/S 必背：容斥原理、全错位排列（D_n）递推推导与杨辉三角求组合数</title>
       <link>https://www.coderli.com/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/</guid>
@@ -660,20 +675,6 @@
       <category>动态规划</category>
       <category>递推</category>
       <category>思维</category>
-    </item>
-    <item>
-      <title>【CSP真题】CSP-J 2026 按位与 luogu-P17829 | 适用于 GESP五级 / 六级 练习</title>
-      <link>https://www.coderli.com/csp-j-2026-p17829/</link>
-      <guid isPermaLink="true">https://www.coderli.com/csp-j-2026-p17829/</guid>
-      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
-      <description>CSP-J 2026 第二轮入门组第三题《按位与》（luogu-P17829），要求从 n 个非负整数中选出恰好 m 个数，使它们的二进制按位与（&amp;）结果最大。本题是经典的二进制按位从高到低贪心试填模型，思路清晰、代码极其精炼，适合 GESP 五级与六级考生练习，难度 ⭐⭐⭐☆☆...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>CSP</category>
-      <category>C++</category>
-      <category>位运算</category>
-      <category>贪心</category>
     </item>
   </channel>
 </rss>
