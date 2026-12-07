@@ -1,9 +1,10 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1052 | 最新更新：2026-12-07 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1053 | 最新更新：2026-12-08 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (572 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (573 篇)
 
+- [八级] [【GESP/CSP考点精讲】GESP八级 / CSP-J/S 必背：容斥原理、全错位排列（D_n）递推推导与杨辉三角求组合数](https://www.coderli.com/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-inclusion-exclusion-derangement-pascal.md), 2026-12-08): 在 GESP 八级认证与 CSP-J/S 初赛、复赛中，计数难题经常换着花样考三把“数学手术刀”：统计“满足条件 A、B 或 C 之一”的元素个数时，直接把三个集合加起来为什么总会多算，三集合公式最后又为什么要把三者交集加回来？把 n 封写好收件人的信全部装进错误的信封（全错位排...
 - [八级] [【GESP/CSP考点精讲】GESP八级 / CSP-J/S 初赛必背：排列组合四大经典模型——捆绑法、插空法、隔板法与圆排列秒杀公式](https://www.coderli.com/gesp-8-knowledge-combinatorics-models/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-combinatorics-models.md), 2026-12-07): 一到 GESP 八级认证与 CSP-J/S 初赛的数学计数题，很多同学明明背熟了排列数 A_n^m 和组合数 C_n^m 的公式，一上手却还是算得心虚：几个同学排队要求“必须站一起”或“绝不能挨着”怎么算才不重不漏？把完全相同的苹果分给小朋友，“每人至少 1 个”和“允许有人分到...
 - [考级精选题解] [GESP 2级循环嵌套总写乱？用电影院选座3步秒懂](https://www.coderli.com/gesp-2-nested-loop-patterns-guide/) ([MD](https://www.coderli.com/md/gesp-2-nested-loop-patterns-guide.md), 2026-12-07): 面向GESP C++ 1-3级学生与家长，用生活比喻和带中文注释的C++11实测代码讲透循环嵌套与图形打印万能三步公式，附1640px高清一图通与永久免登录8题实战自测。
 - [八级] [【GESP/CSP考点精讲】GESP八级 / CSP-S 必背：最小生成树（Kruskal vs Prim）与并查集“路径压缩”的极速原理](https://www.coderli.com/gesp-8-knowledge-mst-kruskal-prim-dsu/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-mst-kruskal-prim-dsu.md), 2026-12-06): 工程队要给山区的 V 个村庄架设光纤，任意两个村庄之间拉线的施工费用各不相同。我们的目标不是让某个村庄单独到中心镇最近，而是让全部 V 个村庄互相连通，同时让整张光纤网的总施工费压到最低——这就是图论中最经典的最小生成树（Minimum Spanning Tree，简称 MST）...
