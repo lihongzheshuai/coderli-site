@@ -21,6 +21,22 @@
       <category>考点精讲</category>
     </item>
     <item>
+      <title>GESP 3-4级数组字符串总出错？用储物柜一次讲透</title>
+      <link>https://www.coderli.com/gesp-3-4-array-string-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-3-4-array-string-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向GESP C++ 3-4级学生与家长，用储物柜比喻和带中文注释的C++11实测代码讲清一维/二维数组下标从0、防越界、字符串与ASCII字符算术及考场3大隐形雷区，附1640px高清一图通与永久免登录8题实战自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>GESP三级</category>
+      <category>GESP四级</category>
+      <category>C++</category>
+      <category>数组</category>
+      <category>字符串</category>
+      <category>互动自测</category>
+    </item>
+    <item>
       <title>JDK 21/25 现代并发（二）：虚拟线程 Pinning 排查、JDK 24 JEP 491 与 ScopedValue 改造</title>
       <link>https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/</link>
       <guid isPermaLink="true">https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/</guid>
@@ -659,19 +675,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP二级 / CSP-J 必背：逻辑运算符“短路求值”陷阱与运算符优先级避坑表</title>
-      <link>https://www.coderli.com/gesp-2-knowledge-short-circuit-precedence/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2-knowledge-short-circuit-precedence/</guid>
-      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中执行完 int a = 0, b = 5; bool res = (a != 0) &amp;&amp; (++b &gt; 5); 之后，打印出来的 b 居然还是 5 而不是 6？为什么在复合表达式 (++x == 2) || (++y == 2) &amp;&amp; (++z == 2) 中...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>二级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>

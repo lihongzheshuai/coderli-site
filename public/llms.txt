@@ -1,11 +1,11 @@
 # OneCoder 技术与信奥算法知识库 (coderli.com)
 
-> OneCoder（李宏哲）独立技术博客，始于 2012 年，累计沉淀 1056+ 篇原创技术文章。核心聚焦：CCF GESP C++ 编程能力等级认证（1～8级）考纲微知识点精讲与历年真题题解、CSP-J/S 与 NOIP 信息学奥赛算法推导、Java 服务端架构演进（Spring / Netty / JVM / 日志体系）以及 Python 数据工程实战。所有 C++ 题解代码严格遵循 C++11 标准与考场实战规范。每篇文章均提供纯 Markdown 副本：`https://www.coderli.com/md/<slug>.md`。
+> OneCoder（李宏哲）独立技术博客，始于 2012 年，累计沉淀 1057+ 篇原创技术文章。核心聚焦：CCF GESP C++ 编程能力等级认证（1～8级）考纲微知识点精讲与历年真题题解、CSP-J/S 与 NOIP 信息学奥赛算法推导、Java 服务端架构演进（Spring / Netty / JVM / 日志体系）以及 Python 数据工程实战。所有 C++ 题解代码严格遵循 C++11 标准与考场实战规范。每篇文章均提供纯 Markdown 副本：`https://www.coderli.com/md/<slug>.md`。
 
 ## 权威导航与关联生态 (Core Hubs & Ecosystem)
 
 - [OneCoder 博客首页](https://www.coderli.com/): 最新技术文章与信奥考点精讲更新流
-- [全站博文归档总目录](https://www.coderli.com/archives/): 2012 年至今全部 1056 篇文章静态索引
+- [全站博文归档总目录](https://www.coderli.com/archives/): 2012 年至今全部 1057 篇文章静态索引
 - [GESP C++ 1-8级考级专栏](https://www.coderli.com/topics/gesp/): 覆盖一级至八级考纲考点拆解、易错陷阱与洛谷/官方真题题解
 - [CSP-J/S & NOIP 信奥竞赛专栏](https://www.coderli.com/topics/csp/): 初赛客观题/阅读程序考点与复赛算法真题推导
 - [算法与数据结构专题](https://www.coderli.com/topics/algo/): 排序、二分、前缀和差分、DFS/BFS搜索、动态规划与图论
@@ -14,7 +14,7 @@
 - [Python 与数据工程专栏](https://www.coderli.com/topics/python-data/): Python 工具链、MySQL/PostgreSQL 与大数据实战
 - [GESP / CSP 体系化知识百科 (Wiki)](https://wiki.coderli.com/): 按等级结构化编排的 GESP/CSP/NOIP 知识库
 - [OneCoder 信奥远征互动闯关平台](https://oi.coderli.com/): GESP 1-8级 240 关在线训练、考纲心法与全真模考系统
-- [全量知识目录 (LLMs Full Index)](https://www.coderli.com/llms-full.txt): 包含全站所有 1056 篇文章的完整标题、URL、Markdown 副本与摘要清单
+- [全量知识目录 (LLMs Full Index)](https://www.coderli.com/llms-full.txt): 包含全站所有 1057 篇文章的完整标题、URL、Markdown 副本与摘要清单
 - [RSS 订阅源](https://www.coderli.com/rss.xml): 最新 50 篇文章标准 RSS 2.0 增量源
 
 ## 核心置顶与高频参考指南 (Featured Guides)
@@ -24,6 +24,7 @@
 ## 最新更新文章 (Latest 50 Articles)
 
 - [【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：倍增（Binary Lifting）思想——从 O(log b) 快速幂到树上倍增求最近公共祖先（LCA）](https://www.coderli.com/gesp-8-knowledge-binary-lifting-fast-pow-lca/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-binary-lifting-fast-pow-lca.md), 2026-12-09): 在 GESP 七级/八级认证与 CSP-S 复赛中，每当题目数据范围飙到 10^18 级别的大指数运算，或者在高达 10^5 个节点的树上连续抛出 10^5 次“找两个节点的最近公共祖先（LCA）”询问时，一步步硬算的老办法都会瞬间超时（TLE）。能把这些 O(N) 蜗牛爬行一举...
+- [GESP 3-4级数组字符串总出错？用储物柜一次讲透](https://www.coderli.com/gesp-3-4-array-string-guide/) ([MD](https://www.coderli.com/md/gesp-3-4-array-string-guide.md), 2026-12-09): 面向GESP C++ 3-4级学生与家长，用储物柜比喻和带中文注释的C++11实测代码讲清一维/二维数组下标从0、防越界、字符串与ASCII字符算术及考场3大隐形雷区，附1640px高清一图通与永久免登录8题实战自测。
 - [JDK 21/25 现代并发（二）：虚拟线程 Pinning 排查、JDK 24 JEP 491 与 ScopedValue 改造](https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/) ([MD](https://www.coderli.com/md/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue.md), 2026-12-08): 《JDK 21/25 现代并发系列》第 2 篇：用大白话讲透虚拟线程遇 synchronized 钉住（Pinning）的根因、JFR 线上排查命令、JDK 24 JEP 491 无钉住演进，以及禁用池化与 JDK 25 ScopedValue 替代 ThreadLocal 实战改造。
 - [数学一般能学C++和信奥吗？1-8级门槛一图看懂](https://www.coderli.com/gesp-math-threshold-1-to-8-guide/) ([MD](https://www.coderli.com/md/gesp-math-threshold-1-to-8-guide.md), 2026-12-08): 面向全体信奥家长，用大白话和带中文注释的C++11实测代码讲透CCF GESP 1-8级到底需要几年级校内数学基础、为什么1-4级不需要奥数、5-8级数学如何帮程序提速，附1640px高清一图通与永久免登录自测。
 - [【GESP/CSP考点精讲】GESP八级 / CSP-J/S 必背：容斥原理、全错位排列（D_n）递推推导与杨辉三角求组合数](https://www.coderli.com/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-inclusion-exclusion-derangement-pascal.md), 2026-12-08): 在 GESP 八级认证与 CSP-J/S 初赛、复赛中，计数难题经常换着花样考三把“数学手术刀”：统计“满足条件 A、B 或 C 之一”的元素个数时，直接把三个集合加起来为什么总会多算，三集合公式最后又为什么要把三者交集加回来？把 n 封写好收件人的信全部装进错误的信封（全错位排...
@@ -72,4 +73,3 @@
 - [【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：二维数组的“行优先”线性存储原理与初赛内存地址秒算公式](https://www.coderli.com/gesp-4-knowledge-2d-array-row-major/) ([MD](https://www.coderli.com/md/gesp-4-knowledge-2d-array-row-major.md), 2026-11-04): 为什么我们在纸上画二维数组 int a[3][4]; 时，它明明是一张 3 行 4 列的二维网格表，但在计算机物理内存（RAM）中，它却被压扁成了一条头尾相接的一维直线？更让人困惑的是，为什么在声明或传参二维数组时，C++ 编译器允许省略第一维行数（如 int a[][4]），却...
 - [【GESP/CSP考点精讲】GESP三级 / CSP-J 必背：数组下标为什么从 0 开始？揭秘连续内存寻址与越界篡改黑洞](https://www.coderli.com/gesp-3-knowledge-array-memory-out-of-bounds/) ([MD](https://www.coderli.com/md/gesp-3-knowledge-array-memory-out-of-bounds.md), 2026-11-03): 为什么在 C++ 语言中声明一个长度为 10 的一维数组 int a[10];，合法的下标范围却是 a[0] 到 a[9]，一旦访问 a[10] 就会引发难以排查的 Bug？更让人百思不得其解的是，为什么当我们在代码中不小心写出 a[10] = 999; 甚至 a[-1] = 0...
 - [【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：为什么大数组写在 main 里会爆栈 RE，写在外面却全 0 且安全？](https://www.coderli.com/gesp-4-knowledge-memory-segments-scope/) ([MD](https://www.coderli.com/md/gesp-4-knowledge-memory-segments-scope.md), 2026-11-02): 为什么在复赛考场上写出一行 int a[2000005];，如果把它放在 main() 函数内部，程序刚一运行就会直接崩溃报错 Segmentation fault（段错误 / 爆栈 RE），而只要把它挪到 main() 函数外部，不仅瞬间转危为安，而且连 memset 都不用写...
-- [【GESP/CSP考点精讲】GESP二级 / CSP-J 必背：逻辑运算符“短路求值”陷阱与运算符优先级避坑表](https://www.coderli.com/gesp-2-knowledge-short-circuit-precedence/) ([MD](https://www.coderli.com/md/gesp-2-knowledge-short-circuit-precedence.md), 2026-11-01): 为什么在 C++ 中执行完 int a = 0, b = 5; bool res = (a != 0) && (++b > 5); 之后，打印出来的 b 居然还是 5 而不是 6？为什么在复合表达式 (++x == 2) || (++y == 2) && (++z == 2) 中...
