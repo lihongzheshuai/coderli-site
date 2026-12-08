@@ -8,6 +8,21 @@
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>JDK 21/25 现代并发（二）：虚拟线程 Pinning 排查、JDK 24 JEP 491 与 ScopedValue 改造</title>
+      <link>https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/</link>
+      <guid isPermaLink="true">https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《JDK 21/25 现代并发系列》第 2 篇：用大白话讲透虚拟线程遇 synchronized 钉住（Pinning）的根因、JFR 线上排查命令、JDK 24 JEP 491 无钉住演进，以及禁用池化与 JDK 25 ScopedValue 替代 ThreadLocal 实战改造。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>JDK 21/25 现代并发系列</category>
+      <category>Java</category>
+      <category>JDK24</category>
+      <category>JEP491</category>
+      <category>虚拟线程</category>
+      <category>ScopedValue</category>
+    </item>
+    <item>
       <title>数学一般能学C++和信奥吗？1-8级门槛一图看懂</title>
       <link>https://www.coderli.com/gesp-math-threshold-1-to-8-guide/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-math-threshold-1-to-8-guide/</guid>
@@ -660,21 +675,6 @@
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【CSP真题】CSP-J 2026 纸牌游戏 luogu-P17830 | 适用于 GESP六级 / 七级 练习</title>
-      <link>https://www.coderli.com/csp-j-2026-p17830/</link>
-      <guid isPermaLink="true">https://www.coderli.com/csp-j-2026-p17830/</guid>
-      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
-      <description>CSP-J 2026 第二轮入门组压轴第四题《纸牌游戏》（luogu-P17830），要求对全部 n 个后缀游戏局分别模拟“遇到相同点数则收走该牌及其右侧所有牌”的过程，并统计每种点数最终留在桌面上的局数。本题是一道极具思维美感的不变量洞察 + 线性状态递推（DP）好题，看穿本质...</description>
-      <category>CSP / NOIP 信奥竞赛</category>
-      <category>CSP/NOIP</category>
-      <category>CSP-J</category>
-      <category>CSP</category>
-      <category>C++</category>
-      <category>动态规划</category>
-      <category>递推</category>
-      <category>思维</category>
     </item>
   </channel>
 </rss>

@@ -1,6 +1,6 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1054 | 最新更新：2026-12-08 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1055 | 最新更新：2026-12-08 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
 ## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (574 篇)
 
@@ -768,8 +768,9 @@
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 
-## Java 服务端架构演进与工程实战 (188 篇)
+## Java 服务端架构演进与工程实战 (189 篇)
 
+- [JDK 21/25 现代并发系列] [JDK 21/25 现代并发（二）：虚拟线程 Pinning 排查、JDK 24 JEP 491 与 ScopedValue 改造](https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/) ([MD](https://www.coderli.com/md/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue.md), 2026-12-08): 《JDK 21/25 现代并发系列》第 2 篇：用大白话讲透虚拟线程遇 synchronized 钉住（Pinning）的根因、JFR 线上排查命令、JDK 24 JEP 491 无钉住演进，以及禁用池化与 JDK 25 ScopedValue 替代 ThreadLocal 实战改造。
 - [JDK 21/25 现代并发系列] [JDK 21/25 现代并发（一）：虚拟线程 M:N 调度原理与高并发 IO 适用边界](https://www.coderli.com/java-concurrency-01-virtual-threads-mn-scheduling/) ([MD](https://www.coderli.com/md/java-concurrency-01-virtual-threads-mn-scheduling.md), 2026-12-05): 《JDK 21/25 现代并发系列》第 1 篇：用通俗大白话讲透传统平台线程 1:1 内核映射痛点、虚拟线程 Continuation 挂起恢复与 ForkJoinPool 载体线程 M:N 调度原理，以及 IO 密集型与 CPU 密集型边界和 Spring Boot 一行开启验证。
 - [（3）JDK篇] [一起学Java(22)-[JDK篇]学习Java中String的字符编码和代理对机制](https://www.coderli.com/java-go-22-jdk-string-utf16/) ([MD](https://www.coderli.com/md/java-go-22-jdk-string-utf16.md), 2024-12-22): 上文*《一起学Java(21)-[配置篇]Gradle控制台乱码问题配置和解决》*中，我们解决了Gradle控制台字符乱码问题，这个问题实际是在研究Java String的字符编码机制时产生的。本文回归正题，研究下Java中String的字符编码和代理对机制。
 - [（5）配置篇] [一起学Java(21)-[配置篇]Gradle控制台乱码问题配置和解决](https://www.coderli.com/java-go-21-gradle-idea-console-garbled/) ([MD](https://www.coderli.com/md/java-go-21-gradle-idea-console-garbled.md), 2024-12-17): 在*《一起学Java(18)-[配置篇]一个诡异(有趣)的Gradle Wrapper问题》*中，我们解决了一个有趣的Gradle Wrapper使用问题，这次我们在研究Java String编码的时候，又遇到了Gradle使用中的控制台乱码问题，遂记录并分享问题的现象和解决的过...
