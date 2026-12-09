@@ -8,6 +8,21 @@
     <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>家长不懂代码怎么陪考GESP？每天15分钟复习法</title>
+      <link>https://www.coderli.com/parent-zero-code-gesp-prep-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/parent-zero-code-gesp-prep-guide/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向不懂代码的信奥陪考家长，用大白话和带中文注释的C++11实测代码讲透每天15分钟「5-5-5」GESP高效复习法、费曼小老师复盘、零成本免费工具清单与3大避坑误区，附1640px高清一图通与永久免登录自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>家长陪考</category>
+      <category>复习方法</category>
+      <category>少儿编程</category>
+      <category>互动自测</category>
+    </item>
+    <item>
       <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：哈希表冲突处理、前缀和/差分与区间数据结构（树状数组/线段树）全景导引</title>
       <link>https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</guid>
@@ -660,19 +675,6 @@
       <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-pointer-arithmetic/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
       <description>为什么在 C++ 中定义一个整型指针 int *p = &amp;a[0];（假设起始地址为 0x1000），当我们对它执行看似最简单的加法 p = p + 1; 时，指针里存放的内存地址并没有变成 0x1001，而是直接跳到了 0x1004？更让人不可思议的是，如果另一个指针 q 指向...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：二维数组的“行优先”线性存储原理与初赛内存地址秒算公式</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-2d-array-row-major/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-2d-array-row-major/</guid>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么我们在纸上画二维数组 int a[3][4]; 时，它明明是一张 3 行 4 列的二维网格表，但在计算机物理内存（RAM）中，它却被压扁成了一条头尾相接的一维直线？更让人困惑的是，为什么在声明或传参二维数组时，C++ 编译器允许省略第一维行数（如 int a[][4]），却...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>四级</category>

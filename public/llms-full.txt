@@ -1,9 +1,10 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1059 | 最新更新：2026-12-10 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1060 | 最新更新：2026-12-10 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (577 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (578 篇)
 
+- [考级精选题解] [家长不懂代码怎么陪考GESP？每天15分钟复习法](https://www.coderli.com/parent-zero-code-gesp-prep-guide/) ([MD](https://www.coderli.com/md/parent-zero-code-gesp-prep-guide.md), 2026-12-10): 面向不懂代码的信奥陪考家长，用大白话和带中文注释的C++11实测代码讲透每天15分钟「5-5-5」GESP高效复习法、费曼小老师复盘、零成本免费工具清单与3大避坑误区，附1640px高清一图通与永久免登录自测。
 - [八级] [【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：哈希表冲突处理、前缀和/差分与区间数据结构（树状数组/线段树）全景导引](https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree.md), 2026-12-10): 在 GESP 七级/八级认证与 CSP-S 初复赛中，几乎每一套卷子都会围绕“快速查数”与“快速维护区间”两类核心场景设卡：遇到动辄 10^12 范围的学号判重，普通桶数组瞬间爆内存（MLE），暴力遍历瞬间超时（TLE）；遇到 10^5 次区间求和或区间加减，单靠 for 循环硬...
 - [八级] [【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：倍增（Binary Lifting）思想——从 O(log b) 快速幂到树上倍增求最近公共祖先（LCA）](https://www.coderli.com/gesp-8-knowledge-binary-lifting-fast-pow-lca/) ([MD](https://www.coderli.com/md/gesp-8-knowledge-binary-lifting-fast-pow-lca.md), 2026-12-09): 在 GESP 七级/八级认证与 CSP-S 复赛中，每当题目数据范围飙到 10^18 级别的大指数运算，或者在高达 10^5 个节点的树上连续抛出 10^5 次“找两个节点的最近公共祖先（LCA）”询问时，一步步硬算的老办法都会瞬间超时（TLE）。能把这些 O(N) 蜗牛爬行一举...
 - [考级精选题解] [GESP 3-4级数组字符串总出错？用储物柜一次讲透](https://www.coderli.com/gesp-3-4-array-string-guide/) ([MD](https://www.coderli.com/md/gesp-3-4-array-string-guide.md), 2026-12-09): 面向GESP C++ 3-4级学生与家长，用储物柜比喻和带中文注释的C++11实测代码讲清一维/二维数组下标从0、防越界、字符串与ASCII字符算术及考场3大隐形雷区，附1640px高清一图通与永久免登录8题实战自测。
