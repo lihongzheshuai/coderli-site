@@ -5,8 +5,21 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：哈希表冲突处理、前缀和/差分与区间数据结构（树状数组/线段树）全景导引</title>
+      <link>https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>在 GESP 七级/八级认证与 CSP-S 初复赛中，几乎每一套卷子都会围绕“快速查数”与“快速维护区间”两类核心场景设卡：遇到动辄 10^12 范围的学号判重，普通桶数组瞬间爆内存（MLE），暴力遍历瞬间超时（TLE）；遇到 10^5 次区间求和或区间加减，单靠 for 循环硬...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>八级</category>
+      <category>CSP-S</category>
+      <category>C++</category>
+      <category>考点精讲</category>
+    </item>
     <item>
       <title>MCP 协议实战（三）：Python SDK v2 上手实战——从零写出结构化 MCP Server</title>
       <link>https://www.coderli.com/mcp-series-03-python-sdk-v2-server-hands-on/</link>
@@ -663,19 +676,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP三级 / CSP-J 必背：数组下标为什么从 0 开始？揭秘连续内存寻址与越界篡改黑洞</title>
-      <link>https://www.coderli.com/gesp-3-knowledge-array-memory-out-of-bounds/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-3-knowledge-array-memory-out-of-bounds/</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 语言中声明一个长度为 10 的一维数组 int a[10];，合法的下标范围却是 a[0] 到 a[9]，一旦访问 a[10] 就会引发难以排查的 Bug？更让人百思不得其解的是，为什么当我们在代码中不小心写出 a[10] = 999; 甚至 a[-1] = 0...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>三级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
