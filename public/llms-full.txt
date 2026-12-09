@@ -1,6 +1,6 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1057 | 最新更新：2026-12-09 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1058 | 最新更新：2026-12-09 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
 ## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (576 篇)
 
@@ -765,8 +765,9 @@
 - [核心算法] [LeetCode[Algorithms] Add Two Numbers](https://www.coderli.com/leetcode-algorithms-add-two-numbers/) ([MD](https://www.coderli.com/md/leetcode-algorithms-add-two-numbers.md), 2015-09-06): You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain...
 - [核心算法] [数据结构 有序数组表示稀疏矩阵](https://www.coderli.com/datastructure-sparse-matrix/) ([MD](https://www.coderli.com/md/datastructure-sparse-matrix.md), 2013-03-17): 一般存储矩阵，自然想到二维数据。但是对于稀疏矩阵（0项很多），这无疑浪费的大量的空间。所以，这里考虑换一种表示方法。用一个三元组表示矩阵中的非零元素。 可以看到，相对于传统的使用二维数据的方式存储矩阵，该存储方式对于稀疏矩阵来说，无疑节省了大量空间。 但是对于矩阵的打印和转置来说...
 
-## AI 工程与大模型架构实战 (2 篇)
+## AI 工程与大模型架构实战 (3 篇)
 
+- [MCP 协议实战系列] [MCP 协议实战（三）：Python SDK v2 上手实战——从零写出结构化 MCP Server](https://www.coderli.com/mcp-series-03-python-sdk-v2-server-hands-on/) ([MD](https://www.coderli.com/md/mcp-series-03-python-sdk-v2-server-hands-on.md), 2026-12-09): 《MCP 协议实战系列》第 3 篇：基于官方 MCP Python SDK v2（v2.3.0），大白话讲透 MCPServer 替代 FastMCP、进程级 lifespan 复用连接池、Pydantic 自动生成 outputSchema 双通道、Resource/Prompt 分工及 Tool
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 

@@ -8,6 +8,20 @@
     <lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>MCP 协议实战（三）：Python SDK v2 上手实战——从零写出结构化 MCP Server</title>
+      <link>https://www.coderli.com/mcp-series-03-python-sdk-v2-server-hands-on/</link>
+      <guid isPermaLink="true">https://www.coderli.com/mcp-series-03-python-sdk-v2-server-hands-on/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《MCP 协议实战系列》第 3 篇：基于官方 MCP Python SDK v2（v2.3.0），大白话讲透 MCPServer 替代 FastMCP、进程级 lifespan 复用连接池、Pydantic 自动生成 outputSchema 双通道、Resource/Prompt 分工及 Tool</description>
+      <category>AI 工程与大模型实战</category>
+      <category>AI工程</category>
+      <category>MCP 协议实战系列</category>
+      <category>AI</category>
+      <category>MCP</category>
+      <category>Python</category>
+      <category>Agent</category>
+    </item>
+    <item>
       <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：倍增（Binary Lifting）思想——从 O(log b) 快速幂到树上倍增求最近公共祖先（LCA）</title>
       <link>https://www.coderli.com/gesp-8-knowledge-binary-lifting-fast-pow-lca/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-binary-lifting-fast-pow-lca/</guid>
@@ -662,19 +676,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>三级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：为什么大数组写在 main 里会爆栈 RE，写在外面却全 0 且安全？</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-memory-segments-scope/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-memory-segments-scope/</guid>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在复赛考场上写出一行 int a[2000005];，如果把它放在 main() 函数内部，程序刚一运行就会直接崩溃报错 Segmentation fault（段错误 / 爆栈 RE），而只要把它挪到 main() 函数外部，不仅瞬间转危为安，而且连 memset 都不用写...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
