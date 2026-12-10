@@ -5,8 +5,55 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP四级 / CSP-J 题解：luogu-P3156 【深基15.例1】询问学号</title>
+      <link>https://www.coderli.com/gesp-4-luogu-p3156/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-4-luogu-p3156/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>教室里陆陆续续走进多达 200 万名同学，老师记下每个人的学号后，紧接着要连续抽查多达 10 万次“第 i 个进教室的是谁”——洛谷 P3156《【深基15.例1】询问学号》表面上看起来只是一道朴素的“先存入、再查询”基础题，却是检验初学者有没有真正跨过“大数组内存安全与 STL...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>四级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>STL</category>
+      <category>vector</category>
+      <category>动态数组</category>
+      <category>模拟</category>
+      <category>GESP四级</category>
+      <category>CSP-J</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP四级/五级 / CSP-J 必背：STL vector 动态数组——为什么 push_back 均摊是 O(1)？</title>
+      <link>https://www.coderli.com/gesp-4-knowledge-stl-vector-dynamic-array/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-stl-vector-dynamic-array/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>学完一维数组和二维数组之后，很多同学在刷 GESP 四级、五级或 CSP-J 题目时都会撞上一堵墙：题目告诉你全校有 10^5 个班、总共只有 10^5 条入班记录，但每个班具体有多少人事前不知道！如果硬开普通二维数组 int a[100005][100005]，光内存就要吃掉约...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>四级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>STL</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>样例全过却拿0分？GESP编程题6大隐形杀手排雷</title>
+      <link>https://www.coderli.com/gesp-2026-12-wa-re-killers-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-wa-re-killers-guide/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面向 2026 年 12 月 26 日 CCF GESP 1–6 级考生与家长，用通俗例子和带中文注释的 C++11 实测代码拆解“本地样例全过、提交评测 0 分”的 6 大隐形扣分杀手与提交前 2 分钟四步自查法，附 1640px 高清一图通与永久免登录 8 题自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>考前急救</category>
+      <category>编程题避坑</category>
+      <category>少儿编程</category>
+      <category>互动自测</category>
+    </item>
     <item>
       <title>家长不懂代码怎么陪考GESP？每天15分钟复习法</title>
       <link>https://www.coderli.com/parent-zero-code-gesp-prep-guide/</link>
@@ -323,7 +370,7 @@
       <link>https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 50 分的客观题（单选 30 分 + 判断 20 分）。 很多孩子平时编程题都能 AC，一到考场却因为客观题只拿了 30 分，硬生生与 80 分跳级线 或 60 分及格线 擦肩而过。复盘卷面你会发现，错...</description>
+      <description>每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 50 分的客观题（单选 30 分 + 判断 20 分）。 很多孩子平时编程题都能 AC，一到考场却因为客观题只拿了 30 分，硬生生与 90 分跳级线 或 60 分及格线 擦肩而过。复盘卷面你会发现，错...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>经验交流</category>
@@ -638,45 +685,6 @@
       <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-file-io-freopen/</guid>
       <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
       <description>为什么每年 CSP-J/S 第二轮复赛成绩公布后，总有一大批平时模拟赛能拿二三百高分的选手，打开成绩单却看到刺眼的 4 题全 0 分（爆零）？为什么你的算法逻辑完美无缺、本地小样例全过，仅仅因为在交卷前忘记删掉 // freopen(&quot;apple.in&quot;, &quot;r&quot;, stdin)...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：结构体多关键字排序与 std::sort 自定义 cmp 的“严格弱序”铁律</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-struct-custom-cmp/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-struct-custom-cmp/</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中定义一个包含 char c1; int x; char c2; 三个成员的结构体（1 + 4 + 1 = 6 字节），用 sizeof 测出来的内存体积却是 12 字节，而仅仅把 int x 挪到第一行变成 int x; char c1; char c2;，它...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP三级/四级 / CSP-J 必背：字符数组结束符 &apos;\0&apos; 陷阱与 strlen 放循环条件导致的超时惨案</title>
-      <link>https://www.coderli.com/gesp-3-knowledge-cstring-vs-std-string/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-3-knowledge-cstring-vs-std-string/</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中写下 char a[] = &quot;GESP&quot;; 和 char b[] = {&apos;G&apos;, &apos;E&apos;, &apos;S&apos;, &apos;P&apos;};，明明看起来都是 4 个字母，用 sizeof(a) 测出来是 5，而 sizeof(b) 却是 4？更可怕的是，如果对 b 调用 strlen(b...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>三级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：一张内存图看懂值传递、指针传递与引用传递（&amp;）的本质区别</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-parameter-passing/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-parameter-passing/</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么刚学函数的同学写下 void my_swap(int x, int y) { int t = x; x = y; y = t; }，在 my_swap 函数内部明明看到 x 和 y 的值已经互换成功，可一旦退回 main 函数打印实参 a 和 b，它们却纹丝不动？为什么改写...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>四级</category>
