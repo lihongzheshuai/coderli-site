@@ -23,6 +23,21 @@
       <category>互动自测</category>
     </item>
     <item>
+      <title>JDK 21/25 现代并发（三）：CompletableFuture 共用池死锁根因与线程池三层隔离设计</title>
+      <link>https://www.coderli.com/java-concurrency-03-completablefuture-isolation-structured/</link>
+      <guid isPermaLink="true">https://www.coderli.com/java-concurrency-03-completablefuture-isolation-structured/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《JDK 21/25 现代并发系列》收官篇：用大白话讲透 CompletableFuture 默认共用池陷阱与父子任务同池死锁根因、Tomcat/业务 IO/CPU 计算三层隔离法则、orTimeout 超时熔断暗坑，以及 JDK 25 结构化并发 StructuredTaskScope 实战预览。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>JDK 21/25 现代并发系列</category>
+      <category>Java</category>
+      <category>CompletableFuture</category>
+      <category>线程池</category>
+      <category>高并发</category>
+      <category>Spring Boot</category>
+    </item>
+    <item>
       <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：哈希表冲突处理、前缀和/差分与区间数据结构（树状数组/线段树）全景导引</title>
       <link>https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</guid>
@@ -662,19 +677,6 @@
       <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-parameter-passing/</guid>
       <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
       <description>为什么刚学函数的同学写下 void my_swap(int x, int y) { int t = x; x = y; y = t; }，在 my_swap 函数内部明明看到 x 和 y 的值已经互换成功，可一旦退回 main 函数打印实参 a 和 b，它们却纹丝不动？为什么改写...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：指针到底是什么？为什么 int *p 执行 p+1 地址加了 4 而不是 1？</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-pointer-arithmetic/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-pointer-arithmetic/</guid>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在 C++ 中定义一个整型指针 int *p = &amp;a[0];（假设起始地址为 0x1000），当我们对它执行看似最简单的加法 p = p + 1; 时，指针里存放的内存地址并没有变成 0x1001，而是直接跳到了 0x1004？更让人不可思议的是，如果另一个指针 q 指向...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>四级</category>
