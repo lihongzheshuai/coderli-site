@@ -1,10 +1,12 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1066 | 最新更新：2026-12-12 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1068 | 最新更新：2026-12-12 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (582 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (584 篇)
 
+- [五级] [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1918 保龄球](https://www.coderli.com/gesp-5-luogu-p1918/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p1918.md), 2026-12-12): 保龄球馆前方排开了多达 10 万个发球位置，每个位置对应的球瓶数各不相同，甚至可能高达 10^9 个；紧接着选手要连续提问 10 万次：“正好能打倒 m 个瓶子的发球点在几号位置？找不到就答 0。”——洛谷 P1918《保龄球》是一道精准卡死两种朴素思路的经典“大值域反向查找”题...
 - [五级] [【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：STL set 与 map 键值映射——大值域去重与 O(log n) 查找实战](https://www.coderli.com/gesp-5-knowledge-stl-map-set-kv-lookup/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-stl-map-set-kv-lookup.md), 2026-12-12): 刷过桶排序和计数数组的同学都知道，查一个数出没出现过，最痛快的办法就是把数字直接当成数组下标：cnt[x]++，一步就能查到。可一旦题目把数字范围（也就是值域，数字可能取到的大小区间）拉大到 0 10^9，甚至还带负数，老办法立刻失灵——开 int cnt[1000000005]...
+- [考级精选题解] [不会满分别交白卷！GESP编程题四步保底拿部分分](https://www.coderli.com/gesp-2026-12-coding-problem-template-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-coding-problem-template-guide.md), 2026-12-12): 面向 2026 年 12 月 26 日 CCF GESP 1–5 级考生与家长，用通俗例子和带中文注释的 C++11 实测代码拆解编程大题「先写暴力拿部分分」的四步保底模板与考场时间节奏，附 1640px 高清一图通与永久免登录 8 题实战自测。
 - [四级] [【GESP/CSP练习】GESP四级 / CSP-J 题解：luogu-P3156 【深基15.例1】询问学号](https://www.coderli.com/gesp-4-luogu-p3156/) ([MD](https://www.coderli.com/md/gesp-4-luogu-p3156.md), 2026-12-11): 教室里陆陆续续走进多达 200 万名同学，老师记下每个人的学号后，紧接着要连续抽查多达 10 万次“第 i 个进教室的是谁”——洛谷 P3156《【深基15.例1】询问学号》表面上看起来只是一道朴素的“先存入、再查询”基础题，却是检验初学者有没有真正跨过“大数组内存安全与 STL...
 - [四级] [【GESP/CSP考点精讲】GESP四级/五级 / CSP-J 必背：STL vector 动态数组——为什么 push_back 均摊是 O(1)？](https://www.coderli.com/gesp-4-knowledge-stl-vector-dynamic-array/) ([MD](https://www.coderli.com/md/gesp-4-knowledge-stl-vector-dynamic-array.md), 2026-12-11): 学完一维数组和二维数组之后，很多同学在刷 GESP 四级、五级或 CSP-J 题目时都会撞上一堵墙：题目告诉你全校有 10^5 个班、总共只有 10^5 条入班记录，但每个班具体有多少人事前不知道！如果硬开普通二维数组 int a[100005][100005]，光内存就要吃掉约...
 - [考级精选题解] [样例全过却拿0分？GESP编程题6大隐形杀手排雷](https://www.coderli.com/gesp-2026-12-wa-re-killers-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-wa-re-killers-guide.md), 2026-12-11): 面向 2026 年 12 月 26 日 CCF GESP 1–6 级考生与家长，用通俗例子和带中文注释的 C++11 实测代码拆解“本地样例全过、提交评测 0 分”的 6 大隐形扣分杀手与提交前 2 分钟四步自查法，附 1640px 高清一图通与永久免登录 8 题自测。
