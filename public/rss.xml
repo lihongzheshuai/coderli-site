@@ -5,8 +5,22 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：STL set 与 map 键值映射——大值域去重与 O(log n) 查找实战</title>
+      <link>https://www.coderli.com/gesp-5-knowledge-stl-map-set-kv-lookup/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-stl-map-set-kv-lookup/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>刷过桶排序和计数数组的同学都知道，查一个数出没出现过，最痛快的办法就是把数字直接当成数组下标：cnt[x]++，一步就能查到。可一旦题目把数字范围（也就是值域，数字可能取到的大小区间）拉大到 0 10^9，甚至还带负数，老办法立刻失灵——开 int cnt[1000000005]...</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>STL</category>
+      <category>考点精讲</category>
+    </item>
     <item>
       <title>MCP 协议实战（四）：企业级 OAuth 2.1 鉴权、Nginx 无缓冲部署与安全避坑清单</title>
       <link>https://www.coderli.com/mcp-series-04-oauth21-nginx-production-security/</link>
@@ -677,19 +691,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级/五级 / CSP-J 必背：如何根据数据范围 N 反推算法？时间与空间复杂度估算实战</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-time-space-complexity/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-time-space-complexity/</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在考场上拿到一道题，有经验的高手还没读完题面，仅仅扫了一眼最下方的“数据范围：对于 100% 的数据，1 ≤ N ≤ 10^5”，就能在 3 秒内断言：“这题绝对不能写双重循环冒泡排序，必须用 O(N log N) 的归并/快排或二分查找”？为什么你的代码逻辑在本地测小样例...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
