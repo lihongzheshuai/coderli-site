@@ -8,6 +8,21 @@
     <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>MCP 协议实战（四）：企业级 OAuth 2.1 鉴权、Nginx 无缓冲部署与安全避坑清单</title>
+      <link>https://www.coderli.com/mcp-series-04-oauth21-nginx-production-security/</link>
+      <guid isPermaLink="true">https://www.coderli.com/mcp-series-04-oauth21-nginx-production-security/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《MCP 协议实战系列》收官篇：大白话讲透 MCP Server 作为纯 OAuth 2.1 Resource Server 的 RFC 8707 aud 验签、为何严禁令牌透传、Nginx 无缓冲与按 Mcp-Name 限流，以及 6 条上线安全红线。</description>
+      <category>AI 工程与大模型实战</category>
+      <category>AI工程</category>
+      <category>MCP 协议实战系列</category>
+      <category>AI</category>
+      <category>MCP</category>
+      <category>OAuth2.1</category>
+      <category>安全合规</category>
+      <category>Nginx</category>
+    </item>
+    <item>
       <title>【GESP/CSP练习】GESP四级 / CSP-J 题解：luogu-P3156 【深基15.例1】询问学号</title>
       <link>https://www.coderli.com/gesp-4-luogu-p3156/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-4-luogu-p3156/</guid>
@@ -672,19 +687,6 @@
       <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-time-space-complexity/</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description>为什么在考场上拿到一道题，有经验的高手还没读完题面，仅仅扫了一眼最下方的“数据范围：对于 100% 的数据，1 ≤ N ≤ 10^5”，就能在 3 秒内断言：“这题绝对不能写双重循环冒泡排序，必须用 O(N log N) 的归并/快排或二分查找”？为什么你的代码逻辑在本地测小样例...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 复赛必背：freopen 文件重定向标准写法与考场 0 分爆零避坑指南</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-file-io-freopen/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-file-io-freopen/</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么每年 CSP-J/S 第二轮复赛成绩公布后，总有一大批平时模拟赛能拿二三百高分的选手，打开成绩单却看到刺眼的 4 题全 0 分（爆零）？为什么你的算法逻辑完美无缺、本地小样例全过，仅仅因为在交卷前忘记删掉 // freopen(&quot;apple.in&quot;, &quot;r&quot;, stdin)...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>四级</category>
