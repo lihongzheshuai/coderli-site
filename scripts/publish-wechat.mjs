@@ -8,6 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { execSync } from 'child_process';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -208,6 +209,128 @@ async function uploadPermanentImage(token, filePath) {
   console.log(`[WeChat] Image uploaded to Material Library. MediaId: ${data.media_id}, URL: ${data.url}`);
   setCachedMediaId(filePath, data.media_id);
   return { mediaId: data.media_id, url: data.url };
+}
+
+async function uploadNewspicPermanentImage(token, filePath) {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Newspic image not found: ${filePath}`);
+  }
+  const ext = path.extname(filePath).toLowerCase();
+  if (!['.jpg', '.jpeg', '.png'].includes(ext)) {
+    throw new Error(`Newspic image must be .jpg/.jpeg/.png (got ${ext}): ${filePath}`);
+  }
+  const fileBuffer = fs.readFileSync(filePath);
+  if (fileBuffer.length > 10 * 1024 * 1024) {
+    throw new Error(`Newspic image exceeds 10MB WeChat limit (${(fileBuffer.length / 1024 / 1024).toFixed(2)}MB): ${filePath}`);
+  }
+  const hash16 = crypto.createHash('sha256').update(fileBuffer).digest('hex').slice(0, 16);
+  const fileName = path.basename(filePath);
+  const cacheKey = `NEWSPIC_MEDIA_ID:${fileName}:${hash16}`;
+  const cached = getCachedImageUrl(cacheKey);
+  if (cached) {
+    console.log(`[WeChat] Reusing cached newspic permanent material: ${fileName} (MediaId: ${cached})`);
+    return { mediaId: cached };
+  }
+
+  const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+  console.log(`[WeChat] Uploading newspic image to WeChat Material Library (${(fileBuffer.length / 1024).toFixed(1)} KB): ${fileName}`);
+  const formData = new FormData();
+  formData.append('media', new Blob([fileBuffer], { type: mime }), fileName);
+
+  const endpoint = `/cgi-bin/material/add_material?access_token=${token}&type=image`;
+  const data = await requestWechatApi(endpoint, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!data.media_id) {
+    throw new Error(`Failed to upload newspic permanent image (${fileName}): ${JSON.stringify(data)}`);
+  }
+
+  console.log(`[WeChat] Newspic image uploaded. MediaId: ${data.media_id}`);
+  setCachedImageUrl(cacheKey, data.media_id);
+  return { mediaId: data.media_id, url: data.url };
+}
+
+function fitNewspicTitle(title, maxChars = 32) {
+  const clean = String(title || '').replace(/\s+/g, ' ').trim();
+  const chars = Array.from(clean);
+  if (chars.length <= maxChars) return clean;
+  const trimmed = chars.slice(0, maxChars - 1).join('') + '…';
+  console.warn(`[WeChat] Newspic title exceeded ${maxChars} chars (${chars.length}); trimmed to: ${trimmed}`);
+  return trimmed;
+}
+
+async function publishNewspicDraft({
+  token,
+  title,
+  content,
+  images,
+  baseDir,
+  coverInfo = null,
+  needOpenComment = 1,
+  onlyFansCanComment = 0,
+}) {
+  if (!Array.isArray(images) || images.length === 0) {
+    throw new Error('Newspic draft requires at least 1 image in images list.');
+  }
+  if (images.length > 20) {
+    throw new Error(`WeChat newspic supports at most 20 images (got ${images.length}).`);
+  }
+
+  const imageList = [];
+  for (const imgSpec of images) {
+    const rawPath = typeof imgSpec === 'string' ? imgSpec : (imgSpec.path || imgSpec.file || '');
+    const resolved = path.isAbsolute(rawPath) ? rawPath : path.resolve(baseDir || process.cwd(), rawPath);
+    const uploaded = await uploadNewspicPermanentImage(token, resolved);
+    imageList.push({ image_media_id: uploaded.mediaId });
+  }
+
+  const cleanTitle = fitNewspicTitle(title, 32);
+  // Newspic body supports pure plain text (strip accidental HTML tags, normalize line endings)
+  const cleanContent = String(content || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\r\n/g, '\n')
+    .trim();
+
+  const article = {
+    article_type: 'newspic',
+    title: cleanTitle,
+    content: cleanContent,
+    need_open_comment: needOpenComment,
+    only_fans_can_comment: onlyFansCanComment,
+    image_info: {
+      image_list: imageList,
+    },
+  };
+  if (coverInfo && Array.isArray(coverInfo.crop_percent_list) && coverInfo.crop_percent_list.length > 0) {
+    article.cover_info = coverInfo;
+  }
+
+  console.log(`[WeChat] Submitting newspic draft (${imageList.length} images) to WeChat Drafts...`);
+  const endpoint = `/cgi-bin/draft/add?access_token=${token}`;
+  const draftRes = await requestWechatApi(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+    },
+    body: JSON.stringify({ articles: [article] }),
+  });
+
+  if (!draftRes.media_id) {
+    throw new Error(`Failed to create WeChat newspic draft: ${JSON.stringify(draftRes)}`);
+  }
+
+  console.log(`====================================================`);
+  console.log(`🎉 成功推送【贴图 / 图片消息（newspic）】到微信公众号草稿箱！`);
+  console.log(`Article Type: newspic`);
+  console.log(`Article Title: ${cleanTitle}`);
+  console.log(`Image Count: ${imageList.length}`);
+  console.log(`WeChat Media ID: ${draftRes.media_id}`);
+  console.log(`Image Media IDs: ${imageList.map((x) => x.image_media_id).join(', ')}`);
+  console.log(`请在手机“订阅号助手” App 或微信公众平台草稿箱中查看并群发！`);
+  console.log(`====================================================`);
+  return { mediaId: draftRes.media_id, title: cleanTitle, imageList };
 }
 
 const SITE_DIR = process.env.CODERLI_SITE_DIR || '/home/ubuntu/coderli-site';
@@ -793,15 +916,19 @@ async function main() {
   const args = process.argv.slice(2);
   let targetFile = '';
   let cliWechatTitle = '';
+  let forceNewspic = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--wechat-title' && i + 1 < args.length) {
       cliWechatTitle = args[++i];
+    } else if (args[i] === '--newspic') {
+      forceNewspic = true;
     } else if (!targetFile) {
       targetFile = args[i];
     }
   }
   if (!targetFile) {
     console.error('Usage: node scripts/publish-wechat.mjs <path-to-markdown> [--wechat-title <title>]');
+    console.error('       node scripts/publish-wechat.mjs --newspic <manifest.json|newspic.md> [--wechat-title <title>]');
     process.exit(1);
   }
 
@@ -812,10 +939,43 @@ async function main() {
   }
 
   console.log(`=== OneCoder WeChat Publisher ===`);
-  console.log(`Reading article: ${targetFile}`);
+  console.log(`Reading input: ${targetFile}`);
+
+  // Native WeChat Picture Message (小绿书 / newspic) mode via JSON manifest
+  if (forceNewspic && filePath.toLowerCase().endsWith('.json')) {
+    const manifest = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    const token = await getAccessToken();
+    await publishNewspicDraft({
+      token,
+      title: cliWechatTitle || manifest.wechat_title || manifest.title,
+      content: manifest.content || manifest.caption || '',
+      images: manifest.images || [],
+      baseDir: path.dirname(filePath),
+      coverInfo: manifest.cover_info || null,
+      needOpenComment: manifest.need_open_comment ?? 1,
+      onlyFansCanComment: manifest.only_fans_can_comment ?? 0,
+    });
+    return;
+  }
 
   const raw = fs.readFileSync(filePath, 'utf8');
   const { data, content } = safeMatter(raw);
+
+  // Native WeChat Picture Message (小绿书 / newspic) mode via Markdown frontmatter
+  if (forceNewspic || String(data.article_type || '').toLowerCase() === 'newspic') {
+    const token = await getAccessToken();
+    await publishNewspicDraft({
+      token,
+      title: cliWechatTitle || data.wechat_title || data.title,
+      content,
+      images: data.images || [],
+      baseDir: path.dirname(filePath),
+      coverInfo: data.cover_info || null,
+      needOpenComment: data.need_open_comment ?? 1,
+      onlyFansCanComment: data.only_fans_can_comment ?? 0,
+    });
+    return;
+  }
 
   const filename = path.basename(filePath);
   const dateMatch = filename.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
