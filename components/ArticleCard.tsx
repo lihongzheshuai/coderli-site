@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { PostCardMeta } from '@/types/post';
-import { extractProblemId, getBadgeMeta, formatReadTimeCompact, formatCompactTitle } from '@/lib/workbench';
+import { extractProblemId, getBadgeMeta, formatReadTimeCompact } from '@/lib/workbench';
 
 export default function ArticleCard({ post }: { post: PostCardMeta }) {
   const badge = getBadgeMeta(post);
@@ -37,7 +37,7 @@ export default function ArticleCard({ post }: { post: PostCardMeta }) {
 
           <h3 className="wb-card-title font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors mb-1.5">
             <Link href={`/${post.slug}/`} title={post.title} className="block" prefetch={false}>
-              {formatCompactTitle(post.title)}
+              {post.title}
             </Link>
           </h3>
 

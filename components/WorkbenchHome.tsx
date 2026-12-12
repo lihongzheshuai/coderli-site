@@ -1009,7 +1009,7 @@ export default function WorkbenchHome({
 
                         <div className="order-3 flex-[1_0_100%] md:flex-initial min-w-0">
                           <div className="wb-table-title font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand)] line-clamp-2 md:line-clamp-1 transition-colors">
-                            {formatCompactTitle(post.title)}
+                            {post.title}
                           </div>
                         </div>
 
@@ -1084,7 +1084,7 @@ export default function WorkbenchHome({
 
                             {/* Prominent Article Headline */}
                             <h3 className="text-[15.5px] sm:text-[16px] font-semibold tracking-[-0.012em] leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors line-clamp-2">
-                              {formatCompactTitle(post.title)}
+                              {post.title}
                             </h3>
 
                             {/* Rich Editorial Summary Excerpt */}
