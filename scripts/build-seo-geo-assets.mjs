@@ -146,6 +146,26 @@ function resolveTopic(categories = [], tags = [], title = '') {
   if (isAiCategory || (!combinedStr.includes('java') && !combinedStr.includes('spring') && hasAiTag)) {
     return { topic: 'ai', topicName: 'AI 工程与大模型实战', subtopic: categories[1] || 'AI 工程实战' };
   }
+  const isDbCategory =
+    cat0 === '数据库技术' ||
+    cat0 === '数据库' ||
+    cat0 === 'SQL与数据库优化实战系列' ||
+    cat0.toLowerCase() === 'mysql' ||
+    cat0.toLowerCase() === 'sql' ||
+    cat0.toLowerCase() === 'postgresql';
+  const hasDbSignal =
+    !combinedStr.includes('java') &&
+    !combinedStr.includes('spring') &&
+    !combinedStr.includes('netty') &&
+    (combinedStr.includes('mysql') ||
+      combinedStr.includes('postgresql') ||
+      combinedStr.includes('innodb') ||
+      combinedStr.includes('sql') ||
+      combinedStr.includes('redis') ||
+      combinedStr.includes('数据库'));
+  if (isDbCategory || hasDbSignal) {
+    return { topic: 'database', topicName: '数据库技术', subtopic: categories[1] || 'MySQL 与 SQL 优化' };
+  }
   if (combinedStr.includes('java') || combinedStr.includes('spring') || combinedStr.includes('netty') || combinedStr.includes('log') || combinedStr.includes('junit')) {
     return { topic: 'java', topicName: 'Java 架构演进与实战', subtopic: categories[1] || '架构实践' };
   }
@@ -249,7 +269,8 @@ const llmsLines = [
   `- [算法与数据结构专题](${BASE_URL}/topics/algo/): 排序、二分、前缀和差分、DFS/BFS搜索、动态规划与图论`,
   `- [AI 工程与大模型实战专栏](${BASE_URL}/topics/ai/): MCP 协议、AI Agent 编排、RAG 混合检索、推理优化与企业级安全实践`,
   `- [Java 架构演进专栏](${BASE_URL}/topics/java/): Netty 网络通信、Spring 生态、并发编程与架构设计`,
-  `- [Python 与数据工程专栏](${BASE_URL}/topics/python-data/): Python 工具链、MySQL/PostgreSQL 与大数据实战`,
+  `- [数据库技术专栏](${BASE_URL}/topics/database/): MySQL、InnoDB 索引、SQL 优化、事务与锁及 PostgreSQL 实战`,
+  `- [Python 与数据工程专栏](${BASE_URL}/topics/python-data/): Python 工具链与大数据实战`,
   `- [GESP / CSP 体系化知识百科 (Wiki)](https://wiki.coderli.com/): 按等级结构化编排的 GESP/CSP/NOIP 知识库`,
   `- [OneCoder 信奥远征互动闯关平台](https://oi.coderli.com/): GESP 1-8级 240 关在线训练、考纲心法与全真模考系统`,
   `- [全量知识目录 (LLMs Full Index)](${BASE_URL}/llms-full.txt): 包含全站所有 ${posts.length} 篇文章的完整标题、URL、Markdown 副本与摘要清单`,
@@ -280,7 +301,8 @@ const topicOrder = [
   { key: 'algo', title: '数据结构、核心算法与 LeetCode 专题' },
   { key: 'ai', title: 'AI 工程与大模型架构实战' },
   { key: 'java', title: 'Java 服务端架构演进与工程实战' },
-  { key: 'python-data', title: 'Python、数据库与大数据工程' },
+  { key: 'database', title: '数据库技术与 SQL 优化实战' },
+  { key: 'python-data', title: 'Python 与大数据工程' },
 ];
 
 const fullLines = [

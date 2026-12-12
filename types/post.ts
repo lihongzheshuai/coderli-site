@@ -12,7 +12,7 @@ export interface PostMeta {
   readMinutes?: number;
   wordCount?: number;
   excerpt: string;
-  topic: 'gesp' | 'csp' | 'java' | 'ai' | 'algo' | 'python-data';
+  topic: 'gesp' | 'csp' | 'java' | 'database' | 'ai' | 'algo' | 'python-data';
   topicName: string;
   subtopic: string;
   previewImg: string | null;
@@ -35,7 +35,7 @@ export interface PostCardMeta {
   tags: string[];
   readTime: string;
   excerpt: string;
-  topic: 'gesp' | 'csp' | 'java' | 'ai' | 'algo' | 'python-data';
+  topic: 'gesp' | 'csp' | 'java' | 'database' | 'ai' | 'algo' | 'python-data';
   topicName: string;
   subtopic: string;
   series?: string;

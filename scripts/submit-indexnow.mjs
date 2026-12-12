@@ -79,6 +79,7 @@ async function main() {
       `https://${HOST}/topics/algo/`,
       `https://${HOST}/topics/ai/`,
       `https://${HOST}/topics/java/`,
+      `https://${HOST}/topics/database/`,
       `https://${HOST}/topics/python-data/`,
       `https://${HOST}/archives/`,
       `https://${HOST}/categories/`,

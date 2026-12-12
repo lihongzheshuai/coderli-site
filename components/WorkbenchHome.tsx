@@ -42,6 +42,7 @@ type ScopeFilter =
   | { kind: 'algo' }
   | { kind: 'ai' }
   | { kind: 'java' }
+  | { kind: 'database' }
   | { kind: 'python-data' };
 
 type TypeTab = 'all' | 'syllabus' | 'problem' | 'arch';
@@ -185,6 +186,8 @@ export default function WorkbenchHome({
         if (post.topic !== 'ai') return false;
       } else if (scope.kind === 'java') {
         if (post.topic !== 'java') return false;
+      } else if (scope.kind === 'database') {
+        if (post.topic !== 'database') return false;
       } else if (scope.kind === 'python-data') {
         if (post.topic !== 'python-data') return false;
       }
@@ -233,6 +236,8 @@ export default function WorkbenchHome({
         return 'AI 工程与大模型实战';
       case 'java':
         return 'Java 服务端架构与日志笔记';
+      case 'database':
+        return '数据库技术与 SQL 优化';
       case 'python-data':
         return 'Python 与数据工程实战';
       default:
@@ -426,13 +431,27 @@ export default function WorkbenchHome({
               </span>
             </a>
             <a
+              href="/topics/database/"
+              onClick={e => handleScopeLinkClick(e, { kind: 'database' })}
+              className="wb-sb-item"
+              data-active={scope.kind === 'database'}
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Database className="w-4 h-4 flex-shrink-0" />
+                <span className="truncate">数据库技术</span>
+              </span>
+              <span className="font-mono tnum wb-sb-count text-[var(--ink-faint)]">
+                {stats.databaseCount}
+              </span>
+            </a>
+            <a
               href="/topics/python-data/"
               onClick={e => handleScopeLinkClick(e, { kind: 'python-data' })}
               className="wb-sb-item"
               data-active={scope.kind === 'python-data'}
             >
               <span className="flex items-center gap-2 min-w-0">
-                <Database className="w-4 h-4 flex-shrink-0" />
+                <Code2 className="w-4 h-4 flex-shrink-0" />
                 <span className="truncate">Python 与数据工程</span>
               </span>
               <span className="font-mono tnum wb-sb-count text-[var(--ink-faint)]">
@@ -567,6 +586,10 @@ export default function WorkbenchHome({
                   <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
                   <Link href="/topics/java/" prefetch={false} className="text-[var(--ink-secondary)] hover:text-[var(--brand)] transition-colors">
                     Java 架构 ({stats.javaCount})
+                  </Link>
+                  <span className="text-[var(--border-strong)]" aria-hidden="true">·</span>
+                  <Link href="/topics/database/" prefetch={false} className="text-[var(--ink-secondary)] hover:text-[var(--brand)] transition-colors">
+                    数据库 ({stats.databaseCount})
                   </Link>
                 </div>
               </div>

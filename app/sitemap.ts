@@ -71,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/topics/database/`,
+      lastModified: latestByTopic('database'),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/topics/python-data/`,
       lastModified: latestByTopic('python-data'),
       changeFrequency: 'monthly',

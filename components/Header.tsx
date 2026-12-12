@@ -16,6 +16,7 @@ import {
   Archive,
   Tags,
   Layers,
+  Database,
   Zap,
   RotateCcw,
 } from 'lucide-react';
@@ -467,6 +468,17 @@ export default function Header({ postCount }: HeaderProps) {
               <span className="flex items-center gap-2">
                 <Code2 className="w-3.5 h-3.5" />
                 <span>Java 架构</span>
+              </span>
+            </Link>
+            <Link
+              href="/topics/database/"
+              prefetch={false}
+              className="wb-sb-item"
+              data-active={pathname.startsWith('/topics/database')}
+            >
+              <span className="flex items-center gap-2">
+                <Database className="w-3.5 h-3.5" />
+                <span>数据库技术</span>
               </span>
             </Link>
             <Link href="/archives/" prefetch={false} className="wb-sb-item" data-active={isArchives}>

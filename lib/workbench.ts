@@ -32,6 +32,7 @@ export interface WorkbenchSidebarStats {
   engTotal: number;
   aiCount: number;
   javaCount: number;
+  databaseCount: number;
   pythonDataCount: number;
 }
 
@@ -55,7 +56,7 @@ export function extractProblemId(title: string, slug: string): string | null {
  * Classify a post into syllabus (考纲精讲), problem (真题题解), or arch (架构工程)
  */
 export function classifyPostKind(post: Pick<PostCardMeta, 'title' | 'slug' | 'topic' | 'tags'>): ContentKind {
-  if (post.topic === 'java' || post.topic === 'ai' || post.topic === 'python-data') {
+  if (post.topic === 'java' || post.topic === 'database' || post.topic === 'ai' || post.topic === 'python-data') {
     return 'arch';
   }
   const t = `${post.title} ${post.slug} ${(post.tags || []).join(' ')}`.toLowerCase();
@@ -102,6 +103,9 @@ export function getBadgeMeta(post: Pick<PostCardMeta, 'topic' | 'topicName' | 's
   }
   if (post.topic === 'java') {
     return { label: 'Java 架构', track: 'arch' };
+  }
+  if (post.topic === 'database') {
+    return { label: '数据库技术', track: 'arch' };
   }
   return { label: 'Python 数据', track: 'arch' };
 }

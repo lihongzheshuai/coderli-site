@@ -5,7 +5,7 @@ date: 2026-12-12 14:00 +0800
 author: onecoder
 comments: true
 slug: sql-opt-01-bplus-tree-and-clustered-index
-categories: ["Java技术研究", "SQL与数据库优化实战系列"]
+categories: ["数据库技术", "SQL与数据库优化实战系列"]
 series: "SQL 与数据库优化实战系列"
 series_order: 1
 tags: ["SQL", "MySQL", "数据库优化", "B+树", "索引"]

@@ -25,6 +25,10 @@ const topicMetaMap: Record<
     name: 'Java 架构演进与实战',
     desc: '系统梳理 Java 基础、Log 日志门面演进、Spring 核心、Netty 高性能网络通信与 JVM 字节码研究。',
   },
+  database: {
+    name: '数据库技术',
+    desc: '系统梳理 MySQL InnoDB 索引、执行计划 EXPLAIN、SQL 优化、事务与锁、PostgreSQL 与 Redis 实战。',
+  },
   csp: {
     name: 'CSP / NOIP 信奥竞赛',
     desc: '信息学奥赛初赛与复赛真题解析，包含数论、贪心、枚举与搜索图论算法。',
@@ -61,6 +65,7 @@ export async function generateStaticParams() {
     { topic: 'gesp' },
     { topic: 'ai' },
     { topic: 'java' },
+    { topic: 'database' },
     { topic: 'csp' },
     { topic: 'algo' },
     { topic: 'python-data' },
@@ -223,7 +228,7 @@ export default function TopicPage({ params }: { params: { topic: string } }) {
           <TopicPostList
             posts={topicPosts.map(toPostCardMeta)}
             subtopics={subtopics}
-            filterLabel={params.topic === 'ai' || params.topic === 'java' ? '专题系列筛选' : '子分支筛选'}
+            filterLabel={params.topic === 'ai' || params.topic === 'java' || params.topic === 'database' ? '专题系列筛选' : '子分支筛选'}
           />
         </div>
 

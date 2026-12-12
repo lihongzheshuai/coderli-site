@@ -147,6 +147,32 @@ function resolveTopic(categories = [], tags = [], title = '') {
     };
   }
 
+  const isDbCategory =
+    cat0 === '数据库技术' ||
+    cat0 === '数据库' ||
+    cat0 === 'SQL与数据库优化实战系列' ||
+    cat0.toLowerCase() === 'mysql' ||
+    cat0.toLowerCase() === 'sql' ||
+    cat0.toLowerCase() === 'postgresql';
+  const hasDbSignal =
+    !combinedStr.includes('java') &&
+    !combinedStr.includes('spring') &&
+    !combinedStr.includes('netty') &&
+    (combinedStr.includes('mysql') ||
+      combinedStr.includes('postgresql') ||
+      combinedStr.includes('innodb') ||
+      combinedStr.includes('sql') ||
+      combinedStr.includes('redis') ||
+      combinedStr.includes('数据库'));
+  if (isDbCategory || hasDbSignal) {
+    return {
+      topic: 'database',
+      topicName: '数据库技术',
+      subtopic: categories[1] || 'MySQL 与 SQL 优化',
+      previewGraphic: { symbol: 'DB SQL', title: '数据库技术与 SQL 优化', desc: 'MySQL、InnoDB 索引、执行计划、事务锁与 PostgreSQL 实战' },
+    };
+  }
+
   if (combinedStr.includes('java') || combinedStr.includes('spring') || combinedStr.includes('netty') || combinedStr.includes('log') || combinedStr.includes('junit')) {
     const sub = categories[1] || (title.includes('日志') ? '日志篇' : '架构实践');
     return {

@@ -275,6 +275,38 @@ export function resolveTopic(categories: string[] = [], tags: string[] = [], tit
     };
   }
 
+  // 2.6 Database & SQL
+  const isDbCategory =
+    cat0 === '数据库技术' ||
+    cat0 === '数据库' ||
+    cat0 === 'SQL与数据库优化实战系列' ||
+    cat0.toLowerCase() === 'mysql' ||
+    cat0.toLowerCase() === 'sql' ||
+    cat0.toLowerCase() === 'postgresql';
+  const hasDbSignal =
+    !combinedStr.includes('java') &&
+    !combinedStr.includes('spring') &&
+    !combinedStr.includes('netty') &&
+    (combinedStr.includes('mysql') ||
+      combinedStr.includes('postgresql') ||
+      combinedStr.includes('innodb') ||
+      combinedStr.includes('sql') ||
+      combinedStr.includes('redis') ||
+      combinedStr.includes('数据库'));
+  if (isDbCategory || hasDbSignal) {
+    const sub = categories[1] || (combinedStr.includes('postgresql') ? 'PostgreSQL' : combinedStr.includes('redis') ? 'Redis' : 'MySQL 与 SQL 优化');
+    return {
+      topic: 'database' as const,
+      topicName: '数据库技术',
+      subtopic: sub,
+      previewGraphic: {
+        symbol: 'DB SQL',
+        title: '数据库技术与 SQL 优化',
+        desc: 'MySQL、InnoDB 索引、执行计划、事务锁与 PostgreSQL 实战',
+      },
+    };
+  }
+
   // 3. Java
   if (combinedStr.includes('java') || combinedStr.includes('spring') || combinedStr.includes('netty') || combinedStr.includes('log') || combinedStr.includes('junit')) {
     const sub = categories[1] || (title.includes('日志') ? '日志篇' : '架构实践');
@@ -594,6 +626,7 @@ export function getWorkbenchStats(postsInput?: PostMeta[]): WorkbenchSidebarStat
   let algoCount = 0;
   let aiCount = 0;
   let javaCount = 0;
+  let databaseCount = 0;
   let pythonDataCount = 0;
 
   for (const p of posts) {
@@ -613,6 +646,8 @@ export function getWorkbenchStats(postsInput?: PostMeta[]): WorkbenchSidebarStat
       aiCount++;
     } else if (p.topic === 'java') {
       javaCount++;
+    } else if (p.topic === 'database') {
+      databaseCount++;
     } else {
       pythonDataCount++;
     }
@@ -627,9 +662,10 @@ export function getWorkbenchStats(postsInput?: PostMeta[]): WorkbenchSidebarStat
     cspCount,
     noipCount,
     algoCount,
-    engTotal: aiCount + javaCount + pythonDataCount,
+    engTotal: aiCount + javaCount + databaseCount + pythonDataCount,
     aiCount,
     javaCount,
+    databaseCount,
     pythonDataCount,
   };
 }
