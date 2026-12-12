@@ -34,6 +34,7 @@ import LatexText from '@/components/LatexText';
 import PostNavigation from '@/components/PostNavigation';
 import RelatedPosts from '@/components/RelatedPosts';
 import OiGamePromo from '@/components/OiGamePromo';
+import ShareArticleButton from '@/components/ShareArticleButton';
 
 interface PageProps {
   params: { slug: string };
@@ -326,28 +327,36 @@ export default async function PostPage({ params }: PageProps) {
          ========================================================= */}
       <article className="w-full max-w-[856px] mx-auto px-3 sm:px-6 lg:px-7 py-4 lg:py-6 min-w-0">
         <div className="wb-card px-4 sm:px-7 lg:px-9 py-5 lg:py-7">
-        {/* Compact Breadcrumb */}
-        <nav
-          aria-label="面包屑导航"
-          className="flex items-center gap-1.5 font-mono tnum text-[12px] text-[var(--ink-muted)] mb-2.5 flex-wrap"
-        >
-          <Link href="/" prefetch={false} className="hover:text-[var(--brand)] transition-colors">
-            首页
-          </Link>
-          <span>/</span>
-          <Link
-            href={`/topics/${post.topic}/`}
-            prefetch={false}
-            className="hover:text-[var(--brand)] transition-colors"
+        {/* Compact Breadcrumb + One-Click Share */}
+        <div className="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <nav
+            aria-label="面包屑导航"
+            className="flex items-center gap-1.5 font-mono tnum text-[12px] text-[var(--ink-muted)] flex-wrap"
           >
-            {post.topicName}
-          </Link>
-          <span>/</span>
-          <span>
-            {post.subtopic} · 发布于 {post.date}
-            {post.updatedDate && post.updatedDate !== post.date ? ` · 更新于 ${post.updatedDate}` : ''}
-          </span>
-        </nav>
+            <Link href="/" prefetch={false} className="hover:text-[var(--brand)] transition-colors">
+              首页
+            </Link>
+            <span>/</span>
+            <Link
+              href={`/topics/${post.topic}/`}
+              prefetch={false}
+              className="hover:text-[var(--brand)] transition-colors"
+            >
+              {post.topicName}
+            </Link>
+            <span>/</span>
+            <span>
+              {post.subtopic} · 发布于 {post.date}
+              {post.updatedDate && post.updatedDate !== post.date ? ` · 更新于 ${post.updatedDate}` : ''}
+            </span>
+          </nav>
+          <ShareArticleButton
+            title={post.title}
+            slug={post.slug}
+            excerpt={post.excerpt}
+            variant="header"
+          />
+        </div>
 
         {/* Article Title */}
         <h1 className="wb-article-h1 font-semibold tracking-[-0.02em] text-[var(--ink-primary)] mb-3.5">
@@ -583,6 +592,14 @@ export default async function PostPage({ params }: PageProps) {
           label="广告位 3 · 文末推荐横幅"
         />
 
+        {/* One-Click Share Banner (Title + Excerpt + URL) */}
+        <ShareArticleButton
+          title={post.title}
+          slug={post.slug}
+          excerpt={post.excerpt}
+          variant="footer"
+        />
+
         {/* Prev / Next Navigation */}
         <PostNavigation prevPost={post.prevPost || null} nextPost={post.nextPost || null} />
 
@@ -637,6 +654,12 @@ export default async function PostPage({ params }: PageProps) {
         />
 
         <div className="space-y-1.5">
+          <ShareArticleButton
+            title={post.title}
+            slug={post.slug}
+            excerpt={post.excerpt}
+            variant="rail"
+          />
           <a
             href={`/md/${post.slug}.md`}
             target="_blank"

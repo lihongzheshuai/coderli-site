@@ -31,6 +31,7 @@ import {
 import { getCategoryLink } from '@/lib/categories';
 import OiGamePromo from '@/components/OiGamePromo';
 import GoogleAd from '@/components/GoogleAd';
+import ShareArticleButton from '@/components/ShareArticleButton';
 
 type ScopeFilter =
   | { kind: 'all' }
@@ -1032,15 +1033,17 @@ export default function WorkbenchHome({
                         </span>
                       </Link>
                     ) : (
-                      <Link
-                        href={`/${post.slug}/`}
-                        prefetch={false}
-                        title={post.title}
-                        className="wb-feed-row group block px-4 sm:px-5 py-3.5 sm:py-4 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors"
+                      <div
+                        className="wb-feed-row group px-4 sm:px-5 py-3.5 sm:py-4 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors"
                         style={{ borderColor: 'var(--border-hairline)' }}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
-                          <div className="min-w-0 flex-1">
+                          <Link
+                            href={`/${post.slug}/`}
+                            prefetch={false}
+                            title={post.title}
+                            className="min-w-0 flex-1 block"
+                          >
                             {/* Top Meta Chip Row */}
                             <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                               <span className={`wb-pill ${pillCls}`}>{badge.label}</span>
@@ -1093,9 +1096,9 @@ export default function WorkbenchHome({
                                 {post.excerpt}
                               </p>
                             )}
-                          </div>
+                          </Link>
 
-                          {/* Right Column: Clean Date, Reading Time & Action Cue */}
+                          {/* Right Column: Clean Date, Reading Time, One-Click Share & Action Cue */}
                           <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-1.5 shrink-0 sm:pt-1">
                             <time
                               dateTime={post.date}
@@ -1105,14 +1108,24 @@ export default function WorkbenchHome({
                             </time>
                             <div className="inline-flex items-center gap-2 text-[11.5px] text-[var(--ink-muted)] font-mono tnum">
                               <span>{formatReadTimeCompact(post.readTime)}</span>
-                              <span className="hidden sm:inline-flex items-center gap-0.5 font-sans font-semibold text-[var(--brand)] opacity-80 group-hover:opacity-100">
+                              <ShareArticleButton
+                                title={post.title}
+                                slug={post.slug}
+                                excerpt={post.excerpt}
+                                variant="card"
+                              />
+                              <Link
+                                href={`/${post.slug}/`}
+                                prefetch={false}
+                                className="hidden sm:inline-flex items-center gap-0.5 font-sans font-semibold text-[var(--brand)] opacity-80 group-hover:opacity-100"
+                              >
                                 阅读
                                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                              </span>
+                              </Link>
                             </div>
                           </div>
                         </div>
-                      </Link>
+                      </div>
                     )}
 
                     {/* High-Viewability Native In-Feed Ad #1 (After 4th Article) */}

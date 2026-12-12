@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { PostCardMeta } from '@/types/post';
 import { extractProblemId, getBadgeMeta, formatReadTimeCompact } from '@/lib/workbench';
+import ShareArticleButton from '@/components/ShareArticleButton';
 
 export default function ArticleCard({ post }: { post: PostCardMeta }) {
   const badge = getBadgeMeta(post);
@@ -47,9 +48,9 @@ export default function ArticleCard({ post }: { post: PostCardMeta }) {
             </p>
           )}
 
-          {post.tags && post.tags.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              {post.tags.slice(0, 5).map(t => (
+              {post.tags && post.tags.slice(0, 5).map(t => (
                 <Link
                   key={t}
                   href={`/tags/${encodeURIComponent(t)}/`}
@@ -62,7 +63,13 @@ export default function ArticleCard({ post }: { post: PostCardMeta }) {
                 </Link>
               ))}
             </div>
-          )}
+            <ShareArticleButton
+              title={post.title}
+              slug={post.slug}
+              excerpt={post.excerpt}
+              variant="card"
+            />
+          </div>
         </div>
 
         <Link
