@@ -252,7 +252,7 @@ async function uploadNewspicPermanentImage(token, filePath) {
   return { mediaId: data.media_id, url: data.url };
 }
 
-function fitNewspicTitle(title, maxChars = 32) {
+function fitNewspicTitle(title, maxChars = 20) {
   const clean = String(title || '').replace(/\s+/g, ' ').trim();
   const chars = Array.from(clean);
   if (chars.length <= maxChars) return clean;
@@ -286,7 +286,7 @@ async function publishNewspicDraft({
     imageList.push({ image_media_id: uploaded.mediaId });
   }
 
-  const cleanTitle = fitNewspicTitle(title, 32);
+  const cleanTitle = fitNewspicTitle(title, 20);
   // Newspic body supports pure plain text (strip accidental HTML tags, normalize line endings)
   const cleanContent = String(content || '')
     .replace(/<[^>]+>/g, '')
