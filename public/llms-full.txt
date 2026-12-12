@@ -1,6 +1,6 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1068 | 最新更新：2026-12-12 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1069 | 最新更新：2026-12-12 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
 ## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (584 篇)
 
@@ -780,8 +780,9 @@
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 
-## Java 服务端架构演进与工程实战 (190 篇)
+## Java 服务端架构演进与工程实战 (191 篇)
 
+- [JVM 与 Netty 调优系列] [JVM 与 Netty 调优（一）：分代 ZGC 原理拆解——对比 G1GC 的停顿、内存与选型参数](https://www.coderli.com/jvm-netty-01-generational-zgc-vs-g1-selection/) ([MD](https://www.coderli.com/md/jvm-netty-01-generational-zgc-vs-g1-selection.md), 2026-12-12): 《JVM 与 Netty 调优系列》开篇：从线上 P99 延迟尖刺切入，用大白话拆解分代 ZGC 的染色指针、读/写屏障与 JDK 21→25 演进，给出 G1GC vs 分代 ZGC 选型权衡表、压测验证代码与可直接复用的生产 JVM 启动参数模板。
 - [JDK 21/25 现代并发系列] [JDK 21/25 现代并发（三）：CompletableFuture 共用池死锁根因与线程池三层隔离设计](https://www.coderli.com/java-concurrency-03-completablefuture-isolation-structured/) ([MD](https://www.coderli.com/md/java-concurrency-03-completablefuture-isolation-structured.md), 2026-12-10): 《JDK 21/25 现代并发系列》收官篇：用大白话讲透 CompletableFuture 默认共用池陷阱与父子任务同池死锁根因、Tomcat/业务 IO/CPU 计算三层隔离法则、orTimeout 超时熔断暗坑，以及 JDK 25 结构化并发 StructuredTaskScope 实战预览。
 - [JDK 21/25 现代并发系列] [JDK 21/25 现代并发（二）：虚拟线程 Pinning 排查、JDK 24 JEP 491 与 ScopedValue 改造](https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/) ([MD](https://www.coderli.com/md/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue.md), 2026-12-08): 《JDK 21/25 现代并发系列》第 2 篇：用大白话讲透虚拟线程遇 synchronized 钉住（Pinning）的根因、JFR 线上排查命令、JDK 24 JEP 491 无钉住演进，以及禁用池化与 JDK 25 ScopedValue 替代 ThreadLocal 实战改造。
 - [JDK 21/25 现代并发系列] [JDK 21/25 现代并发（一）：虚拟线程 M:N 调度原理与高并发 IO 适用边界](https://www.coderli.com/java-concurrency-01-virtual-threads-mn-scheduling/) ([MD](https://www.coderli.com/md/java-concurrency-01-virtual-threads-mn-scheduling.md), 2026-12-05): 《JDK 21/25 现代并发系列》第 1 篇：用通俗大白话讲透传统平台线程 1:1 内核映射痛点、虚拟线程 Continuation 挂起恢复与 ForkJoinPool 载体线程 M:N 调度原理，以及 IO 密集型与 CPU 密集型边界和 Spring Boot 一行开启验证。

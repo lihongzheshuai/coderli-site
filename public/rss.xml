@@ -8,6 +8,21 @@
     <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>JVM 与 Netty 调优（一）：分代 ZGC 原理拆解——对比 G1GC 的停顿、内存与选型参数</title>
+      <link>https://www.coderli.com/jvm-netty-01-generational-zgc-vs-g1-selection/</link>
+      <guid isPermaLink="true">https://www.coderli.com/jvm-netty-01-generational-zgc-vs-g1-selection/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《JVM 与 Netty 调优系列》开篇：从线上 P99 延迟尖刺切入，用大白话拆解分代 ZGC 的染色指针、读/写屏障与 JDK 21→25 演进，给出 G1GC vs 分代 ZGC 选型权衡表、压测验证代码与可直接复用的生产 JVM 启动参数模板。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>JVM 与 Netty 调优系列</category>
+      <category>Java</category>
+      <category>JVM</category>
+      <category>ZGC</category>
+      <category>G1GC</category>
+      <category>性能优化</category>
+    </item>
+    <item>
       <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1918 保龄球</title>
       <link>https://www.coderli.com/gesp-5-luogu-p1918/</link>
       <guid isPermaLink="true">https://www.coderli.com/gesp-5-luogu-p1918/</guid>
@@ -685,19 +700,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级 / CSP-J 必背：排序的“稳定性”到底有什么用？冒泡、选择、插入排序深度辨析</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-quadratic-sorts-stability/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-quadratic-sorts-stability/</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么只给纯整数数组 [5, 3, 5, 2] 排个序，教材和真题却总要喋喋不休地追问“两个 5 排完之后谁在谁前面”？两个一模一样的数字 5 颠倒了顺序，表面上看结果不还是 [2, 3, 5, 5] 吗？然而一旦进入真实教务系统或信奥结构体排序场景——比如教务老师先将全校成绩单...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
       <category>CSP-J</category>
       <category>C++</category>
       <category>考点精讲</category>
