@@ -5,8 +5,86 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3378 【模板】堆</title>
+      <link>https://www.coderli.com/gesp-6-luogu-p3378/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-luogu-p3378/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>面对百万次动态插入、查询与仅删一个最小值的操作，遍历或反复 sort 会超时，set 又会误去重。本文紧扣今日二叉堆精讲，讲透 STL 小根堆 O(log n) 思路与样例手推，附中文注释 C++11 代码。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>STL</category>
+      <category>priority_queue</category>
+      <category>二叉堆</category>
+      <category>小根堆</category>
+      <category>GESP六级</category>
+      <category>CSP-J</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：二叉堆与 STL priority_queue——如何 O(log n) 动态维护最值？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-priority-queue-binary-heap/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-priority-queue-binary-heap/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>动态插入并随时取最小/最大值，每次 sort 会 O(n² log n) 超时？本文用急诊分诊例子讲透二叉堆上浮下沉原理、手写小根堆与 STL priority_queue 大小根堆及结构体写法，附避坑与实测真题。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>STL</category>
+      <category>二叉堆</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>AI都会写代码了，孩子还用学C++和GESP吗？</title>
+      <link>https://www.coderli.com/ai-era-why-learn-cpp-gesp-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/ai-era-why-learn-cpp-gesp-guide/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>一线技术爸爸从工程实战出发，用通俗例子与带中文注释的C++11实测代码回答家长最关心的问题：AI时代为何仍要学编程思维、如何把AI当反问教练、12月26日GESP官方规则与家庭三步用法，附高清一图通与免费8题自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>AI编程</category>
+      <category>少儿编程</category>
+      <category>家长必看</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>SQL 与数据库优化（一）：为什么千万行表查一条数据只要几毫秒？从书本目录看懂 B+ 树与聚簇索引</title>
+      <link>https://www.coderli.com/sql-opt-01-bplus-tree-and-clustered-index/</link>
+      <guid isPermaLink="true">https://www.coderli.com/sql-opt-01-bplus-tree-and-clustered-index/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《SQL 与数据库优化实战系列》开篇：从千万行订单表查一笔订单卡顿 3 秒的现场切入，用查字典目录的类比讲透全表扫描为什么慢、MySQL 为何选中 B+ 树、InnoDB 聚簇索引与二级索引的区别，并对照达梦 DM8 的 8KB 数据页与聚簇索引差异。</description>
+      <category>数据库技术</category>
+      <category>SQL与数据库优化实战系列</category>
+      <category>SQL</category>
+      <category>MySQL</category>
+      <category>达梦DM8</category>
+      <category>数据库优化</category>
+      <category>B+树</category>
+      <category>索引</category>
+    </item>
+    <item>
+      <title>Spring Boot 由浅入深（一）：大白话看懂 IoC 与依赖注入（DI）——为什么告别满屏 new 对象？</title>
+      <link>https://www.coderli.com/spring-boot-01-ioc-and-di-basics/</link>
+      <guid isPermaLink="true">https://www.coderli.com/spring-boot-01-ioc-and-di-basics/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《Spring Boot 由浅入深实战系列》开篇：从业务代码随手 new 导致的耦合痛点出发，用后厨备菜类比讲透 IoC 控制反转、容器托管 Bean 与构造器依赖注入，附中文注释对比代码与避坑指南。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Spring Boot由浅入深实战系列</category>
+      <category>Java</category>
+      <category>Spring</category>
+      <category>Spring Boot</category>
+      <category>IoC</category>
+      <category>依赖注入</category>
+    </item>
     <item>
       <title>JVM 与 Netty 调优（一）：分代 ZGC 原理拆解——对比 G1GC 的停顿、内存与选型参数</title>
       <link>https://www.coderli.com/jvm-netty-01-generational-zgc-vs-g1-selection/</link>
@@ -632,71 +710,6 @@
       <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-gcd-lcm-euclidean/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
       <description>在面对“求两个大整数 a, b（最高可达 10^18）的最大公约数与最小公倍数”时，如果还停留在从 min(a, b) 一路递减枚举的暴力试除法，单次查询 O(min(a, b)) 的耗时足以让程序瞬间 TLE（运行超时）；而哪怕背下了短短一行的欧几里得辗转相除法，不少同学依然会...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：同余定理与取模铁律——为什么减法取模要先 +MOD，而除法绝对不能直接取模？</title>
-      <link>https://www.coderli.com/gesp-5-knowledge-modular-arithmetic/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-modular-arithmetic/</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
-      <description>在信奥赛场上，几乎每一道递推计数、动态规划或数论求值题的末尾都会印着那句熟悉的提示：“由于答案可能很大，请输出答案对 10^9 + 7（即 1000000007）取模后的结果。” 许多同学看到这句话暗自窃喜，以为只要在 cout 输出前顺手补一个 % MOD 就万事大吉；殊不知评...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：二分答案——如何把棘手的“求最值问题”转化为简单的“是非判定问题”？</title>
-      <link>https://www.coderli.com/gesp-5-knowledge-binary-search-on-answer/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-binary-search-on-answer/</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>给你 n 根长短不一的原木，要求切成至少 k 段等长的小木头，每段最长能切多少厘米？或者河道中分布着 n 块岩石，最多允许移走 m 块，如何让选手每次跳跃的“最短距离尽可能大”？许多同学面对这类复杂的全局最优化问题，第一反应是硬推贪心公式或设计动态规划状态，结果越推越乱、处处反例...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：二分查找为什么会死循环？mid=(l+r)/2 与 (l+r+1)/2 终极判定指南</title>
-      <link>https://www.coderli.com/gesp-5-knowledge-binary-search-boundaries/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-binary-search-boundaries/</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
-      <description>算法竞赛圈流传着一句经典的自嘲：“二分查找思路只需十秒钟，调试边界死循环却要两小时！”为什么明明只是在一个有序数组里折半找数，有的时候写 mid = (l + r) / 2 顺畅通关，有的时候把 r = mid 换成 l = mid，程序就瞬间卡死在 while (l &lt; r)...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：快速排序（Quick Sort）基准划分原理、不稳定性与 O(n^2) 退化陷阱</title>
-      <link>https://www.coderli.com/gesp-5-knowledge-quick-sort-partition/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-quick-sort-partition/</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
-      <description>为什么在工程实践与算法竞赛中，快速排序（Quick Sort） 无需像归并排序那样额外开辟长度为 n 的辅助数组 tmp[]，就能以极小的常数因子跑出 O(n log n) 的飞快速度，稳坐“通用原地排序之王”的宝座；可一旦某个同学手写快排时图省事固定挑选区间首元素 a[l] 作...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：分治思想与归并排序（Merge Sort）——顺手秒杀“逆序对”统计</title>
-      <link>https://www.coderli.com/gesp-5-knowledge-divide-conquer-merge-sort/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-divide-conquer-merge-sort/</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-      <description>当题目给出的数据规模从 n = 1000 跃升到 n = 10^5 时，无论是冒泡排序、直接插入排序，还是用双重 for 循环暴力枚举统计“逆序对”，运算次数都会瞬间飙升至 (n(n-1)/2) ≈ 5 × 10^9 次，在 1 秒时限面前毫无悬念地触发 TLE（运行超时）！而许...</description>
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>五级</category>

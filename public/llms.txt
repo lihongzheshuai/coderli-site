@@ -1,20 +1,21 @@
 # OneCoder 技术与信奥算法知识库 (coderli.com)
 
-> OneCoder（李宏哲）独立技术博客，始于 2012 年，累计沉淀 1069+ 篇原创技术文章。核心聚焦：CCF GESP C++ 编程能力等级认证（1～8级）考纲微知识点精讲与历年真题题解、CSP-J/S 与 NOIP 信息学奥赛算法推导、Java 服务端架构演进（Spring / Netty / JVM / 日志体系）以及 Python 数据工程实战。所有 C++ 题解代码严格遵循 C++11 标准与考场实战规范。每篇文章均提供纯 Markdown 副本：`https://www.coderli.com/md/<slug>.md`。
+> OneCoder（李宏哲）独立技术博客，始于 2012 年，累计沉淀 1074+ 篇原创技术文章。核心聚焦：CCF GESP C++ 编程能力等级认证（1～8级）考纲微知识点精讲与历年真题题解、CSP-J/S 与 NOIP 信息学奥赛算法推导、Java 服务端架构演进（Spring / Netty / JVM / 日志体系）以及 Python 数据工程实战。所有 C++ 题解代码严格遵循 C++11 标准与考场实战规范。每篇文章均提供纯 Markdown 副本：`https://www.coderli.com/md/<slug>.md`。
 
 ## 权威导航与关联生态 (Core Hubs & Ecosystem)
 
 - [OneCoder 博客首页](https://www.coderli.com/): 最新技术文章与信奥考点精讲更新流
-- [全站博文归档总目录](https://www.coderli.com/archives/): 2012 年至今全部 1069 篇文章静态索引
+- [全站博文归档总目录](https://www.coderli.com/archives/): 2012 年至今全部 1074 篇文章静态索引
 - [GESP C++ 1-8级考级专栏](https://www.coderli.com/topics/gesp/): 覆盖一级至八级考纲考点拆解、易错陷阱与洛谷/官方真题题解
 - [CSP-J/S & NOIP 信奥竞赛专栏](https://www.coderli.com/topics/csp/): 初赛客观题/阅读程序考点与复赛算法真题推导
 - [算法与数据结构专题](https://www.coderli.com/topics/algo/): 排序、二分、前缀和差分、DFS/BFS搜索、动态规划与图论
 - [AI 工程与大模型实战专栏](https://www.coderli.com/topics/ai/): MCP 协议、AI Agent 编排、RAG 混合检索、推理优化与企业级安全实践
 - [Java 架构演进专栏](https://www.coderli.com/topics/java/): Netty 网络通信、Spring 生态、并发编程与架构设计
-- [Python 与数据工程专栏](https://www.coderli.com/topics/python-data/): Python 工具链、MySQL/PostgreSQL 与大数据实战
+- [数据库技术专栏](https://www.coderli.com/topics/database/): MySQL、InnoDB 索引、SQL 优化、事务与锁及 PostgreSQL 实战
+- [Python 与数据工程专栏](https://www.coderli.com/topics/python-data/): Python 工具链与大数据实战
 - [GESP / CSP 体系化知识百科 (Wiki)](https://wiki.coderli.com/): 按等级结构化编排的 GESP/CSP/NOIP 知识库
 - [OneCoder 信奥远征互动闯关平台](https://oi.coderli.com/): GESP 1-8级 240 关在线训练、考纲心法与全真模考系统
-- [全量知识目录 (LLMs Full Index)](https://www.coderli.com/llms-full.txt): 包含全站所有 1069 篇文章的完整标题、URL、Markdown 副本与摘要清单
+- [全量知识目录 (LLMs Full Index)](https://www.coderli.com/llms-full.txt): 包含全站所有 1074 篇文章的完整标题、URL、Markdown 副本与摘要清单
 - [RSS 订阅源](https://www.coderli.com/rss.xml): 最新 50 篇文章标准 RSS 2.0 增量源
 
 ## 核心置顶与高频参考指南 (Featured Guides)
@@ -23,6 +24,11 @@
 
 ## 最新更新文章 (Latest 50 Articles)
 
+- [【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3378 【模板】堆](https://www.coderli.com/gesp-6-luogu-p3378/) ([MD](https://www.coderli.com/md/gesp-6-luogu-p3378.md), 2026-12-13): 面对百万次动态插入、查询与仅删一个最小值的操作，遍历或反复 sort 会超时，set 又会误去重。本文紧扣今日二叉堆精讲，讲透 STL 小根堆 O(log n) 思路与样例手推，附中文注释 C++11 代码。
+- [【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：二叉堆与 STL priority_queue——如何 O(log n) 动态维护最值？](https://www.coderli.com/gesp-6-knowledge-priority-queue-binary-heap/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-priority-queue-binary-heap.md), 2026-12-13): 动态插入并随时取最小/最大值，每次 sort 会 O(n² log n) 超时？本文用急诊分诊例子讲透二叉堆上浮下沉原理、手写小根堆与 STL priority_queue 大小根堆及结构体写法，附避坑与实测真题。
+- [AI都会写代码了，孩子还用学C++和GESP吗？](https://www.coderli.com/ai-era-why-learn-cpp-gesp-guide/) ([MD](https://www.coderli.com/md/ai-era-why-learn-cpp-gesp-guide.md), 2026-12-13): 一线技术爸爸从工程实战出发，用通俗例子与带中文注释的C++11实测代码回答家长最关心的问题：AI时代为何仍要学编程思维、如何把AI当反问教练、12月26日GESP官方规则与家庭三步用法，附高清一图通与免费8题自测。
+- [SQL 与数据库优化（一）：为什么千万行表查一条数据只要几毫秒？从书本目录看懂 B+ 树与聚簇索引](https://www.coderli.com/sql-opt-01-bplus-tree-and-clustered-index/) ([MD](https://www.coderli.com/md/sql-opt-01-bplus-tree-and-clustered-index.md), 2026-12-12): 《SQL 与数据库优化实战系列》开篇：从千万行订单表查一笔订单卡顿 3 秒的现场切入，用查字典目录的类比讲透全表扫描为什么慢、MySQL 为何选中 B+ 树、InnoDB 聚簇索引与二级索引的区别，并对照达梦 DM8 的 8KB 数据页与聚簇索引差异。
+- [Spring Boot 由浅入深（一）：大白话看懂 IoC 与依赖注入（DI）——为什么告别满屏 new 对象？](https://www.coderli.com/spring-boot-01-ioc-and-di-basics/) ([MD](https://www.coderli.com/md/spring-boot-01-ioc-and-di-basics.md), 2026-12-12): 《Spring Boot 由浅入深实战系列》开篇：从业务代码随手 new 导致的耦合痛点出发，用后厨备菜类比讲透 IoC 控制反转、容器托管 Bean 与构造器依赖注入，附中文注释对比代码与避坑指南。
 - [JVM 与 Netty 调优（一）：分代 ZGC 原理拆解——对比 G1GC 的停顿、内存与选型参数](https://www.coderli.com/jvm-netty-01-generational-zgc-vs-g1-selection/) ([MD](https://www.coderli.com/md/jvm-netty-01-generational-zgc-vs-g1-selection.md), 2026-12-12): 《JVM 与 Netty 调优系列》开篇：从线上 P99 延迟尖刺切入，用大白话拆解分代 ZGC 的染色指针、读/写屏障与 JDK 21→25 演进，给出 G1GC vs 分代 ZGC 选型权衡表、压测验证代码与可直接复用的生产 JVM 启动参数模板。
 - [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1918 保龄球](https://www.coderli.com/gesp-5-luogu-p1918/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p1918.md), 2026-12-12): 保龄球馆前方排开了多达 10 万个发球位置，每个位置对应的球瓶数各不相同，甚至可能高达 10^9 个；紧接着选手要连续提问 10 万次：“正好能打倒 m 个瓶子的发球点在几号位置？找不到就答 0。”——洛谷 P1918《保龄球》是一道精准卡死两种朴素思路的经典“大值域反向查找”题...
 - [【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：STL set 与 map 键值映射——大值域去重与 O(log n) 查找实战](https://www.coderli.com/gesp-5-knowledge-stl-map-set-kv-lookup/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-stl-map-set-kv-lookup.md), 2026-12-12): 刷过桶排序和计数数组的同学都知道，查一个数出没出现过，最痛快的办法就是把数字直接当成数组下标：cnt[x]++，一步就能查到。可一旦题目把数字范围（也就是值域，数字可能取到的大小区间）拉大到 0 10^9，甚至还带负数，老办法立刻失灵——开 int cnt[1000000005]...
@@ -68,8 +74,3 @@
 - [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：算术基本定理（唯一分解定理）与约数个数、约数和公式推导](https://www.coderli.com/gesp-5-knowledge-unique-factorization-divisors/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-unique-factorization-divisors.md), 2026-11-22): 在数论与计数类考题中，许多同学一看到“求 360 有多少个正约数、约数和是多少”或“把一个高达 10^12 的整数拆成质因数乘积”，就陷入了两头踩坑的窘境：手写质因数分解代码时，枚举完 i <= n / i 后忘了补收尾的 if (n > 1)，结果在 36 上测试完美通过，一遇...
 - [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：从 O(√n) 试除法到埃氏筛、欧拉线性筛——为什么一行 break 能做到严格 O(n)？](https://www.coderli.com/gesp-5-knowledge-prime-sieves/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-prime-sieves.md), 2026-11-21): 在质数判定与批量求质数的考场实战中，许多同学以为“质数很简单”，结果一交代码就撞上各种离奇失分：判单个大数是否为质数时，循环条件顺手写了 i * i <= n，碰上 32 位最大梅森素数 2147483647 时 46341 * 46341 瞬间撑爆 int 回绕成负数，程序直接...
 - [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：欧几里得辗转相除法原理、时间复杂度证明与防溢出 LCM 写法](https://www.coderli.com/gesp-5-knowledge-gcd-lcm-euclidean/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-gcd-lcm-euclidean.md), 2026-11-19): 在面对“求两个大整数 a, b（最高可达 10^18）的最大公约数与最小公倍数”时，如果还停留在从 min(a, b) 一路递减枚举的暴力试除法，单次查询 O(min(a, b)) 的耗时足以让程序瞬间 TLE（运行超时）；而哪怕背下了短短一行的欧几里得辗转相除法，不少同学依然会...
-- [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：同余定理与取模铁律——为什么减法取模要先 +MOD，而除法绝对不能直接取模？](https://www.coderli.com/gesp-5-knowledge-modular-arithmetic/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-modular-arithmetic.md), 2026-11-18): 在信奥赛场上，几乎每一道递推计数、动态规划或数论求值题的末尾都会印着那句熟悉的提示：“由于答案可能很大，请输出答案对 10^9 + 7（即 1000000007）取模后的结果。” 许多同学看到这句话暗自窃喜，以为只要在 cout 输出前顺手补一个 % MOD 就万事大吉；殊不知评...
-- [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：二分答案——如何把棘手的“求最值问题”转化为简单的“是非判定问题”？](https://www.coderli.com/gesp-5-knowledge-binary-search-on-answer/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-binary-search-on-answer.md), 2026-11-17): 给你 n 根长短不一的原木，要求切成至少 k 段等长的小木头，每段最长能切多少厘米？或者河道中分布着 n 块岩石，最多允许移走 m 块，如何让选手每次跳跃的“最短距离尽可能大”？许多同学面对这类复杂的全局最优化问题，第一反应是硬推贪心公式或设计动态规划状态，结果越推越乱、处处反例...
-- [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：二分查找为什么会死循环？mid=(l+r)/2 与 (l+r+1)/2 终极判定指南](https://www.coderli.com/gesp-5-knowledge-binary-search-boundaries/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-binary-search-boundaries.md), 2026-11-16): 算法竞赛圈流传着一句经典的自嘲：“二分查找思路只需十秒钟，调试边界死循环却要两小时！”为什么明明只是在一个有序数组里折半找数，有的时候写 mid = (l + r) / 2 顺畅通关，有的时候把 r = mid 换成 l = mid，程序就瞬间卡死在 while (l < r)...
-- [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：快速排序（Quick Sort）基准划分原理、不稳定性与 O(n^2) 退化陷阱](https://www.coderli.com/gesp-5-knowledge-quick-sort-partition/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-quick-sort-partition.md), 2026-11-15): 为什么在工程实践与算法竞赛中，快速排序（Quick Sort） 无需像归并排序那样额外开辟长度为 n 的辅助数组 tmp[]，就能以极小的常数因子跑出 O(n log n) 的飞快速度，稳坐“通用原地排序之王”的宝座；可一旦某个同学手写快排时图省事固定挑选区间首元素 a[l] 作...
-- [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：分治思想与归并排序（Merge Sort）——顺手秒杀“逆序对”统计](https://www.coderli.com/gesp-5-knowledge-divide-conquer-merge-sort/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-divide-conquer-merge-sort.md), 2026-11-14): 当题目给出的数据规模从 n = 1000 跃升到 n = 10^5 时，无论是冒泡排序、直接插入排序，还是用双重 for 循环暴力枚举统计“逆序对”，运算次数都会瞬间飙升至 (n(n-1)/2) ≈ 5 × 10^9 次，在 1 秒时限面前毫无悬念地触发 TLE（运行超时）！而许...
