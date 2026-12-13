@@ -1,9 +1,12 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1074 | 最新更新：2026-12-13 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1080 | 最新更新：2026-12-14 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (587 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (590 篇)
 
+- [考级精选题解] [给娃做了个免费信奥闯关平台，刷GESP像打游戏！](https://www.coderli.com/oi-game-free-gesp-platform-guide/) ([MD](https://www.coderli.com/md/oi-game-free-gesp-platform-guide.md), 2026-12-14): 一线技术爸爸自研免费信奥闯关平台OI-Game指南：240关覆盖GESP 1-8级与108套真题，配带中文注释的C++11上限保护代码、12月26日考前12天每日15分钟冲刺法与高清一图通、免费自测。
+- [五级] [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1638 逛画展](https://www.coderli.com/gesp-5-luogu-p1638/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p1638.md), 2026-12-14): 百万幅画作中找包含全部 m 位名师的最短连续区间，暴力两层循环 O(n²) 必然超时。本文紧扣今日双指针滑动窗口精讲，用桶计数与种类数 O(n) 破局，手推样例并附带中文注释 C++11 代码。
+- [五级] [【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：双指针与滑动窗口——如何把 O(n²) 暴力枚举区间压成线性 O(n)？](https://www.coderli.com/gesp-5-knowledge-two-pointers-sliding-window/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-two-pointers-sliding-window.md), 2026-12-14): 枚举连续子段或两数配对，两层循环容易 O(n²) 超时？本文从重复计算痛点出发，讲透同向滑动窗口与相向双指针如何凭单调性永不回头降维到 O(n)，附速查图谱、负数反例、带注释 C++11 模板与真题实测。
 - [六级] [【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3378 【模板】堆](https://www.coderli.com/gesp-6-luogu-p3378/) ([MD](https://www.coderli.com/md/gesp-6-luogu-p3378.md), 2026-12-13): 面对百万次动态插入、查询与仅删一个最小值的操作，遍历或反复 sort 会超时，set 又会误去重。本文紧扣今日二叉堆精讲，讲透 STL 小根堆 O(log n) 思路与样例手推，附中文注释 C++11 代码。
 - [六级] [【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：二叉堆与 STL priority_queue——如何 O(log n) 动态维护最值？](https://www.coderli.com/gesp-6-knowledge-priority-queue-binary-heap/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-priority-queue-binary-heap.md), 2026-12-13): 动态插入并随时取最小/最大值，每次 sort 会 O(n² log n) 超时？本文用急诊分诊例子讲透二叉堆上浮下沉原理、手写小根堆与 STL priority_queue 大小根堆及结构体写法，附避坑与实测真题。
 - [考级精选题解] [AI都会写代码了，孩子还用学C++和GESP吗？](https://www.coderli.com/ai-era-why-learn-cpp-gesp-guide/) ([MD](https://www.coderli.com/md/ai-era-why-learn-cpp-gesp-guide.md), 2026-12-13): 一线技术爸爸从工程实战出发，用通俗例子与带中文注释的C++11实测代码回答家长最关心的问题：AI时代为何仍要学编程思维、如何把AI当反问教练、12月26日GESP官方规则与家庭三步用法，附高清一图通与免费8题自测。
@@ -775,8 +778,10 @@
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 
-## Java 服务端架构演进与工程实战 (192 篇)
+## Java 服务端架构演进与工程实战 (194 篇)
 
+- [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（二）：@Component、@Service、@Repository 与 @Bean 到底怎么选？](https://www.coderli.com/spring-boot-02-bean-registration-annotations/) ([MD](https://www.coderli.com/md/spring-boot-02-bean-registration-annotations.md), 2026-12-13): 分清 @Component、@Service、@Repository 与 @Bean 的适用边界，讲透第三方类为何必须用 @Bean，并拆解 proxyBeanMethods 的 Full/Lite 模式避坑要点。
+- [JVM 与 Netty 调优系列] [JVM 与 Netty 调优（二）：彻底分清 Netty 三层零拷贝——DirectBuffer、CompositeByteBuf 与 sendfile](https://www.coderli.com/jvm-netty-02-zero-copy-three-layers/) ([MD](https://www.coderli.com/md/jvm-netty-02-zero-copy-three-layers.md), 2026-12-13): 从高并发网关 CPU 飙红切入，用大白话分清 Netty 三层零拷贝：sendfile、DirectBuffer 与 CompositeByteBuf/slice 原理，附中文注释代码与避坑指南。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（一）：大白话看懂 IoC 与依赖注入（DI）——为什么告别满屏 new 对象？](https://www.coderli.com/spring-boot-01-ioc-and-di-basics/) ([MD](https://www.coderli.com/md/spring-boot-01-ioc-and-di-basics.md), 2026-12-12): 《Spring Boot 由浅入深实战系列》开篇：从业务代码随手 new 导致的耦合痛点出发，用后厨备菜类比讲透 IoC 控制反转、容器托管 Bean 与构造器依赖注入，附中文注释对比代码与避坑指南。
 - [JVM 与 Netty 调优系列] [JVM 与 Netty 调优（一）：分代 ZGC 原理拆解——对比 G1GC 的停顿、内存与选型参数](https://www.coderli.com/jvm-netty-01-generational-zgc-vs-g1-selection/) ([MD](https://www.coderli.com/md/jvm-netty-01-generational-zgc-vs-g1-selection.md), 2026-12-12): 《JVM 与 Netty 调优系列》开篇：从线上 P99 延迟尖刺切入，用大白话拆解分代 ZGC 的染色指针、读/写屏障与 JDK 21→25 演进，给出 G1GC vs 分代 ZGC 选型权衡表、压测验证代码与可直接复用的生产 JVM 启动参数模板。
 - [JDK 21/25 现代并发系列] [JDK 21/25 现代并发（三）：CompletableFuture 共用池死锁根因与线程池三层隔离设计](https://www.coderli.com/java-concurrency-03-completablefuture-isolation-structured/) ([MD](https://www.coderli.com/md/java-concurrency-03-completablefuture-isolation-structured.md), 2026-12-10): 《JDK 21/25 现代并发系列》收官篇：用大白话讲透 CompletableFuture 默认共用池陷阱与父子任务同池死锁根因、Tomcat/业务 IO/CPU 计算三层隔离法则、orTimeout 超时熔断暗坑，以及 JDK 25 结构化并发 StructuredTaskScope 实战预览。
@@ -970,8 +975,9 @@
 - [JDK] [Java文件读取 jar包内文件读取](https://www.coderli.com/jar-classloader/) ([MD](https://www.coderli.com/md/jar-classloader.md), 2012-05-29): 最近遇到一些Jar包内外配置文件读取的问题。索性自己测试总结一下，与大家分享。 主要是关于ClassLoader.getResource和Class.getResource方法路径区别的问题。
 - [Spring] [Java 利用ASM读取变量值(Field value)问题研究](https://www.coderli.com/asm-fieldvalue/) ([MD](https://www.coderli.com/md/asm-fieldvalue.md), 2012-05-29): 最近在学习Spring源码的过程中，遇到了spring-asm工程的重新打包的问题，于是突然就想研究一下asm这个开源字节码操作工具。秉承我的一贯风格，想到啥就立马学啥。 对于开源产品，我的一贯风格就是通过其官方提供的源码版本管理地址(svn/git等)，直接下载最新代码，构建J...
 
-## 数据库技术与 SQL 优化实战 (39 篇)
+## 数据库技术与 SQL 优化实战 (40 篇)
 
+- [SQL与数据库优化实战系列] [SQL 与数据库优化（二）：什么是回表与覆盖索引？为什么老司机总提醒尽量别写 SELECT *](https://www.coderli.com/sql-opt-02-back-to-table-and-covering-index/) ([MD](https://www.coderli.com/md/sql-opt-02-back-to-table-and-covering-index.md), 2026-12-13): 同样命中索引，为何 SELECT * 查 5,000 笔订单仍要几百毫秒？本文讲透 InnoDB 回表与随机 I/O 成本、覆盖索引（Using index）提速闭环，并对照达梦 DM8 的 BLKUP2 避坑要点。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（一）：为什么千万行表查一条数据只要几毫秒？从书本目录看懂 B+ 树与聚簇索引](https://www.coderli.com/sql-opt-01-bplus-tree-and-clustered-index/) ([MD](https://www.coderli.com/md/sql-opt-01-bplus-tree-and-clustered-index.md), 2026-12-12): 《SQL 与数据库优化实战系列》开篇：从千万行订单表查一笔订单卡顿 3 秒的现场切入，用查字典目录的类比讲透全表扫描为什么慢、MySQL 为何选中 B+ 树、InnoDB 聚簇索引与二级索引的区别，并对照达梦 DM8 的 8KB 数据页与聚簇索引差异。
 - [MySQL 与 SQL 优化] [LeetCode Rising Temperature](https://www.coderli.com/leetcode-rising-temperature/) ([MD](https://www.coderli.com/md/leetcode-rising-temperature.md), 2018-1-5 1): Problem Given a Weather table, write a SQL query to find all dates' Ids with higher temperature compared to its previous (yesterday's) dates...
 - [MySQL 与 SQL 优化] [LeetCode Delete Duplicate Emails](https://www.coderli.com/leetcode-delete-duplicate-emails/) ([MD](https://www.coderli.com/md/leetcode-delete-duplicate-emails.md), 2017-12-29): Problem Write a SQL query to delete all duplicate email entries in a table named Person, keeping only unique emails based on its smallest Id...
