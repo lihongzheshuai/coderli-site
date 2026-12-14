@@ -814,22 +814,11 @@ html.dark .prose mark {
 }
 
 /* ========================================================
-   Google AdSense Anti-Occlusion & Clean Slot Rules
+   Google AdSense Clean Unfilled Slot Collapse
+   (Never set pointer-events:none on Vignette/Anchor overlays —
+   AdSense sets inline display:block!important so pointer-events:none
+   leaves a visible vignette whose Close button clicks pass through.)
    ======================================================== */
 ins.adsbygoogle[data-ad-status='unfilled'] {
   display: none !important;
-}
-.google-auto-placed,
-ins.adsbygoogle[data-anchor-status],
-ins.adsbygoogle[data-vignette-loaded],
-ins.adsbygoogle:not([data-ad-slot]) {
-  display: none !important;
-  height: 0 !important;
-  max-height: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-}
-body {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
 }
