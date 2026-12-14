@@ -276,10 +276,14 @@ article details summary::-webkit-details-marker {
 }
 article details summary::before {
   content: '▸';
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
   color: var(--brand);
   transition: transform 0.18s ease;
-  font-size: 0.85em;
+  font-size: 1em;
+  line-height: 1;
 }
 article details[open] summary::before {
   transform: rotate(90deg);
@@ -512,14 +516,15 @@ article details summary:hover {
   border-radius: 8px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
-  display: block;
-  overflow-x: auto;
-}
-.prose table thead,
-.prose table tbody {
-  width: 100%;
   display: table;
   table-layout: auto;
+}
+@media (max-width: 640px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 .prose th,
 .prose td {
