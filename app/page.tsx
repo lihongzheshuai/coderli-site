@@ -7,8 +7,10 @@ export const revalidate = false; // Static export
 export default function HomePage() {
   const posts = getAllPosts();
   const stats = getWorkbenchStats(posts);
-  // Keep pinned guides at top of initial feed; full 1,080+ index lazy-loads on filter/pagination
-  const initialPosts = sortPostsWithPinnedFirst(posts).slice(0, 20).map(toPostCardMeta);
+  // Dedicated pinned spotlight guides rendered in compact strip above the featured/recent showcase
+  const pinnedPosts = sortPostsWithPinnedFirst(posts.filter(p => p.pinned)).map(toPostCardMeta);
+  // Chronological initial feed (pinned guides shown above showcase to avoid duplication); full index lazy-loads on filter/pagination
+  const initialPosts = posts.filter(p => !p.pinned).slice(0, 20).map(toPostCardMeta);
 
   // Aggregate real active series from post frontmatter (zero hardcoded mock data)
   const seriesMap = new Map<string, FeaturedSeriesItem>();
@@ -85,6 +87,7 @@ export default function HomePage() {
       />
       <WorkbenchHome
         initialPosts={initialPosts}
+        pinnedPosts={pinnedPosts}
         stats={stats}
         featuredSeries={featuredSeries}
         spotlightPosts={spotlightPosts}

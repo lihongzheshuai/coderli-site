@@ -61,6 +61,7 @@ export interface FeaturedSeriesItem {
 
 interface WorkbenchHomeProps {
   initialPosts: PostCardMeta[];
+  pinnedPosts?: PostCardMeta[];
   stats: WorkbenchSidebarStats;
   featuredSeries?: FeaturedSeriesItem[];
   spotlightPosts?: PostCardMeta[];
@@ -70,6 +71,7 @@ const PAGE_SIZE = 15;
 
 export default function WorkbenchHome({
   initialPosts,
+  pinnedPosts = [],
   stats,
   featuredSeries = [],
   spotlightPosts = [],
@@ -170,9 +172,16 @@ export default function WorkbenchHome({
     setPage(1);
   }
 
+  const isUnfiltered = scope.kind === 'all' && typeTab === 'all' && !quickQuery.trim();
+  const showPinnedBanner = isUnfiltered && pinnedPosts.length > 0;
+  const pinnedSlugSet = useMemo(() => new Set(pinnedPosts.map(p => p.slug)), [pinnedPosts]);
+
   const filteredPosts = useMemo(() => {
     const q = quickQuery.trim().toLowerCase();
     return allPosts.filter(post => {
+      // Avoid duplicating pinned banner posts inside the default chronological stream
+      if (showPinnedBanner && pinnedSlugSet.has(post.slug)) return false;
+
       // 1. Sidebar scope match
       if (scope.kind === 'gesp-level') {
         if (post.topic !== 'gesp' || post.subtopic !== scope.level) return false;
@@ -209,13 +218,12 @@ export default function WorkbenchHome({
 
       return true;
     });
-  }, [allPosts, scope, typeTab, quickQuery]);
+  }, [allPosts, scope, typeTab, quickQuery, showPinnedBanner, pinnedSlugSet]);
 
-  const isUnfiltered = scope.kind === 'all' && typeTab === 'all' && !quickQuery.trim();
   const totalCountDisplay = hasLoadedFull
     ? filteredPosts.length
     : isUnfiltered
-    ? stats.total
+    ? Math.max(0, stats.total - pinnedPosts.length)
     : filteredPosts.length;
 
   const totalPages = Math.max(1, Math.ceil(totalCountDisplay / PAGE_SIZE));
@@ -564,6 +572,51 @@ export default function WorkbenchHome({
             </div>
           </div>
         </div>
+
+        {/* Compact Horizontal Pinned Spotlight Strip (Above Featured & Recent Showcase) */}
+        {showPinnedBanner && (
+          <section aria-label="置顶导引" className="space-y-2.5 mb-4">
+            {pinnedPosts.map(pinPost => {
+              const cleanTitle = pinPost.title.replace(/^【置顶】\s*/, '');
+              return (
+                <Link
+                  key={pinPost.slug}
+                  href={`/${pinPost.slug}/`}
+                  prefetch={false}
+                  title={pinPost.title}
+                  className="wb-pinned-banner group flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 px-4 py-2.5 sm:py-3"
+                >
+                  <div className="min-w-0 flex items-start sm:items-center gap-2.5 sm:gap-3 flex-1">
+                    <span className="wb-pill wb-pill-pin shrink-0 mt-0.5 sm:mt-0">
+                      <Pin className="w-3 h-3" />
+                      <span>置顶导引</span>
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[14.5px] sm:text-[15px] font-bold text-[var(--ink-primary)] group-hover:text-[var(--brand)] truncate transition-colors">
+                        {cleanTitle}
+                      </div>
+                      {pinPost.excerpt && (
+                        <p className="text-[12px] text-[var(--ink-muted)] truncate mt-0.5">
+                          {pinPost.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-0 sm:pl-2">
+                    <span className="font-mono tnum text-[11.5px] text-[var(--ink-muted)] whitespace-nowrap">
+                      更新 {pinPost.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[7px] text-[12px] font-semibold bg-[var(--brand)] text-white group-hover:opacity-95 transition-opacity whitespace-nowrap">
+                      <span>进入总库</span>
+                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </section>
+        )}
 
         {/* Stitch Editorial Featured Series & GESP Spotlight Shelf (Default View Only) */}
         {scope.kind === 'all' && typeTab === 'all' && !quickQuery.trim() && (featuredSeries.length > 0 || spotlightPosts.length > 0) && (
