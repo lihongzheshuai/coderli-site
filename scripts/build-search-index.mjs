@@ -235,6 +235,21 @@ for (const file of files) {
   if (data.image && typeof data.image === 'string') previewImg = data.image;
   else previewImg = extractFirstImage(content);
 
+  const pinned = !!(
+    data.pin === true ||
+    data.featured === true ||
+    data.top === true ||
+    (typeof data.top === 'number' && data.top > 0) ||
+    (typeof data.pin === 'number' && data.pin > 0)
+  );
+  const pinOrder = typeof data.top === 'number'
+    ? data.top
+    : typeof data.pin === 'number'
+    ? data.pin
+    : pinned
+    ? 1
+    : 0;
+
   items.push({
     id: slug,
     slug,
@@ -249,11 +264,17 @@ for (const file of files) {
     previewGraphic,
     readTime: `${Math.max(2, Math.ceil(content.length / 450))} 分钟`,
     excerpt: cleanExcerpt(content),
-    pinned: !!(data.pin || data.featured || data.top),
+    pinned,
+    pinOrder,
   });
 }
 
-items.sort((a, b) => (a.date < b.date ? 1 : -1));
+items.sort((a, b) => {
+  const ap = a.pinned ? (a.pinOrder || 1) : 0;
+  const bp = b.pinned ? (b.pinOrder || 1) : 0;
+  if (ap !== bp) return bp - ap;
+  return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+});
 
 fs.mkdirSync(path.dirname(outputFile), { recursive: true });
 fs.writeFileSync(outputFile, JSON.stringify(items), 'utf8');

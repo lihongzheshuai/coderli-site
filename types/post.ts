@@ -38,6 +38,8 @@ export interface PostCardMeta {
   topic: 'gesp' | 'csp' | 'java' | 'database' | 'ai' | 'algo' | 'python-data';
   topicName: string;
   subtopic: string;
+  pinned?: boolean;
+  pinOrder?: number;
   series?: string;
   seriesOrder?: number;
   previewImg: string | null;

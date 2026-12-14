@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { FolderOpen, X } from 'lucide-react';
-import { getCategoryTree, getPostsByCategory, toPostCardMeta } from '@/lib/posts';
+import { getCategoryTree, getPostsByCategory, sortPostsWithPinnedFirst, toPostCardMeta } from '@/lib/posts';
 import { getCategoryLink } from '@/lib/categories';
 import HomePostStream from '@/components/HomePostStream';
 import CategoryNavTree from '@/components/CategoryNavTree';
@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 export default function CategoryPage({ params }: CategoryPageProps) {
   const { parent, child } = parseCategoryParams(params.category || []);
 
-  const posts = getPostsByCategory(parent, child);
+  const posts = sortPostsWithPinnedFirst(getPostsByCategory(parent, child));
   if (!posts || posts.length === 0) {
     notFound();
   }

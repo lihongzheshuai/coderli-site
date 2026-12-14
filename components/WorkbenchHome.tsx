@@ -17,6 +17,7 @@ import {
   ChevronRight,
   SearchX,
   ArrowUpRight,
+  Pin,
 } from 'lucide-react';
 import type { PostCardMeta } from '@/types/post';
 import {
@@ -102,6 +103,8 @@ export default function WorkbenchHome({
             topic: item.topic || 'gesp',
             topicName: item.topicName || '技术笔记',
             subtopic: item.subtopic || '精讲',
+            pinned: !!item.pinned || undefined,
+            pinOrder: typeof item.pinOrder === 'number' ? item.pinOrder : item.pinned ? 1 : undefined,
             previewImg: item.previewImg || null,
             previewGraphic: {
               symbol: item.previewGraphic?.symbol || 'OneCoder',
@@ -1003,13 +1006,26 @@ export default function WorkbenchHome({
                         href={`/${post.slug}/`}
                         prefetch={false}
                         title={post.title}
-                        className="group flex flex-wrap md:grid md:grid-cols-[88px_96px_minmax(0,1fr)_90px_58px_18px] items-center justify-between gap-x-3 gap-y-1.5 px-3.5 py-2 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors"
+                        className={`group flex flex-wrap md:grid md:grid-cols-[88px_96px_minmax(0,1fr)_90px_58px_18px] items-center justify-between gap-x-3 gap-y-1.5 px-3.5 py-2 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors ${
+                          post.pinned ? 'wb-pinned-row' : ''
+                        }`}
                         style={{ borderColor: 'var(--border-hairline)' }}
                       >
-                        <span className={`wb-pill ${pillCls} order-1`}>{badge.label}</span>
+                        <span className={`wb-pill ${post.pinned ? 'wb-pill-pin' : pillCls} order-1`}>
+                          {post.pinned ? (
+                            <>
+                              <Pin className="w-3 h-3" />
+                              <span>置顶</span>
+                            </>
+                          ) : (
+                            badge.label
+                          )}
+                        </span>
 
                         <span className="hidden md:inline-flex items-center gap-1.5 min-w-0 order-2">
-                          {pid ? (
+                          {post.pinned ? (
+                            <span className={`wb-pill ${pillCls}`}>{badge.label}</span>
+                          ) : pid ? (
                             <span className="font-mono tnum text-[12px] font-semibold text-[var(--ink-primary)]">
                               {pid}
                             </span>
@@ -1057,7 +1073,9 @@ export default function WorkbenchHome({
                       </Link>
                     ) : (
                       <div
-                        className="wb-feed-row group px-4 sm:px-5 py-3.5 sm:py-4 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors"
+                        className={`wb-feed-row group px-4 sm:px-5 py-3.5 sm:py-4 border-b last:border-b-0 hover:bg-[var(--bg-hover)] transition-colors ${
+                          post.pinned ? 'wb-pinned-row' : ''
+                        }`}
                         style={{ borderColor: 'var(--border-hairline)' }}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
@@ -1069,6 +1087,12 @@ export default function WorkbenchHome({
                           >
                             {/* Top Meta Chip Row */}
                             <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                              {post.pinned && (
+                                <span className="wb-pill wb-pill-pin">
+                                  <Pin className="w-3 h-3" />
+                                  <span>置顶</span>
+                                </span>
+                              )}
                               <span className={`wb-pill ${pillCls}`}>{badge.label}</span>
                               {pid && (
                                 <span

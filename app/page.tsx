@@ -1,5 +1,5 @@
 import React from 'react';
-import { getAllPosts, getWorkbenchStats, toPostCardMeta } from '@/lib/posts';
+import { getAllPosts, getWorkbenchStats, sortPostsWithPinnedFirst, toPostCardMeta } from '@/lib/posts';
 import WorkbenchHome, { type FeaturedSeriesItem } from '@/components/WorkbenchHome';
 
 export const revalidate = false; // Static export
@@ -7,8 +7,8 @@ export const revalidate = false; // Static export
 export default function HomePage() {
   const posts = getAllPosts();
   const stats = getWorkbenchStats(posts);
-  // Keep initial HTML lean (20 slim rows); full 1,027+ index lazy-loads on filter/pagination
-  const initialPosts = posts.slice(0, 20).map(toPostCardMeta);
+  // Keep pinned guides at top of initial feed; full 1,080+ index lazy-loads on filter/pagination
+  const initialPosts = sortPostsWithPinnedFirst(posts).slice(0, 20).map(toPostCardMeta);
 
   // Aggregate real active series from post frontmatter (zero hardcoded mock data)
   const seriesMap = new Map<string, FeaturedSeriesItem>();
@@ -40,9 +40,9 @@ export default function HomePage() {
     .sort((a, b) => (a.latestDate < b.latestDate ? 1 : -1))
     .slice(0, 4);
 
-  // Latest GESP / CSP spotlight guides (real posts only — 4 rows balance the right bento card)
+  // Latest GESP / CSP spotlight guides (exclude pinned guide so it isn't duplicated above the feed)
   const spotlightPosts = posts
-    .filter(p => p.topic === 'gesp' || p.topic === 'csp')
+    .filter(p => (p.topic === 'gesp' || p.topic === 'csp') && !p.pinned)
     .slice(0, 4)
     .map(toPostCardMeta);
 

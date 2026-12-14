@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Pin } from 'lucide-react';
 import { PostCardMeta } from '@/types/post';
 import { extractProblemId, getBadgeMeta, formatReadTimeCompact } from '@/lib/workbench';
 import ShareArticleButton from '@/components/ShareArticleButton';
@@ -18,10 +18,20 @@ export default function ArticleCard({ post }: { post: PostCardMeta }) {
       : 'wb-pill-arch';
 
   return (
-    <article className="group wb-card px-4 py-3.5 hover:bg-[var(--bg-hover)] transition-colors">
+    <article
+      className={`group wb-card px-4 py-3.5 hover:bg-[var(--bg-hover)] transition-colors ${
+        post.pinned ? 'wb-pinned-row' : ''
+      }`}
+    >
       <div className="flex items-center justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--ink-muted)] mb-1.5">
+            {post.pinned && (
+              <span className="wb-pill wb-pill-pin">
+                <Pin className="w-3 h-3" />
+                <span>置顶</span>
+              </span>
+            )}
             <span className={`wb-pill ${pillCls}`}>{badge.label}</span>
             {pid && (
               <span className="font-mono tnum text-[11.5px] font-semibold text-[var(--ink-primary)]">

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { BookOpen, Trophy, Code2, Cpu, Monitor, Database } from 'lucide-react';
-import { getAllPosts, toPostCardMeta } from '@/lib/posts';
+import { getAllPosts, sortPostsWithPinnedFirst, toPostCardMeta } from '@/lib/posts';
 import GoogleAd from '@/components/GoogleAd';
 import TopicPostList from '@/components/TopicPostList';
 import PopularTagsCard from '@/components/PopularTagsCard';
@@ -98,7 +98,7 @@ export default function TopicPage({ params }: { params: { topic: string } }) {
   if (!meta) notFound();
 
   const allPosts = getAllPosts();
-  const topicPosts = allPosts.filter(p => p.topic === params.topic);
+  const topicPosts = sortPostsWithPinnedFirst(allPosts.filter(p => p.topic === params.topic));
 
   const subtopics = Array.from(new Set(topicPosts.map(p => p.subtopic))).filter(Boolean);
   if (params.topic === 'csp') {

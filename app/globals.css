@@ -230,6 +230,63 @@ kbd,
   color: var(--ai-fg);
   box-shadow: inset 0 0 0 1px var(--ai-bd);
 }
+.wb-pill-pin {
+  background: #fff7ed;
+  color: #c2410c;
+  box-shadow: inset 0 0 0 1px #fdba74;
+}
+html.dark .wb-pill-pin {
+  background: rgba(234, 88, 12, 0.16);
+  color: #fb923c;
+  box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.35);
+}
+.wb-pinned-row {
+  background: linear-gradient(90deg, rgba(234, 88, 12, 0.055) 0%, rgba(37, 99, 235, 0.025) 45%, transparent 100%);
+  box-shadow: inset 3px 0 0 #ea580c;
+}
+html.dark .wb-pinned-row {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.10) 0%, rgba(96, 165, 250, 0.04) 45%, transparent 100%);
+  box-shadow: inset 3px 0 0 #fb923c;
+}
+
+/* Native collapsible <details> accordions inside article markdown */
+article details {
+  margin: 0.75rem 0;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+article details[open] {
+  padding-bottom: 0.9rem;
+}
+article details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+article details summary::-webkit-details-marker {
+  display: none;
+}
+article details summary::before {
+  content: '▸';
+  display: inline-block;
+  color: var(--brand);
+  transition: transform 0.18s ease;
+  font-size: 0.85em;
+}
+article details[open] summary::before {
+  transform: rotate(90deg);
+}
+article details summary:hover {
+  color: var(--brand);
+}
 
 .wb-level-chip {
   display: flex;

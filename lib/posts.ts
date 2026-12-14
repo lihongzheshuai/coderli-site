@@ -36,6 +36,8 @@ export function toPostCardMeta(post: PostMeta): PostCardMeta {
     topic: post.topic,
     topicName: post.topicName,
     subtopic: post.subtopic,
+    pinned: post.pinned || undefined,
+    pinOrder: post.pinOrder || undefined,
     series: post.series,
     seriesOrder: post.seriesOrder,
     previewImg: post.previewImg,
@@ -515,6 +517,17 @@ export function getAllPosts(): PostMeta[] {
   posts.sort((a, b) => (a.date < b.date ? 1 : -1));
   cachedPosts = posts;
   return posts;
+}
+
+export function sortPostsWithPinnedFirst<
+  T extends { pinned?: boolean; pinOrder?: number; date: string }
+>(posts: T[]): T[] {
+  return [...posts].sort((a, b) => {
+    const ap = a.pinned ? (a.pinOrder || 1) : 0;
+    const bp = b.pinned ? (b.pinOrder || 1) : 0;
+    if (ap !== bp) return bp - ap;
+    return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+  });
 }
 
 export function getFeaturedPost(): PostMeta | null {

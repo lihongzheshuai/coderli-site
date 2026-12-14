@@ -55,6 +55,8 @@ export default function HomePostStream({
               topic: item.topic || 'gesp',
               topicName: item.topicName || '技术笔记',
               subtopic: item.subtopic || '精讲',
+              pinned: !!item.pinned || undefined,
+              pinOrder: typeof item.pinOrder === 'number' ? item.pinOrder : item.pinned ? 1 : undefined,
               previewImg: item.previewImg || null,
               previewGraphic: {
                 symbol: item.previewGraphic?.symbol || 'OneCoder',
