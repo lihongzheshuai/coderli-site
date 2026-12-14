@@ -5,8 +5,85 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP六级 / CSP-J/S 题解：luogu-P5788 【模板】单调栈</title>
+      <link>https://www.coderli.com/gesp-6-luogu-p5788/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-luogu-p5788/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>三百万个数字排成一列，为每个位置找右边第一个严格更大的下标，暴力两层循环 O(n²) 必然超时。本文紧扣今日单调栈精讲，用倒序淘汰、手写数组栈与 scanf/printf 实现 O(n) 破局，手推样例并附全注释 C++11 代码。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>单调栈</category>
+      <category>栈</category>
+      <category>数组模拟栈</category>
+      <category>GESP六级</category>
+      <category>CSP-J</category>
+      <category>CSP-S</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J/S 必背：单调栈（Monotonic Stack）——为什么每个元素最多进出栈一次？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-monotonic-stack/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-monotonic-stack/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>向右找每个数第一个比自己大的元素，暴力两层循环为何会超时？本文从淘汰“又矮又老”无用候选人的直觉出发，讲透单调栈为何均摊 O(n)、存下标而非存值的实战铁律，附一图速查、全注释 C++11 模板与真题实测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>CSP-S</category>
+      <category>C++</category>
+      <category>单调栈</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>明晚截止！12月26日GESP报名最后必查5件事</title>
+      <link>https://www.coderli.com/gesp-2026-12-registration-deadline-checklist/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-registration-deadline-checklist/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>12月第16次GESP将于12月16日24:00截止报名、12月26日开考。最后24小时必查语言等级、证件照审核、90分跨级锁级、考点调配与阶梯退费5大避坑清单，附C++11代码演示与免费8题自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>报名避坑</category>
+      <category>家长必看</category>
+      <category>C++</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>SQL 与数据库优化（三）：联合索引与最左前缀法则——为什么 (a, b, c) 跳着查就会让索引失效？</title>
+      <link>https://www.coderli.com/sql-opt-03-composite-index-leftmost-prefix/</link>
+      <guid isPermaLink="true">https://www.coderli.com/sql-opt-03-composite-index-leftmost-prefix/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>为什么建了联合索引 (a, b, c)，跳着查 b 或 c 就会失效？本文用电话簿排序类比讲透最左前缀法则，逐条验证 6 种 WHERE 组合的 EXPLAIN 表现与优化器重排细节，并对照达梦 DM8 的避坑要点。</description>
+      <category>数据库技术</category>
+      <category>SQL与数据库优化实战系列</category>
+      <category>SQL</category>
+      <category>MySQL</category>
+      <category>数据库优化</category>
+      <category>联合索引</category>
+      <category>最左前缀</category>
+      <category>达梦DM8</category>
+    </item>
+    <item>
+      <title>Spring Boot 由浅入深（三）：为什么官方推荐构造器注入而不是 @Autowired 字段注入？附循环依赖详解</title>
+      <link>https://www.coderli.com/spring-boot-03-constructor-injection-and-circular-dep/</link>
+      <guid isPermaLink="true">https://www.coderli.com/spring-boot-03-constructor-injection-and-circular-dep/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>拆解 @Autowired 字段注入在单元测试、空指针与隐藏循环依赖上的 3 大隐患，用大白话分步讲透 Spring 三级缓存如何破解循环依赖、为何构造器循环依赖直接报错，附实战拆环方案。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Spring Boot由浅入深实战系列</category>
+      <category>Java</category>
+      <category>Spring</category>
+      <category>Spring Boot</category>
+      <category>依赖注入</category>
+      <category>循环依赖</category>
+    </item>
     <item>
       <title>给娃做了个免费信奥闯关平台，刷GESP像打游戏！</title>
       <link>https://www.coderli.com/oi-game-free-gesp-platform-guide/</link>
@@ -21,6 +98,21 @@
       <category>免费刷题</category>
       <category>家长必看</category>
       <category>互动自测</category>
+    </item>
+    <item>
+      <title>JVM 与 Netty 调优（三）：Netty 堆外内存（DirectByteBuf）泄漏线上排查全流程</title>
+      <link>https://www.coderli.com/jvm-netty-03-direct-memory-leak-troubleshooting/</link>
+      <guid isPermaLink="true">https://www.coderli.com/jvm-netty-03-direct-memory-leak-troubleshooting/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从堆内存平稳容器却 OOMKilled 切入，讲透 DirectByteBuf 漏调 release 的经典根源，并给出容器 RSS、JVM NMT 与 ResourceLeakDetector 三步线上排查闭环。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>JVM 与 Netty 调优系列</category>
+      <category>Java</category>
+      <category>Netty</category>
+      <category>堆外内存</category>
+      <category>内存泄漏</category>
+      <category>线上排障</category>
     </item>
     <item>
       <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1638 逛画展</title>
@@ -54,6 +146,35 @@
       <category>双指针</category>
       <category>滑动窗口</category>
       <category>考点精讲</category>
+    </item>
+    <item>
+      <title>Agent 上下文工程（一）：为什么百万窗口也会“失忆”？Context Rot 与三层记忆模型</title>
+      <link>https://www.coderli.com/agent-context-01-context-rot-three-layer-memory/</link>
+      <guid isPermaLink="true">https://www.coderli.com/agent-context-01-context-rot-three-layer-memory/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《Agent 上下文工程系列》开篇：揭秘百万窗口依然“失忆”的真相——Context Rot（上下文腐烂），讲透从 Prompt 到上下文工程的升级，以及工作、情景、语义三层记忆的边界与实战代码。</description>
+      <category>AI 工程与大模型实战</category>
+      <category>AI工程</category>
+      <category>Agent 上下文工程系列</category>
+      <category>AI</category>
+      <category>Agent</category>
+      <category>Context Engineering</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>【置顶】GESP C++ 1-8级一站式学习资源总库：考纲精讲、真题题解与免费闯关平台（持续更新）</title>
+      <link>https://www.coderli.com/gesp-resource-summary/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-resource-summary/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>汇总 OneCoder 站内 700+ 篇 GESP C++ 1-8 级考纲梳理、50 篇高频难点深度精讲、13 篇家长陪考与提分指南、2023-2026 历年编程真题全解，以及免费信奥互动闯关平台（oi.coderli.com）。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>汇总</category>
+      <category>C++</category>
+      <category>考纲精讲</category>
+      <category>真题题解</category>
+      <category>OI-Game</category>
+      <category>备考攻略</category>
     </item>
     <item>
       <title>SQL 与数据库优化（二）：什么是回表与覆盖索引？为什么老司机总提醒尽量别写 SELECT *</title>
@@ -626,111 +747,6 @@
       <category>读程序写结果</category>
       <category>客观题提分</category>
       <category>互动自测</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：BFS 广度优先搜索——为什么队列首次搜到终点一定是最短路？为什么必须在入队时标记 vis？</title>
-      <link>https://www.coderli.com/gesp-6-knowledge-bfs-shortest-path/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-bfs-shortest-path/</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>写迷宫最短步数问题时，绝大多数初学者都会背熟一套 queue 的广度优先搜索（BFS）模板，却在 GESP 六级笔试与 CSP-J 复赛中反复撞上两堵隐形墙：第一，模板里明明只要“第一次摸到终点就能直接输出步数”，可换到格子带不同体力消耗的地图，这套“首次到达即最优”的结论瞬间失...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>六级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：DFS 深度优先搜索——为什么找路径方案必须 vis[x]=false 恢复现场，而连通块染色却不用？</title>
-      <link>https://www.coderli.com/gesp-6-knowledge-dfs-backtracking-pruning/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-dfs-backtracking-pruning/</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <description>初学深度优先搜索（DFS）的同学几乎都会在同一个问题上反复栽跟头：写全排列、迷宫求路径方案数时，模板在递归之后郑重其事地写着一行 vis[x] = false；可转头做“水洼计数”“岛屿面积”这类连通块题目时，同样是网格四方向 DFS，代码里却死活不能写 vis[x] = fal...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>六级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>12月GESP考前必看：为什么思路全对却拿了超时/0分？看懂“数据范围”10秒选对写法，1到8级都能少丢30分！</title>
-      <link>https://www.coderli.com/gesp-2026-12-data-range-tle-mle-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-data-range-tle-mle-guide/</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <description>很多孩子考完 GESP 走出考场信心满满：“两道编程题我都写出来了，样例全过！”结果一查成绩，第二题只拿了 30 分，评测结果清一色写着 TLE（时间超限）、MLE（内存超限） 或 RE（运行时错误）。 原因其实特别扎心：考场里真正筛掉一半考生的，往往不是“完全想不到解法”，而是...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>经验交流</category>
-      <category>C++</category>
-      <category>时间复杂度</category>
-      <category>防超时</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J/S 必背：哈夫曼树（WPL）秒算公式、前缀编码判定与格雷码（Gray Code）生成规律</title>
-      <link>https://www.coderli.com/gesp-6-knowledge-huffman-tree-gray-code/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-huffman-tree-gray-code/</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
-      <description>在 GESP 六级认证与 CSP-J/S 初复赛的编码与树论专题里，哈夫曼树（Huffman Tree）与格雷码（Gray Code）是公认的“理解原理 10 秒出答案，死背套路必踩深坑”的双子星考点。考场上最常见的翻车现场有三类：算哈夫曼树带权路径长度（WPL）时，要么错把根节...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>六级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>距12月GESP开考不到1个月：这5段“看似全对”的C++代码，80%的孩子白丢20分！</title>
-      <link>https://www.coderli.com/gesp-2026-12-pre-exam-5-bug-challenge/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-pre-exam-5-bug-challenge/</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
-      <description>每次 GESP 认证出分，后台总能收到不少家长和同学的懊恼留言： “老师，编程题思路全对，样例也过了，怎么一提交就只有 30 分？” “差 4 分就能跳过这一级，结果两道单选题把输出算错了……” 离 2026 年 12 月 CCF GESP 认证开考 只剩不到一个月。真到了考场，...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>经验交流</category>
-      <category>C++</category>
-      <category>考前避坑</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：已知【前序+中序】能唯一还原二叉树，为什么【前序+后序】偏偏不行？</title>
-      <link>https://www.coderli.com/gesp-6-knowledge-tree-traversals-reconstruction/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-tree-traversals-reconstruction/</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <description>在 GESP 六级认证与 CSP-J/S 初赛的树论考题里，“已知两种遍历序列，求第三种遍历序列”或者“判断能否唯一确定一棵二叉树”几乎是年年必现的压轴常客。很多同学拿到“已知前序 ABDECF、中序 DBEACF，求后序遍历”这类题目时，只能凭感觉在草稿纸上边猜边画，一遇到空左...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>六级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：为什么任意二叉树叶子数 n0 = n2 + 1？满二叉树与完全二叉树编号规律全解</title>
-      <link>https://www.coderli.com/gesp-6-knowledge-binary-tree-properties/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-binary-tree-properties/</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>在 GESP 六级认证与 CSP-J/S 初赛考场上，树与二叉树性质题几乎是必出的“送分与丢分一线之隔”大户。一道看似简单的题目：“一棵有 768 个节点的完全二叉树，叶子节点有多少个？度为 1 的节点有多少个？树高是多少？”往往把不少考生卡在草稿纸上——有人从第 1 层 1,...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>六级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：单链表与双向链表插入删除时，为什么两行指针颠倒顺序就会导致“内存断链”？</title>
-      <link>https://www.coderli.com/gesp-5-knowledge-linked-list-pointer-order/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-linked-list-pointer-order/</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>写数组时只要记住下标，几乎很少遇到“写反两行赋值就让整个数据瞬间人间蒸发”的惨案；可一旦进入链表世界，这种惊魂时刻就会频频上演。GESP 五级选择题和 CSP-J 初赛最爱考这样一道“看似送分、实则杀人诛心”的代码题：要在单链表节点 p 后面插入新节点 s，把 s-&gt;next =...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>五级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
     </item>
   </channel>
 </rss>
