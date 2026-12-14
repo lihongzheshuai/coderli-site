@@ -586,17 +586,17 @@ export default function WorkbenchHome({
                   title={pinPost.title}
                   className="wb-pinned-banner group flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 px-4 py-2.5 sm:py-3"
                 >
-                  <div className="min-w-0 flex items-start sm:items-center gap-2.5 sm:gap-3 flex-1">
-                    <span className="wb-pill wb-pill-pin shrink-0 mt-0.5 sm:mt-0">
+                  <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 flex-1">
+                    <span className="wb-pill wb-pill-pin shrink-0 self-start sm:self-center">
                       <Pin className="w-3 h-3" />
                       <span>置顶导引</span>
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[14.5px] sm:text-[15px] font-bold text-[var(--ink-primary)] group-hover:text-[var(--brand)] truncate transition-colors">
+                      <div className="text-[14.5px] sm:text-[15px] font-bold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand)] line-clamp-2 sm:line-clamp-1 transition-colors">
                         {cleanTitle}
                       </div>
                       {pinPost.excerpt && (
-                        <p className="text-[12px] text-[var(--ink-muted)] truncate mt-0.5">
+                        <p className="text-[12px] leading-relaxed text-[var(--ink-muted)] line-clamp-2 sm:line-clamp-1 mt-0.5">
                           {pinPost.excerpt}
                         </p>
                       )}
