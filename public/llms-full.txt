@@ -1,9 +1,12 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1087 | 最新更新：2026-12-15 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1093 | 最新更新：2026-12-16 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (593 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (596 篇)
 
+- [五级] [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1496 火烧赤壁](https://www.coderli.com/gesp-5-luogu-p1496/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p1496.md), 2026-12-16): 赤壁江面起火船只坐标横跨负21亿到正21亿，直接开数组标记必爆内存且越界。本文紧扣今日区间合并与离散化精讲，按左端点排序线性扫描合并重叠区间，手推样例并附全注释 C++11 代码，O(n log n) 轻松通关。
+- [五级] [【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：坐标范围 10^9 怎么开数组？离散化与区间合并一次讲透](https://www.coderli.com/gesp-5-knowledge-discretization-interval-merge/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-discretization-interval-merge.md), 2026-12-16): 坐标跨度高达 [-10^9, 10^9] 却只有 10^5 个点，直接开数组为何会爆内存？本文讲透保序离散化（sort+unique+lower_bound）与排序扫描区间合并，附一图速查与全注释 C++11 模板。
+- [考级精选题解] [孩子写题总漏条件？GESP「圈画三要素」1分钟避坑](https://www.coderli.com/gesp-2026-12-reading-constraints-3-steps-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-reading-constraints-3-steps-guide.md), 2026-12-16): 距2026年12月26日GESP第16次认证仅剩10天，拆解1至4级编程题最易丢分的边界词、多组输入与数据范围三大审题坑，提供1分钟演草纸圈画三要素方法、带中文注释C++11实测代码及免费8题审题自测。
 - [六级] [【GESP/CSP练习】GESP六级 / CSP-J/S 题解：luogu-P5788 【模板】单调栈](https://www.coderli.com/gesp-6-luogu-p5788/) ([MD](https://www.coderli.com/md/gesp-6-luogu-p5788.md), 2026-12-15): 三百万个数字排成一列，为每个位置找右边第一个严格更大的下标，暴力两层循环 O(n²) 必然超时。本文紧扣今日单调栈精讲，用倒序淘汰、手写数组栈与 scanf/printf 实现 O(n) 破局，手推样例并附全注释 C++11 代码。
 - [六级] [【GESP/CSP考点精讲】GESP六级 / CSP-J/S 必背：单调栈（Monotonic Stack）——为什么每个元素最多进出栈一次？](https://www.coderli.com/gesp-6-knowledge-monotonic-stack/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-monotonic-stack.md), 2026-12-15): 向右找每个数第一个比自己大的元素，暴力两层循环为何会超时？本文从淘汰“又矮又老”无用候选人的直觉出发，讲透单调栈为何均摊 O(n)、存下标而非存值的实战铁律，附一图速查、全注释 C++11 模板与真题实测。
 - [考级精选题解] [明晚截止！12月26日GESP报名最后必查5件事](https://www.coderli.com/gesp-2026-12-registration-deadline-checklist/) ([MD](https://www.coderli.com/md/gesp-2026-12-registration-deadline-checklist.md), 2026-12-15): 12月第16次GESP将于12月16日24:00截止报名、12月26日开考。最后24小时必查语言等级、证件照审核、90分跨级锁级、考点调配与阶梯退费5大避坑清单，附C++11代码演示与免费8题自测。
@@ -782,8 +785,10 @@
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 
-## Java 服务端架构演进与工程实战 (196 篇)
+## Java 服务端架构演进与工程实战 (198 篇)
 
+- [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（四）：一张流程图走通 Spring Bean 完整生命周期（实例化到销毁）](https://www.coderli.com/spring-boot-04-bean-lifecycle-explained/) ([MD](https://www.coderli.com/md/spring-boot-04-bean-lifecycle-explained.md), 2026-12-15): 用一张全景流程图按时间顺序串起 Spring Bean 从实例化、属性填充、Aware 回调、BeanPostProcessor 前后置增强（含 AOP 代理诞生点）到初始化与销毁的 7 大节点，讲清各扩展点实战选型与避坑。
+- [Java核心集合与并发基石系列] [Java 核心基石（一）：ArrayList 与 LinkedList 怎么选？从数组扩容到内存连续性讲透](https://www.coderli.com/java-core-01-arraylist-vs-linkedlist/) ([MD](https://www.coderli.com/md/java-core-01-arraylist-vs-linkedlist.md), 2026-12-15): 背过「查询用 ArrayList、中间插删用 LinkedList」，实测却常反被吊打？本文从 1.5 倍扩容、System.arraycopy 与 CPU 缓存局部性讲透底层因果，并给出实战选型清单与可运行对比代码。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（三）：为什么官方推荐构造器注入而不是 @Autowired 字段注入？附循环依赖详解](https://www.coderli.com/spring-boot-03-constructor-injection-and-circular-dep/) ([MD](https://www.coderli.com/md/spring-boot-03-constructor-injection-and-circular-dep.md), 2026-12-14): 拆解 @Autowired 字段注入在单元测试、空指针与隐藏循环依赖上的 3 大隐患，用大白话分步讲透 Spring 三级缓存如何破解循环依赖、为何构造器循环依赖直接报错，附实战拆环方案。
 - [JVM 与 Netty 调优系列] [JVM 与 Netty 调优（三）：Netty 堆外内存（DirectByteBuf）泄漏线上排查全流程](https://www.coderli.com/jvm-netty-03-direct-memory-leak-troubleshooting/) ([MD](https://www.coderli.com/md/jvm-netty-03-direct-memory-leak-troubleshooting.md), 2026-12-14): 从堆内存平稳容器却 OOMKilled 切入，讲透 DirectByteBuf 漏调 release 的经典根源，并给出容器 RSS、JVM NMT 与 ResourceLeakDetector 三步线上排查闭环。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（二）：@Component、@Service、@Repository 与 @Bean 到底怎么选？](https://www.coderli.com/spring-boot-02-bean-registration-annotations/) ([MD](https://www.coderli.com/md/spring-boot-02-bean-registration-annotations.md), 2026-12-13): 分清 @Component、@Service、@Repository 与 @Bean 的适用边界，讲透第三方类为何必须用 @Bean，并拆解 proxyBeanMethods 的 Full/Lite 模式避坑要点。
@@ -981,8 +986,9 @@
 - [JDK] [Java文件读取 jar包内文件读取](https://www.coderli.com/jar-classloader/) ([MD](https://www.coderli.com/md/jar-classloader.md), 2012-05-29): 最近遇到一些Jar包内外配置文件读取的问题。索性自己测试总结一下，与大家分享。 主要是关于ClassLoader.getResource和Class.getResource方法路径区别的问题。
 - [Spring] [Java 利用ASM读取变量值(Field value)问题研究](https://www.coderli.com/asm-fieldvalue/) ([MD](https://www.coderli.com/md/asm-fieldvalue.md), 2012-05-29): 最近在学习Spring源码的过程中，遇到了spring-asm工程的重新打包的问题，于是突然就想研究一下asm这个开源字节码操作工具。秉承我的一贯风格，想到啥就立马学啥。 对于开源产品，我的一贯风格就是通过其官方提供的源码版本管理地址(svn/git等)，直接下载最新代码，构建J...
 
-## 数据库技术与 SQL 优化实战 (41 篇)
+## 数据库技术与 SQL 优化实战 (42 篇)
 
+- [SQL与数据库优化实战系列] [SQL 与数据库优化（四）：索引下推（ICP）与范围查询截断——为什么 WHERE a = 1 AND b > 5 AND c = 2 用不到 c？](https://www.coderli.com/sql-opt-04-index-condition-pushdown-range/) ([MD](https://www.coderli.com/md/sql-opt-04-index-condition-pushdown-range.md), 2026-12-15): 联合索引 (a, b, c) 遇 WHERE a = 1 AND b > 5 AND c = 2，为何 c 用不到定位？本文讲透范围截断本质、等值前置改法与 MySQL 索引下推（ICP），并对照达梦 DM8 避坑要点。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（三）：联合索引与最左前缀法则——为什么 (a, b, c) 跳着查就会让索引失效？](https://www.coderli.com/sql-opt-03-composite-index-leftmost-prefix/) ([MD](https://www.coderli.com/md/sql-opt-03-composite-index-leftmost-prefix.md), 2026-12-14): 为什么建了联合索引 (a, b, c)，跳着查 b 或 c 就会失效？本文用电话簿排序类比讲透最左前缀法则，逐条验证 6 种 WHERE 组合的 EXPLAIN 表现与优化器重排细节，并对照达梦 DM8 的避坑要点。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（二）：什么是回表与覆盖索引？为什么老司机总提醒尽量别写 SELECT *](https://www.coderli.com/sql-opt-02-back-to-table-and-covering-index/) ([MD](https://www.coderli.com/md/sql-opt-02-back-to-table-and-covering-index.md), 2026-12-13): 同样命中索引，为何 SELECT * 查 5,000 笔订单仍要几百毫秒？本文讲透 InnoDB 回表与随机 I/O 成本、覆盖索引（Using index）提速闭环，并对照达梦 DM8 的 BLKUP2 避坑要点。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（一）：为什么千万行表查一条数据只要几毫秒？从书本目录看懂 B+ 树与聚簇索引](https://www.coderli.com/sql-opt-01-bplus-tree-and-clustered-index/) ([MD](https://www.coderli.com/md/sql-opt-01-bplus-tree-and-clustered-index.md), 2026-12-12): 《SQL 与数据库优化实战系列》开篇：从千万行订单表查一笔订单卡顿 3 秒的现场切入，用查字典目录的类比讲透全表扫描为什么慢、MySQL 为何选中 B+ 树、InnoDB 聚簇索引与二级索引的区别，并对照达梦 DM8 的 8KB 数据页与聚簇索引差异。

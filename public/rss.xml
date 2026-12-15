@@ -5,8 +5,100 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1496 火烧赤壁</title>
+      <link>https://www.coderli.com/gesp-5-luogu-p1496/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-luogu-p1496/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>赤壁江面起火船只坐标横跨负21亿到正21亿，直接开数组标记必爆内存且越界。本文紧扣今日区间合并与离散化精讲，按左端点排序线性扫描合并重叠区间，手推样例并附全注释 C++11 代码，O(n log n) 轻松通关。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>区间合并</category>
+      <category>离散化</category>
+      <category>排序</category>
+      <category>贪心</category>
+      <category>GESP五级</category>
+      <category>CSP-J</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：坐标范围 10^9 怎么开数组？离散化与区间合并一次讲透</title>
+      <link>https://www.coderli.com/gesp-5-knowledge-discretization-interval-merge/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-discretization-interval-merge/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>坐标跨度高达 [-10^9, 10^9] 却只有 10^5 个点，直接开数组为何会爆内存？本文讲透保序离散化（sort+unique+lower_bound）与排序扫描区间合并，附一图速查与全注释 C++11 模板。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>离散化</category>
+      <category>区间合并</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>孩子写题总漏条件？GESP「圈画三要素」1分钟避坑</title>
+      <link>https://www.coderli.com/gesp-2026-12-reading-constraints-3-steps-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-reading-constraints-3-steps-guide/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>距2026年12月26日GESP第16次认证仅剩10天，拆解1至4级编程题最易丢分的边界词、多组输入与数据范围三大审题坑，提供1分钟演草纸圈画三要素方法、带中文注释C++11实测代码及免费8题审题自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>审题避坑</category>
+      <category>编程题</category>
+      <category>家长陪练</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>SQL 与数据库优化（四）：索引下推（ICP）与范围查询截断——为什么 WHERE a = 1 AND b &gt; 5 AND c = 2 用不到 c？</title>
+      <link>https://www.coderli.com/sql-opt-04-index-condition-pushdown-range/</link>
+      <guid isPermaLink="true">https://www.coderli.com/sql-opt-04-index-condition-pushdown-range/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>联合索引 (a, b, c) 遇 WHERE a = 1 AND b &gt; 5 AND c = 2，为何 c 用不到定位？本文讲透范围截断本质、等值前置改法与 MySQL 索引下推（ICP），并对照达梦 DM8 避坑要点。</description>
+      <category>数据库技术</category>
+      <category>SQL与数据库优化实战系列</category>
+      <category>SQL</category>
+      <category>MySQL</category>
+      <category>数据库优化</category>
+      <category>索引下推</category>
+      <category>范围查询</category>
+      <category>达梦DM8</category>
+    </item>
+    <item>
+      <title>Spring Boot 由浅入深（四）：一张流程图走通 Spring Bean 完整生命周期（实例化到销毁）</title>
+      <link>https://www.coderli.com/spring-boot-04-bean-lifecycle-explained/</link>
+      <guid isPermaLink="true">https://www.coderli.com/spring-boot-04-bean-lifecycle-explained/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>用一张全景流程图按时间顺序串起 Spring Bean 从实例化、属性填充、Aware 回调、BeanPostProcessor 前后置增强（含 AOP 代理诞生点）到初始化与销毁的 7 大节点，讲清各扩展点实战选型与避坑。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Spring Boot由浅入深实战系列</category>
+      <category>Java</category>
+      <category>Spring</category>
+      <category>Spring Boot</category>
+      <category>Bean生命周期</category>
+    </item>
+    <item>
+      <title>Java 核心基石（一）：ArrayList 与 LinkedList 怎么选？从数组扩容到内存连续性讲透</title>
+      <link>https://www.coderli.com/java-core-01-arraylist-vs-linkedlist/</link>
+      <guid isPermaLink="true">https://www.coderli.com/java-core-01-arraylist-vs-linkedlist/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>背过「查询用 ArrayList、中间插删用 LinkedList」，实测却常反被吊打？本文从 1.5 倍扩容、System.arraycopy 与 CPU 缓存局部性讲透底层因果，并给出实战选型清单与可运行对比代码。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Java核心集合与并发基石系列</category>
+      <category>Java</category>
+      <category>集合框架</category>
+      <category>ArrayList</category>
+      <category>LinkedList</category>
+      <category>基础进阶</category>
+    </item>
     <item>
       <title>【GESP/CSP练习】GESP六级 / CSP-J/S 题解：luogu-P5788 【模板】单调栈</title>
       <link>https://www.coderli.com/gesp-6-luogu-p5788/</link>
@@ -665,87 +757,6 @@
       <category>GESP二级</category>
       <category>C++</category>
       <category>考前避坑</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲</title>
-      <link>https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。</description>
-      <category>AI 工程与大模型实战</category>
-      <category>AI工程</category>
-      <category>MCP 协议实战系列</category>
-      <category>AI</category>
-      <category>MCP</category>
-      <category>Agent</category>
-      <category>LLM</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：有向无环图（DAG）与拓扑排序——如何用入度表（Kahn 算法）判环与求关键路径？</title>
-      <link>https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-7-knowledge-topological-sort-dag/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>无论是在大学选课表里“必须先修完《数据结构》才能修《算法设计》”，还是大型工程项目里“只有地基与钢构两道前置工序全部完工，才能开始主体封顶”，亦或是编译器解析模块之间的依赖关系，本质上都是在面对一张带先后约束的有向图。面对错综复杂的依赖网，GESP 七级/八级与 CSP-S 考场...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>七级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>GESP考级值不值得跳级？几级免CSP-J初赛？家长一图看懂</title>
-      <link>https://www.coderli.com/gesp-2026-12-level-roadmap-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-level-roadmap-guide/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>依据 CCF 2026 官方最新规则，一图讲清 GESP 90分跳级与锁级红线、C++ 7级≥80 / 8级≥60免CSP-J初赛门槛、1-8级真实难度陡坡与家长避坑路线，附免费3分钟在线定级自测。</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>信奥成长指南</category>
-      <category>GESP跳级</category>
-      <category>免CSP-J初赛</category>
-      <category>信奥规划</category>
-      <category>C++</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP七级 / CSP-J/S 必背：图论基石——握手定理、欧拉回路（一笔画）判定与邻接矩阵 vs 邻接表选型指南</title>
-      <link>https://www.coderli.com/gesp-7-knowledge-graph-representation-degrees/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-7-knowledge-graph-representation-degrees/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <description>很多同学刚在树结构里站稳脚跟，一迈进图论（Graph Theory）的大门就立刻在两个看似最基础的关口上丢分：初赛笔试里，题目丢出一串顶点度数问“这样的简单无向图存不存在？”或者给出一张边线交错的网络问“至少要几笔才能画完？”，靠画草图硬试半天还是容易算漏；到了复赛机试，拿到一张...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>七级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP六级/七级 / CSP-J/S 必背：动态规划三要素与背包终极拷问——为什么 01 背包一维优化必须倒序，而完全背包却是正序？</title>
-      <link>https://www.coderli.com/gesp-6-knowledge-dp-01-complete-knapsack/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-dp-01-complete-knapsack/</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>做背包动态规划时，几乎所有选手都能脱口而出两句长得一模一样的模板循环：01 背包写 for (int j = W; j &gt;= w[i]; j--)，完全背包写 for (int j = w[i]; j &lt;= W; j++)。仅仅把内层循环的方向倒了个个儿，居然就从“每件物品最多拿...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>六级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>12月GESP考前必看：50分客观题总栽在“读程序”？这6段反直觉C++代码，会写题的孩子也常算错！</title>
-      <link>https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 50 分的客观题（单选 30 分 + 判断 20 分）。 很多孩子平时编程题都能 AC，一到考场却因为客观题只拿了 30 分，硬生生与 90 分跳级线 或 60 分及格线 擦肩而过。复盘卷面你会发现，错...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>经验交流</category>
-      <category>C++</category>
-      <category>读程序写结果</category>
-      <category>客观题提分</category>
       <category>互动自测</category>
     </item>
   </channel>
