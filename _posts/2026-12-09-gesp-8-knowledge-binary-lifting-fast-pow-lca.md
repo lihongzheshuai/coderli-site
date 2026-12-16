@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 八级]
 tags: [GESP, CSP-S, C++, 考点精讲]
 slug: gesp-8-knowledge-binary-lifting-fast-pow-lca
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-knowledge-binary-lifting-fast-pow-lca/"
 ---
 
 在 GESP 七级/八级认证与 CSP-S 复赛中，每当题目数据范围飙到 $10^{18}$ 级别的大指数运算，或者在高达 $10^5$ 个节点的树上连续抛出 $10^5$ 次“找两个节点的**最近公共祖先（LCA）**”询问时，一步步硬算的老办法都会瞬间超时（TLE）。能把这些 $O(N)$ 蜗牛爬行一举压缩到 $O(\log N)$ 光速跳跃的底层武器，就是同一套思想——**倍增（Binary Lifting）**。为什么把任意步数拆成 $2$ 的幂次就能少算成千上万倍？非递归**快速幂** $a^b \bmod p$ 里的 `b & 1`、`a = a * a % p`、`b >>= 1` 三行代码究竟是怎么配合的？树上倍增数组 `fa[u][k]` 的经典递推 `fa[u][k] = fa[fa[u][k - 1]][k - 1]` 为什么像“跳两次半步”，以及求 LCA 时为什么**必须从大步往小步倒着跳、绝不能从小步往大步正着跳**？本文沿着“老办法为什么会超时或出错（因）→ 无跳步推导二进制拆分与倍增递推（过渡）→ 带完整中文注释的 C++11 模板（果）→ 具体数据手推与暴力对账（闭环验证）”的完整因果链，把倍增思想从入门到树上实战一次讲透。

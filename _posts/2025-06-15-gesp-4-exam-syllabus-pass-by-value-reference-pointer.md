@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲]
 categories: [GESP, 四级]
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-exam-syllabus-pass-by-value-reference-pointer/"
 ---
 
 GESP C++四级官方考试大纲中，共有11条考点，本文针对第5条考点进行分析介绍。

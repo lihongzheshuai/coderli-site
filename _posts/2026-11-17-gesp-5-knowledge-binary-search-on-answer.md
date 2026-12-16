@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-binary-search-on-answer
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-binary-search-on-answer/"
 ---
 
 给你 $n$ 根长短不一的原木，要求切成至少 $k$ 段等长的小木头，每段最长能切多少厘米？或者河道中分布着 $n$ 块岩石，最多允许移走 $m$ 块，如何让选手每次跳跃的“最短距离尽可能大”？许多同学面对这类复杂的全局最优化问题，第一反应是硬推贪心公式或设计动态规划状态，结果越推越乱、处处反例。其实，只要换一个视角就会豁然开朗——**如果从正面“直接算出最优答案”难如登天，但反过来“给你一个猜测的答案 `mid`，验证它能不能做到”却轻而易举，我们就可以直接在答案的取值范围上折半猜数！** 在 GESP 五级认证以及 CSP-J/S 初赛完善程序与复赛核心算法题中，**二分答案（Binary Search on Answer）的题眼识别、答案空间单调两段性证明、上下界 `[L, R]` 的严密界定，以及结合贪心或模拟构造 $O(n)$ 判定函数 `check(mid)` 的标准范式**，是从基础模拟跨越到高阶算法设计的分水岭。本文将带你彻底打通这套“化求值为判定”的降维打击思维。

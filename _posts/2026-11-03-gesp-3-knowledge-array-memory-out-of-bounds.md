@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-array-memory-out-of-bounds
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-array-memory-out-of-bounds/"
 ---
 
 为什么在 C++ 语言中声明一个长度为 `10` 的一维数组 `int a[10];`，合法的下标范围却是 `a[0]` 到 `a[9]`，一旦访问 `a[10]` 就会引发难以排查的 Bug？更让人百思不得其解的是，为什么当我们在代码中不小心写出 `a[10] = 999;` 甚至 `a[-1] = 0;` 这样的数组越界语句时，C++ 编译器在编译阶段竟然一声不吭地顺利通过，而在程序运行时，却莫名其妙地把旁边毫不相干的变量 `n` 或 `sum` 的值给偷偷改掉了，甚至导致 `for` 循环陷入死循环？在 GESP 三级认证以及 CSP-J 初赛阅读程序与复赛代码调试中，**一维数组的连续内存分配模型、`首地址 + 偏移量 sizeof(T) * i` 的 $O(1)$ 随机寻址公式，以及数组下标越界（Array Index Out of Bounds）引发的相邻内存篡改与未定义行为** 是必考的核心重难点。本文将带你深入物理内存字节阵列，彻底看清一维数组寻址与越界黑洞的底层真相。

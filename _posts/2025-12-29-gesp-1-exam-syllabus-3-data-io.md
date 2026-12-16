@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 基础语句]
 categories: [GESP, 一级]
+canonical: "https://wiki.coderli.com/gesp/1/syllabus/gesp-1-exam-syllabus-3-data-io/"
 ---
 
 编程的核心在于处理**数据**。本篇涵盖了 GESP 一级考试中最核心的计算部分：如何定义数据、输入输出数据以及对数据进行算术运算。涉及大纲考点 `3`、`5`、`6`、`9`。

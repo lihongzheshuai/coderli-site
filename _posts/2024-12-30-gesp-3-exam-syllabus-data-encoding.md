@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲]
 categories: [GESP, 三级]
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-exam-syllabus-data-encoding/"
 ---
 
 GESP C++三级官方考试大纲中，共有8条考点，本文针对C++（1）号知识点进行总结梳理。

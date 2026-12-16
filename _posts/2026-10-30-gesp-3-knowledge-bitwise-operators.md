@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-bitwise-operators
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-bitwise-operators/"
 ---
 
 为什么在 C++ 中计算按位取反 `~5`，程序输出的结果不是 `0` 也不是 `-5`，而是一个让人摸不着头脑的 `-6`？为什么面对一千万个整数、要求在禁止使用数组（仅限 $O(1)$ 额外内存）的严苛条件下找出唯一落单的那个数字时，仅仅靠一个异或符号 `^` 就能在几行代码内瞬间秒杀？在 GESP 三级认证以及 CSP-J 初赛阅读程序与复赛位运算建模中，**按位与（`&`）、按位或（`|`）、按位非（`~`）、按位异或（`^`）的底层二进制逻辑、掩码（Mask）操作以及异或自反消去律** 是区分新手与进阶选手的分水岭。本文将带你深潜至二进制比特位层面，彻底打通四大位运算符的任督二脉。

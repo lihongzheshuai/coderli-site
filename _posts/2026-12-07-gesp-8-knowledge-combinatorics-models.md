@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 八级]
 tags: [GESP, CSP-J, CSP-S, C++, 考点精讲]
 slug: gesp-8-knowledge-combinatorics-models
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-knowledge-combinatorics-models/"
 ---
 
 一到 GESP 八级认证与 CSP-J/S 初赛的数学计数题，很多同学明明背熟了排列数 $A_n^m$ 和组合数 $C_n^m$ 的公式，一上手却还是算得心虚：几个同学排队要求“必须站一起”或“绝不能挨着”怎么算才不重不漏？把完全相同的苹果分给小朋友，“每人至少 1 个”和“允许有人分到 0 个”差在哪里？为什么直线排队是 $n!$ 种，一坐上圆桌就突然少了一截变成 $(n - 1)!$，而串成手链还要再除以 `2`？本文不堆晦涩术语、不做跳跃式给公式，从最基础的加法/乘法原理出发，沿着“直观小例子暴露老办法痛点 → 一步步推导出模型本质 → 带中文注释的 C++11 暴力验证与防溢出实现 → 手推与实测闭环”的完整逻辑链，把**捆绑法**、**插空法**、**隔板法**与**圆排列**四大经典计数模型彻底讲透。

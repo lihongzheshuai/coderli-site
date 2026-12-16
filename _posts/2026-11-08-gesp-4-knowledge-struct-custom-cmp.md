@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-4-knowledge-struct-custom-cmp
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-struct-custom-cmp/"
 ---
 
 为什么在 C++ 中定义一个包含 `char c1; int x; char c2;` 三个成员的结构体（`1 + 4 + 1 = 6` 字节），用 `sizeof` 测出来的内存体积却是 **`12` 字节**，而仅仅把 `int x` 挪到第一行变成 `int x; char c1; char c2;`，它的体积就奇迹般地缩水到了 **`8` 字节**？为什么在对 `1` 下标起点的结构体数组 `stu[1..n]` 调用 `std::sort` 时，写成 `sort(stu + 1, stu + n, cmp)` 会莫名其妙漏掉最后一名同学？更让人冷汗直流的是：为什么在自定义比较函数 `cmp` 里仅仅把 `return a.score > b.score;` 手滑写成了带等号的 **`return a.score >= b.score;`**，本地测几个小样例看似完全正常，一交到评测机遇到全相等的极端数据就当场触发 **段错误（Segmentation Fault / RE）** 越界崩溃？在 GESP 四级认证以及 CSP-J 初赛客观题与复赛工程实践中，**`struct` 结构体的成员组织与字节对齐（Memory Alignment）法则、`std::sort` 左闭右开区间 `[first, last)` 的多关键字级联比较函数设计，以及比较器底层不可逾越的“严格弱序（Strict Weak Ordering）”铁律** 是拉开分差的核心分水岭。本文将带你从内存字节对齐布局到 `std::sort` 快速排序分区指针的底层源码，彻底攻克结构体与自定义排序的所有盲区。

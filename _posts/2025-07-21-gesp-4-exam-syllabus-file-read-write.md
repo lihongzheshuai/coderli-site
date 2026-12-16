@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲]
 categories: [GESP, 四级]
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-exam-syllabus-file-read-write/"
 ---
 
 孩子放假，出游一周，没有更新。刚刚归来，继续学习。

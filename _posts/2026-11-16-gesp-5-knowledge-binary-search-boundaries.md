@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-binary-search-boundaries
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-binary-search-boundaries/"
 ---
 
 算法竞赛圈流传着一句经典的自嘲：“二分查找思路只需十秒钟，调试边界死循环却要两小时！”为什么明明只是在一个有序数组里折半找数，有的时候写 `mid = (l + r) / 2` 顺畅通关，有的时候把 `r = mid` 换成 `l = mid`，程序就瞬间卡死在 `while (l < r)` 里触发 **TLE（运行超时）**？当数组中存在一连串相等元素（如 `1, 3, 5, 5, 5, 7`）时，怎样才能精准定位**第一个 `5`（左边界）**与**最后一个 `5`（右边界）**而绝不漏解或越界？在 GESP 五级认证以及 CSP-J/S 初赛与复赛中，**二分查找的“单调分界点”本质、左右边界两大无死循环模板的底层数学证明、整数加法防溢出写法，以及 C++ STL `lower_bound` 与 `upper_bound` 的精准运用**，是贯穿初赛完善程序题与复赛高效算法设计的核心基石。本文将带你从数学根源上终结二分边界混乱。

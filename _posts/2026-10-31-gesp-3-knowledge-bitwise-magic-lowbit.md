@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-bitwise-magic-lowbit
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-bitwise-magic-lowbit/"
 ---
 
 为什么在 C++ 中计算整数除法 `-5 / 2` 得到的结果是 `-2`，而将 `-5` 右移一位 `-5 >> 1` 算出来的却是 `-3`？为什么在统计一个大整数的二进制表示中有多少个 `1`、或者判断一个数是不是 $2$ 的正整数次幂时，高手从来不用 `while (n > 0) { cnt += n % 2; n /= 2; }` 逐位死算，而是只写一行神秘的 `n & (n - 1)` 或 `n & (-n)` 就能直接跳过所有二进制 `0` 位实现瞬时秒杀？在 GESP 三级认证以及 CSP-J/S 初赛阅读程序与复赛位运算优化中，**左移（`<<`）与右移（`>>`）的乘除 $2^k$ 本质、负数算术右移补位规则，以及 `n & (n - 1)`（消去最低位 `1`）与 `n & (-n)`（提取 `lowbit`）两大位运算黑魔法** 是高频出题的核心枢纽。本文将带你从二进制补码底层出发，彻底揭开移位与低位操控的数学奥秘。

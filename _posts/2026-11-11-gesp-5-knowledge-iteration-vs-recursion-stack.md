@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-iteration-vs-recursion-stack
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-iteration-vs-recursion-stack/"
 ---
 
 为什么在考场上遇到一句看似简单的 `return f(n - 1) + f(n - 2);`，有些同学在脑子里绕了三层就彻底“死机”，完全算不清函数到底被调用了多少次？为什么仅仅把 `cout << n;` 放在递归调用语句的前面和后面，打印出来的数字顺序就会发生天翻地覆的“逆序反转”？更让人头疼的是，明明递推公式和递归函数的数学表达式一模一样，为什么当 $N = 45$ 时，`for` 循环递推 0.001 秒就能秒出答案，而直接写递归函数却会让评测机卡死超时（TLE），甚至在 $N = 10^6$ 时触发 **Stack Overflow（栈溢出 / RE）** 当场崩溃？在 GESP 四级/五级认证与 CSP-J/S 初赛阅读程序题中，**自底向上递推与自顶向下递归的对偶关系、递归两要素（边界条件 + 递归式）、系统调用栈帧（Stack Frame）的压栈/出栈时序，以及手画“递归调用树”秒杀初赛阅读程序题的技巧**，是攻克分治、搜索与动态规划的基石。本文将带你拆解递归在计算机底层的真实运行轨迹。

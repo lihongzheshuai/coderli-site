@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-4-knowledge-memory-segments-scope
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-memory-segments-scope/"
 ---
 
 为什么在复赛考场上写出一行 `int a[2000005];`，如果把它放在 `main()` 函数内部，程序刚一运行就会直接崩溃报错 `Segmentation fault`（段错误 / 爆栈 RE），而只要把它挪到 `main()` 函数外部，不仅瞬间转危为安，而且连 `memset` 都不用写，整整两百万个元素就天然全都是 `0`？更让人困惑的是，为什么在函数内部声明的普通局部变量 `int sum;` 不赋初值就是满屏乱码的“随机垃圾值”，而加上 `static` 关键字或者定义为全局变量后又能自动清零？在 GESP 四级认证以及 CSP-J 初赛阅读程序与复赛编程中，**C++ 内存四区模型（全局/静态数据区 vs 局部栈区）、变量的初值机制、栈空间上限计算以及同名变量的作用域遮蔽（Shadowing）** 是决定程序能否安全拿分的核心地基。本文将带你直击进程内存空间的底层布局，彻底扫清内存与作用域的每一个考场盲区。

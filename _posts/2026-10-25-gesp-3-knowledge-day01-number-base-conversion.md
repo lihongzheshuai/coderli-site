@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-day01-number-base-conversion
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-day01-number-base-conversion/"
 ---
 
 为什么人类习惯用“满十进一”的十进制计数，而现代电子计算机的底层却偏偏只认 `0` 和 `1` 组成的二进制？在 GESP 三级认证与 CSP-J 初赛（第一轮）的客观题中，**二进制、八进制、十进制与十六进制之间的混合运算与极速转换**是每年雷打不动的必考基石。许多同学在考场上遇到诸如 $(10110110)_2 + (2A)_{16}$ 的计算题时，习惯把所有数字统统先转成十进制相加、再一步步除以 $2$ 倒取余数，不仅耗时极长，还极易在草稿纸上抄错位数。本文将带你从电子开关的物理本质出发，彻底讲透**按权展开定理**、**除基取余法**，以及考场最实用的**“8421 分组秒算法”**。

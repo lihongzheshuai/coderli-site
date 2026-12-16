@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 二级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-2-knowledge-integer-overflow-promotion
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-knowledge-integer-overflow-promotion/"
 ---
 
 为什么在 C++ 中明明把接收结果的变量定义成了 64 位长整型 `long long ans = a * b;`，当 `a = 100000`、`b = 100000` 时，算出来的结果却依然是一个莫名其妙的负数或截断错值 `1410065408`？为什么一个很大的正整数加 `1` 后会瞬间变成最小的负数 `-2147483648`？在 GESP 二级认证以及 CSP-J 初赛阅读程序与复赛编程实战中，**整数环形溢出（Integer Overflow）、无符号整数回绕（Wrap-around）与算术隐式类型提升（Implicit Type Promotion）** 是导致“十年 OI 一场空，不开 `long long` 见祖宗”的头号杀手。本文将从补码时钟圆环模型与编译器表达式求值顺序出发，彻底讲透“爆 `int`”的底层机理与 `1LL` 避坑法则。

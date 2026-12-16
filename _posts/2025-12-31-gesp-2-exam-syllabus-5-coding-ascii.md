@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, ASCII]
 categories: [GESP, 二级]
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-exam-syllabus-5-coding-ascii/"
 ---
 
 跟一级一样，之前考虑到二级考试大纲中5-9号考点属于C++语法类的基础知识，网上相关信息很多，所以没有统一梳理，这次一并补齐。

@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 二级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-2-knowledge-short-circuit-precedence
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-knowledge-short-circuit-precedence/"
 ---
 
 为什么在 C++ 中执行完 `int a = 0, b = 5; bool res = (a != 0) && (++b > 5);` 之后，打印出来的 `b` 居然还是 `5` 而不是 `6`？为什么在复合表达式 `(++x == 2) || (++y == 2) && (++z == 2)` 中，当前面的 `++x == 2` 成立时，后面的 `++y` 和 `++z` 会被双双跳过？更让人抓狂的是，为什么想用位运算判断偶数时写出 `if (n & 1 == 0)`，明明 `n = 4` 是偶数，程序却判断为假？在 GESP 二级认证以及 CSP-J 初赛阅读程序题中，**逻辑与（`&&`）、逻辑或（`||`）的“短路求值（Short-Circuit Evaluation）”机制对自增/自减副作用的屏蔽，以及算术、移位、关系、位运算、逻辑、赋值六大类运算符的优先级陷阱** 是出题人百试不爽的压轴杀器。本文将带你拆解表达式求值的底层执行流，并整理出一张考场零失误的优先级避坑表。

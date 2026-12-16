@@ -9,6 +9,7 @@ math: true
 categories: ["GESP", "五级"]
 tags: [GESP, CSP-J, C++, 双指针, 滑动窗口, 考点精讲]
 slug: gesp-5-knowledge-two-pointers-sliding-window
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-two-pointers-sliding-window/"
 ---
 
 刷连续子段或两数配对类题目时，最容易想到的办法就是写两层 `for` 循环，把所有左右端点 `[l, r]` 从头到尾硬枚举一遍。可只要数据规模拉到 $n = 10^5$，两层循环的运算次数就会暴涨到约 $5 \times 10^9$ 次，远远超过 C++ 在 1 秒内大约 $10^8$ 次运算的上限，直接吃到惨烈的 **TLE（时间超限）**！想要把 $O(n^2)$ 的暴力枚举一口气压成线性 $O(n)$，信奥考场上最常用、也最优雅的降维利器就是**双指针（Two Pointers）与滑动窗口（Sliding Window）**。本文按“老办法到底把时间浪费在哪（因）→ 抓住单调性让两指针永不回头（过渡）→ 带中文注释的 C++11 双模型模板（果）→ 手推验证、负数反例与真题实测（闭环）”的顺序，带你一次彻底吃透它。

@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-4-knowledge-file-io-freopen
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-file-io-freopen/"
 ---
 
 为什么每年 CSP-J/S 第二轮复赛成绩公布后，总有一大批平时模拟赛能拿二三百高分的选手，打开成绩单却看到刺眼的 **4 题全 0 分（爆零）**？为什么你的算法逻辑完美无缺、本地小样例全过，仅仅因为在交卷前忘记删掉 `// freopen("apple.in", "r", stdin);` 前面的两道斜杠 `//`，或者把 `"apple.in"` 顺手写成了 `"apple1.in"`、`"apple.txt"`，评测机就直接判定全盘零分？而在 GESP 四级客观题与阅读程序题中，当一段程序抛出 `throw -1;` 或 `throw runtime_error("err");` 时，为什么紧跟在 `throw` 后面的 `cout` 语句会像人间蒸发一样永远无法执行，控制流瞬间跨越数层函数直接跳进匹配的 `catch` 块？在 GESP 四级认证以及 CSP-J/S 复赛实战中，**标准输入输出流（`stdin` / `stdout`）的管道重定向原理、`freopen` 文件读写模式 `"r"` 与 `"w"` 的黄金铁律、输出缓冲区（Output Buffer）的刷新机制，以及 C++ 异常捕获（`try-throw-catch`）的栈展开（Stack Unwinding）控制流**，是决定考场生死存亡的底线工程规范。本文将带你从操作系统文件描述符与缓冲区的底层视角，彻底扫清文件读写与异常处理的所有盲区。

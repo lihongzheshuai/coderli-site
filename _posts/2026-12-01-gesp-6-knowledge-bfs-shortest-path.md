@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 六级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-6-knowledge-bfs-shortest-path
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-knowledge-bfs-shortest-path/"
 ---
 
 写迷宫最短步数问题时，绝大多数初学者都会背熟一套 `queue` 的广度优先搜索（BFS）模板，却在 GESP 六级笔试与 CSP-J 复赛中反复撞上两堵隐形墙：第一，模板里明明只要“第一次摸到终点就能直接输出步数”，可换到格子带不同体力消耗的地图，这套“首次到达即最优”的结论瞬间失效——它背后的严格前提究竟是什么？第二，不过是把 `vis[x][y] = true` 从 `q.push(...)` 旁边顺手挪到了 `q.pop()` 出队之后，小样例里居然也能跑出正确答案，可一旦提交到大网格评测点，程序却瞬间队列爆炸、满屏 **MLE（超内存）** 与 **TLE（超时）**！本文从队列先进先出（FIFO）的按层水波纹扩散本质出发，用数学归纳法证透无权图“单调性与两段性”最短路不变式，并用实测数据与杨辉三角组合数公式，把 `push` 标记与 `pop` 标记的指数级鸿沟彻底剖开。

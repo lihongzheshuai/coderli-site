@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-cstring-vs-std-string
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-cstring-vs-std-string/"
 ---
 
 为什么在 C++ 中写下 `char a[] = "GESP";` 和 `char b[] = {'G', 'E', 'S', 'P'};`，明明看起来都是 4 个字母，用 `sizeof(a)` 测出来是 `5`，而 `sizeof(b)` 却是 `4`？更可怕的是，如果对 `b` 调用 `strlen(b)` 或直接 `cout << b;`，屏幕上竟然会打印出一串乱码甚至直接触发内存越界崩溃？而在复赛考场上，为什么无数同学明明写出了逻辑完全正确的单层遍历 `for (int i = 0; i < strlen(s); i++)`，面对长度 $n = 10^5$ 的字符串时，原本以为稳拿满分的 $O(n)$ 代码却全部变成了 **TLE（运行超时）**？当我们改用现代 C++ 的 `std::string` 时，为什么 `s += ch` 飞快无比，而 `s = ch + s` 却又会重蹈 $O(n^2)$ 超时的覆辙？在 GESP 三级与四级认证以及 CSP-J 初赛阅读程序与复赛工程实践中，**C 风格字符串的空字符结束符 `'\0'`（ASCII 码为 `0`）底层哨兵机制、`sizeof` 编译期物理容量与 `strlen` 运行期线性扫描的本质区别、`strlen(s)` 写入循环条件引发的 $O(n^2)$ 复杂度退化，以及 `std::string` 常用操作的时间复杂度边界** 是逢考必出的核心重难点。本文将带你透视内存字节格子，彻底扫清两大字符串体系的所有暗礁。

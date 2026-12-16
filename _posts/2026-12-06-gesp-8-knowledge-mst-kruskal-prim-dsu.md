@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 八级]
 tags: [GESP, CSP-S, C++, 考点精讲]
 slug: gesp-8-knowledge-mst-kruskal-prim-dsu
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-knowledge-mst-kruskal-prim-dsu/"
 ---
 
 工程队要给山区的 $V$ 个村庄架设光纤，任意两个村庄之间拉线的施工费用各不相同。我们的目标不是让某个村庄单独到中心镇最近，而是让**全部 $V$ 个村庄互相连通**，同时让**整张光纤网的总施工费压到最低**——这就是图论中最经典的**最小生成树（Minimum Spanning Tree，简称 MST）**问题。进入 GESP 八级与 CSP-S 考场后，**Kruskal 加边法**、**Prim 加点法**与**并查集（DSU）路径压缩**几乎是必考的黄金组合。很多同学能把模板敲出来，却在初赛辨析或复赛变式里频繁踩坑：为什么最小生成树一定恰好选 $V - 1$ 条边？为什么单源最短路不能拿来直接拼最小生成树？为什么 `return fa[x] = find(fa[x]);` 这一行看似平平无奇的递归赋值，就能把单次判环从 $O(V)$ 压到近乎 $O(1)$？本文从直观小例子出发，沿着“问题痛点 → 原理推导 → 注释代码 → 手推验证”的完整因果链，把最小生成树与并查集一次讲透。

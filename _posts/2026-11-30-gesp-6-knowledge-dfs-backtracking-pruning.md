@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 六级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-6-knowledge-dfs-backtracking-pruning
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-knowledge-dfs-backtracking-pruning/"
 ---
 
 初学深度优先搜索（DFS）的同学几乎都会在同一个问题上反复栽跟头：写全排列、迷宫求路径方案数时，模板在递归之后郑重其事地写着一行 `vis[x] = false`；可转头做“水洼计数”“岛屿面积”这类连通块题目时，同样是网格四方向 DFS，代码里却死活不能写 `vis[x] = false`——一旦顺手加上，小样例里面积莫名翻倍，交到评测机上更是直接满屏 TLE！更令人头疼的是，在 GESP 六级认证与 CSP-J 复赛中，裸写 DFS 往往卡在 $n \approx 15$ 或 $7 \times 7$ 网格的超时边缘，加不加一句恰到好处的**可行性剪枝**或**最优性剪枝**，直接决定得分是 `100` 还是 `40`。本文从 DFS“一条路走到黑”的系统调用栈本质切入，彻底剖开 `vis[]` 在**回溯找方案**与**Flood Fill 连通块染色**中的两套截然不同的语义，并用实测调用次数与带权迷宫 C++11 实战，把保护现场、恢复现场与两大剪枝武器一次讲透。

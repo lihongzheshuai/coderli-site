@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-4-knowledge-parameter-passing
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-parameter-passing/"
 ---
 
 为什么刚学函数的同学写下 `void my_swap(int x, int y) { int t = x; x = y; y = t; }`，在 `my_swap` 函数内部明明看到 `x` 和 `y` 的值已经互换成功，可一旦退回 `main` 函数打印实参 `a` 和 `b`，它们却纹丝不动？为什么改写成 `void my_swap(int &x, int &y)` 仅仅多了两个 `&` 符号，连一行函数体代码都不用改，就能瞬间跨栈帧修改 `main` 函数里的原变量？而在符号 `&` 的背后，为什么 `int &r = a;` 叫作“声明引用”，`int *p = &a;` 里的 `&a` 却叫作“取内存地址”？当我们在复赛中把一个包含 $10^5$ 个元素的 `vector<int>` 或巨型结构体传给自定义函数时，为什么漏写一个 `&` 就会导致时间复杂度从 $O(1)$ 暴增到 $O(N)$ 当场超时（TLE）？在 GESP 四级认证以及 CSP-J 初赛阅读程序与复赛工程实践中，**值传递（Pass by Value）的形参栈帧副本隔离机制、指针传递（Pass by Pointer）的地址拷贝与解引用跨栈修改、引用传递（Pass by Reference）作为变量“底层别名（Alias）”的零拷贝本质，以及 `const T&` 常量引用的大对象高效只读传参规范** 是贯穿始终的核心基石。本文将用一张直观的调用栈内存对照图，帮你彻底打通 C++ 三大传参机制的任督二脉。

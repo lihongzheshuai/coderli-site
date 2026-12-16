@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲]
 categories: [GESP, 五级]
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-exam-syllabus-5-estimation-of-algorithm-polynomial-logarithmic/"
 ---
 
 GESP C++五级官方考试大纲中，共有`9`条考点，本文针对第`5`条考点进行分析介绍。

@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 面向对象]
 categories: [GESP, 六级]
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-exam-syllabus-6-oop/"
 ---
 
 GESP C++六级官方考试大纲中，第`6`条考点标志着我们编程思维的一次重要跃迁——从“面向过程”转向“面向对象”。

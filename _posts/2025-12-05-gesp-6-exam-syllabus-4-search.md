@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 搜索算法]
 categories: [GESP, 六级]
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-exam-syllabus-4-search/"
 ---
 
 GESP C++六级官方考试大纲中，第`4`条考点要求掌握核心的搜索算法及其应用。

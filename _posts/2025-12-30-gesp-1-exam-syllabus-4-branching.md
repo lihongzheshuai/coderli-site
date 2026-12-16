@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 基础语句]
 categories: [GESP, 一级]
+canonical: "https://wiki.coderli.com/gesp/1/syllabus/gesp-1-exam-syllabus-4-branching/"
 ---
 
 程序如果不只是“流水账”，就需要具备**做判断**的能力。GSEP 一级考试的核心难点往往就出现在条件判断和下一篇的循环上。本篇涉及考点 `7`、`8`、`11`。

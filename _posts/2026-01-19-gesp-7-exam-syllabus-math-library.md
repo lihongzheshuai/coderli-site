@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 数学函数]
 categories: [GESP, 七级]
+canonical: "https://wiki.coderli.com/gesp/7/syllabus/gesp-7-exam-syllabus-math-library/"
 ---
 
 GESP C++七级考试大纲中共有`4`条考点，第`1`条考点要求我们熟练掌握数学库中的常用函数。在解决复杂的算法问题（如几何计算、概率统计、数值模拟）时，这些“轮子”能帮我们省去大量的造车时间。

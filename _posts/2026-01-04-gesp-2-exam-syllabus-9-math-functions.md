@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 数学函数]
 categories: [GESP, 二级]
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-exam-syllabus-9-math-functions/"
 ---
 
 编程不仅是逻辑，也是计算。C++ 标准库为我们准备了丰富的数学工具，让我们不用自己去造轮子（比如求平方根）。掌握这些函数，是解决数学计算类题目的捷径。本篇详细剖析大纲第 9 条考点。

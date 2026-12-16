@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-linked-list-pointer-order
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-linked-list-pointer-order/"
 ---
 
 写数组时只要记住下标，几乎很少遇到“写反两行赋值就让整个数据瞬间人间蒸发”的惨案；可一旦进入链表世界，这种惊魂时刻就会频频上演。GESP 五级选择题和 CSP-J 初赛最爱考这样一道“看似送分、实则杀人诛心”的代码题：要在单链表节点 `p` 后面插入新节点 `s`，把 `s->next = p->next;` 和 `p->next = s;` 稍微调换一下顺序，结果不仅 `p` 后面的整条链表瞬间丢失变成内存泄漏，连新节点 `s` 自己都变成了 `s->next == s` 的无限死循环自环！到了双向链表，一次插入要连改 `4` 条指针，究竟哪几行可以互换顺序、哪一行绝对必须压轴执行？到了 CSP-J 复赛现场，为什么高分选手几乎不用 `new`/`delete` 写动态指针链表，反而清一色改用**数组模拟静态链表**？本文从底层指针覆盖机制切入，彻底讲透单链表、双向链表、循环链表的操作顺序铁律与竞赛级静态链表模板。

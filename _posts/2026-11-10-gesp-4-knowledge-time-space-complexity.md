@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-4-knowledge-time-space-complexity
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-time-space-complexity/"
 ---
 
 为什么在考场上拿到一道题，有经验的高手还没读完题面，仅仅扫了一眼最下方的“数据范围：对于 100% 的数据，$1 \le N \le 10^5$”，就能在 3 秒内断言：“这题绝对不能写双重循环冒泡排序，必须用 $O(N \log N)$ 的归并/快排或二分查找”？为什么你的代码逻辑在本地测小样例瞬间出答案，交上去却在后半部分测试点全部变成刺眼的 **TLE（Time Limit Exceeded，运行超时）**？更让人欲哭无泪的是，有时候你为了省事顺手开了一个全局二维数组 `long long dp[10005][10005];`，代码连评测都没跑完，就直接因为超出 256 MB 内存限制而被判为 **MLE（Memory Limit Exceeded，内存超限）** 或编译报错 **0 分**！在 GESP 四级/五级认证以及 CSP-J/S 初赛与复赛中，**大 O 渐进时间复杂度的推导法则、1 秒时限下的计算机运算次数标尺、从数据规模 N 反推目标算法的映射密码，以及内存空间字节到 MB 的精确换算**，是每一位信奥选手从“盲目试错”进阶为“精准打击”的核心内功。本文将带你彻底掌握考场复杂度估算与数据范围反推的实战方法论。

@@ -26,6 +26,7 @@ export interface PostMeta {
   pinOrder?: number;
   series?: string;
   seriesOrder?: number;
+  canonical?: string;
 }
 
 export interface PostCardMeta {

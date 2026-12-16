@@ -510,6 +510,7 @@ export function getAllPosts(): PostMeta[] {
           : typeof data.seriesOrder === 'number'
           ? data.seriesOrder
           : undefined,
+      canonical: typeof data.canonical === 'string' && data.canonical.trim() ? data.canonical.trim() : undefined,
     });
   }
 

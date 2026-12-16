@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 八级]
 tags: [GESP, CSP-S, C++, 考点精讲]
 slug: gesp-8-knowledge-shortest-path-algorithms
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-knowledge-shortest-path-algorithms/"
 ---
 
 打开手机地图查路线，导航软件要解决的核心问题就是**图论最短路**。在每条边长度都相等的无权图里，用普通队列做一次广度优先搜索（BFS）就能搞定；但只要每条路有了不同的里程或过路费（变成**带权图**），BFS 立刻就会算错。进入 GESP 八级与 CSP-S 考场后，**Floyd、Dijkstra、Bellman-Ford** 这三大最短路算法几乎是初赛和复赛的常客，而考生丢分最狠的往往不是背不出模板，而是没搞懂背后的因果逻辑：为什么 Floyd 只有三层 `for` 循环，中转点 `k` 放错位置就会漏更新？为什么优先队列优化的 Dijkstra 快到 $O((V+E)\log V)$，却偏偏怕哪怕**一条**负权边？本文从最底层的**松弛操作**出发，用最小反例、分步推导与带中文注释的 C++11 代码，把这几个核心问题一次讲透。

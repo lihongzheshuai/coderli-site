@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-memoization-search
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-memoization-search/"
 ---
 
 为什么一段只有 5 行的斐波那契递归代码 `return fib(n - 1) + fib(n - 2);`，当输入 $n = 10$ 时瞬间出解，一旦输入 $n = 45$ 就会触发超过 **22 亿次**函数调用，把评测机死死卡在 **TLE（运行超时）**？更神奇的是，为什么在不改变递归主体结构的前提下，仅仅在函数里加上一个备忘录数组 `memo[]` 和**两行查表/存表代码**，原本需要跑好几分钟的程序就能在 **0.001 秒（仅 89 次调用）**内光速通关？在 GESP 五级认证与 CSP-J/S 初赛阅读程序、复赛搜索与动态规划过渡题中，**朴素递归指数级爆炸的元凶（重叠子问题）、备忘录数组 `memo[]` 的哨兵值设计、“以空间换时间”的剪枝思想，以及记忆化搜索通往动态规划（DP）的桥梁作用**，是每一位选手从“暴力枚举”迈向“高效算法设计”的分水岭。本文将带你彻底打通记忆化搜索的任督二脉。

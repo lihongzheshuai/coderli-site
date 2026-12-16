@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 树]
 categories: [GESP, 六级]
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-exam-syllabus-2-huffman-bst/"
 ---
 
 GESP C++六级官方考试大纲中，第`2`条考点要求深入掌握几种特殊的树形结构。

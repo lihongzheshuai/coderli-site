@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 八级]
 tags: [GESP, CSP-J, CSP-S, C++, 考点精讲]
 slug: gesp-8-knowledge-inclusion-exclusion-derangement-pascal
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/"
 ---
 
 在 GESP 八级认证与 CSP-J/S 初赛、复赛中，计数难题经常换着花样考三把“数学手术刀”：统计“满足条件 A、B 或 C 之一”的元素个数时，直接把三个集合加起来为什么总会多算，三集合公式最后又为什么要把三者交集**加回来**？把 $n$ 封写好收件人的信全部装进错误的信封（**全错位排列 $D_n$**），递推式 $D_n = (n - 1) \times (D_{n-1} + D_{n-2})$ 里的每一项到底是怎么一步步长出来的，前 `5` 项为什么考场必须脱口而出？写代码求组合数 $C_n^m$ 时，为什么一遇到大数或者取模就容易算爆或卡在除法上，而看似朴素的**杨辉三角**竟然能用纯加法 $O(N^2)$ 完美防溢出、免除法通关？本文全程用直观小例子铺路，沿着“老办法为什么算错或溢出（因）→ 无跳步推导出核心公式（过渡）→ 带中文注释的 C++11 代码实现（果）→ 暴力枚举与手推填表对账（闭环验证）”的完整因果链，把这三大必考支柱一次打通。

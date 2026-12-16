@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalPath = `/${post.slug}/`;
-  const canonicalUrl = `https://www.coderli.com${canonicalPath}`;
+  const canonicalUrl = post.canonical || `https://www.coderli.com${canonicalPath}`;
   const markdownUrl = `https://www.coderli.com/md/${post.slug}.md`;
   const coverUrl = resolveSeoCoverImage(post);
   const cleanTitle = stripHtmlAndLatexForPlainText(post.title);
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: post.excerpt,
     keywords: Array.from(new Set([...post.tags, ...post.categories, post.topicName, 'OneCoder'])),
     alternates: {
-      canonical: canonicalPath,
+      canonical: post.canonical || canonicalPath,
       types: {
         'text/markdown': markdownUrl,
       },

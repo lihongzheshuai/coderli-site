@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 数据类型, 强制转换]
 categories: [GESP, 二级]
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-exam-syllabus-6-type-conversion/"
 ---
 
 在编程中，我们经常需要把一种数据类型变成另一种数据类型（比如把小数变成整数，或者把字符变成数字）。这就是**数据类型转换**。掌握好它，可以避免很多隐蔽的 Bug。本篇深度解析大纲第 6 条考点。

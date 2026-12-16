@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-4-knowledge-pointer-arithmetic
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-pointer-arithmetic/"
 ---
 
 为什么在 C++ 中定义一个整型指针 `int *p = &a[0];`（假设起始地址为 `0x1000`），当我们对它执行看似最简单的加法 `p = p + 1;` 时，指针里存放的内存地址并没有变成 `0x1001`，而是直接跳到了 `0x1004`？更让人不可思议的是，如果另一个指针 `q` 指向 `a[3]`（地址为 `0x100C`），两个地址明明相差了 $12$ 个字节，为什么表达式 `q - p` 算出来的结果却是 `3` 而不是 `12`？而在 64 位操作系统下，无论指针指向的是占 $1$ 字节的 `char` 还是占 $8$ 字节的 `double`，为什么 `sizeof(char*)` 和 `sizeof(double*)` 算出来的大小永远一模一样？在 GESP 四级认证以及 CSP-J 初赛单项选择与阅读程序题中，**取址符 `&` 与解引用符 `*` 的互逆本质、指针算术运算的“基类型步长（Stride）”缩放机制、数组名退化与 `*(a + i) == a[i]` 恒等式，以及空指针 `nullptr` 与野指针（Wild Pointer）的识别防范** 是必考的核心重难点。本文将带你穿透语法表象，从物理内存门牌号的视角彻底搞懂指针的底层运作法则。

@@ -9,6 +9,7 @@ math: true
 categories: ["GESP", "五级"]
 tags: [GESP, CSP-J, C++, 离散化, 区间合并, 考点精讲]
 slug: gesp-5-knowledge-discretization-interval-merge
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-discretization-interval-merge/"
 ---
 
 做信奥题目时，经常会遇到一种让人第一眼发怵的数据范围：题目只给了 $n \le 10^5$ 个点或区间，看起来数据量不大，可每个点的坐标范围却高达 $[-10^9, 10^9]$，甚至还带着**负数**！如果习惯性地想开一个桶数组 `cnt[x]` 来统计次数，或者开一个标记数组 `vis[pos]` 把每段区间逐个格子涂色，不仅负数下标会立刻触发越界崩溃 **RE（运行时错误）**，光是 $2 \times 10^9$ 的长度就要吃掉近 **8 GB 内存**，瞬间 **MLE（内存超限）** 或 **TLE（时间超限）**。想要在 $O(n \log n)$ 时间和 $O(n)$ 空间内轻松化解“值域极大但点数稀少”的难题，考场上最常用的两把孪生利器就是**离散化（Discretization）**与**区间合并（Interval Merging）**。本文按“直接开数组到底错在哪（因）→ 保序压缩与排序扫描如何一步步破局（过渡）→ 全中文注释 C++11 双模板（果）→ 手推验证、避坑反例与真题实测（闭环）”的顺序，带你一次彻底吃透它们。

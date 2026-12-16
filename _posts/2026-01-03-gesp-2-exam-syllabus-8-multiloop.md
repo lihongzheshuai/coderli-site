@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 多重循环]
 categories: [GESP, 二级]
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-exam-syllabus-8-multiloop/"
 ---
 
 如果说单层循环是“跑圈”，那么多层循环就是“时钟”。掌握多层循环，就能解决著名的“打印图形”和“穷举求解”类问题，这是二级考试中最核心的难点之一。本篇详细剖析大纲第 8 条考点。

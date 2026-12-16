@@ -9,6 +9,7 @@ math: true
 categories: ["GESP", "六级"]
 tags: [GESP, CSP-J, C++, STL, 二叉堆, 考点精讲]
 slug: gesp-6-knowledge-priority-queue-binary-heap
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-knowledge-priority-queue-binary-heap/"
 ---
 
 做题时如果所有数字一开始就全部给齐，想找最小或最大的数，调一次 `sort` 排个序就完事了。可偏偏考场上经常遇到**“边来新数据、边取当前最值”**的动态场景：比如医院急诊分诊随时来危重病人、贪心算法反复合并最小的两堆果子。一旦有 $10^5$ 次操作，每次插入都重新 `sort` 一遍数组会跑出惨烈的 $O(n^2 \log n)$，连 1 秒钟都撑不住直接 **TLE（时间超限）**！专门破解这个痛点的数据结构，就是**二叉堆（Binary Heap）**，以及 C++ 标准模板库（STL）直接封装好的**优先队列（`priority_queue`）**。本文按“老办法为何卡死（因）→ 完全二叉树堆序与上浮下沉推导（过渡）→ 带中文注释的手写堆与 STL 代码模板（果）→ 小数据手推、实测输出与真题辨析（闭环）”的顺序，带你一次吃透它。

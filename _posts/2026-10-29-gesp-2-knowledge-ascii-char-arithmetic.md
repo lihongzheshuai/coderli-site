@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 二级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-2-knowledge-ascii-char-arithmetic
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-knowledge-ascii-char-arithmetic/"
 ---
 
 为什么在 C++ 中把字符 `'5'` 直接赋给整型变量 `int a = '5';`，输出的居然是 `53` 而不是 `5`？为什么小写字母 `'a'` 的编码（`97`）反而比大写字母 `'A'` 的编码（`65`）大了整整 `32`？在 GESP 二级认证客观题以及 CSP-J 初赛阅读程序与复赛字符串处理中，**`char` 类型的 1 字节整数本质、ASCII 码表的四大黄金锚点、大小写字母偏移转换以及字符转数值公式 `c - '0'`** 是贯穿始终的必考基石。本文将带你拆解 ASCII 码表背后的二进制设计巧思，并掌握考场零失误的字符算术转换法则。

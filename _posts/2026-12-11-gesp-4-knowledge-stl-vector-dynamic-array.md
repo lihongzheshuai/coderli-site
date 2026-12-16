@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 四级]
 tags: [GESP, CSP-J, C++, STL, 考点精讲]
 slug: gesp-4-knowledge-stl-vector-dynamic-array
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-4-knowledge-stl-vector-dynamic-array/"
 ---
 
 学完一维数组和二维数组之后，很多同学在刷 GESP 四级、五级或 CSP-J 题目时都会撞上一堵墙：题目告诉你全校有 $10^5$ 个班、总共只有 $10^5$ 条入班记录，但每个班具体有多少人事前不知道！如果硬开普通二维数组 `int a[100005][100005]`，光内存就要吃掉约 **40 GB**，程序还没跑就被评测机判 **MLE（内存超限）**。C++ 标准模板库（STL）里的 **`vector`（动态数组）** 正是为了解决“长度事先不确定、需要按需伸缩”而生的。本文沿着“定长数组痛点（因）→ 倍增扩容与均摊 $O(1)$ 推导（过渡）→ 带中文注释的 C++11 实战模板（果）→ 真实数据运行验证（闭环）”的顺序，一次把 `vector` 讲透。

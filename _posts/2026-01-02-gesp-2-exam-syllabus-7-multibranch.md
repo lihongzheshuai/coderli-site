@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 分支嵌套]
 categories: [GESP, 二级]
+canonical: "https://wiki.coderli.com/gesp/2/syllabus/gesp-2-exam-syllabus-7-multibranch/"
 ---
 
 程序并不总是一条直线走到底，经常需要根据情况“拐弯”。一级考试要求掌握简单的 `if`，而二级考试的难度立刻升级到了**多层嵌套**。这就是逻辑思维能力的体现。本篇详细剖析大纲第 7 条考点。

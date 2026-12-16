@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 八级]
 tags: [GESP, CSP-S, C++, 考点精讲]
 slug: gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/"
 ---
 
 在 GESP 七级/八级认证与 CSP-S 初复赛中，几乎每一套卷子都会围绕“**快速查数**”与“**快速维护区间**”两类核心场景设卡：遇到动辄 $10^{12}$ 范围的学号判重，普通桶数组瞬间爆内存（MLE），暴力遍历瞬间超时（TLE）；遇到 $10^5$ 次区间求和或区间加减，单靠 `for` 循环硬算必然 $O(nq)$ 爆表；而一旦题目升级成“**边修改、边查询**”，连前缀和与差分也会当场失灵！面对这层层递进的痛点，数据结构演化出了一条严丝合缝的武器链：**哈希表**解决超大值域的 $O(1)$ 均摊查重，**前缀和与差分**互为逆运算秒杀静态区间查/改，**树状数组（Fenwick Tree）**凭一行 `lowbit(x) = x & (-x)` 在 10 行代码内打通动态单点改与前缀和查，而**线段树（Segment Tree）**则用二分管辖加**懒标记（Lazy Tag）**通吃动态区间改与区间最值。本文严格沿着“老办法为什么会超时或出错（因）→ 无跳步推导出核心结构（过渡）→ 带完整中文注释的 C++11 模板（果）→ 具体数据手推与暴力对账（闭环验证）”的完整因果链，一次打通这五大高频核心数据结构。

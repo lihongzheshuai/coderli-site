@@ -96,13 +96,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // 2. All Articles (use updatedDate when present so search engines detect refreshed guides)
-  const postRoutes: MetadataRoute.Sitemap = posts.map(post => ({
-    url: `${baseUrl}/${post.slug}/`,
-    lastModified: parseSafeDate(post.updatedDate || post.date, latestSiteDate),
-    changeFrequency: 'monthly',
-    priority: post.pinned ? 0.9 : 0.75,
-  }));
+  // 2. Canonical Articles owned by www.coderli.com (exclude cross-domain canonicalized duplicates)
+  const postRoutes: MetadataRoute.Sitemap = posts
+    .filter(post => !post.canonical)
+    .map(post => ({
+      url: `${baseUrl}/${post.slug}/`,
+      lastModified: parseSafeDate(post.updatedDate || post.date, latestSiteDate),
+      changeFrequency: 'monthly',
+      priority: post.pinned ? 0.9 : 0.75,
+    }));
 
   // 3. Category Routes (canonical getCategoryLink)
   const categoryTree = getCategoryTree();

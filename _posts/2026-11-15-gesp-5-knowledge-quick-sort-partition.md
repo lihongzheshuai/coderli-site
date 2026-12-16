@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-quick-sort-partition
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-quick-sort-partition/"
 ---
 
 为什么在工程实践与算法竞赛中，**快速排序（Quick Sort）** 无需像归并排序那样额外开辟长度为 $n$ 的辅助数组 `tmp[]`，就能以极小的常数因子跑出 $O(n \log n)$ 的飞快速度，稳坐“通用原地排序之王”的宝座；可一旦某个同学手写快排时图省事固定挑选区间首元素 `a[l]` 作为基准值（Pivot），面对一组明明**已经从小到大排好序**的测试数据 `1、2、3、...、100000`，程序不仅没变快，反而瞬间退化成 **$O(n^2)$ 超时（TLE）** 甚至把系统调用栈撑爆触发 **RE（运行错误）**？更进一步，如果题目只要求在 $5 \times 10^6$ 个无序整数中找出“第 $k$ 小的数”，为什么借用快排的一次基准划分就能把复杂度直接压到惊人的 **$O(n)$ 线性时间**？在 GESP 五级认证以及 CSP-J/S 初赛与复赛中，**快速排序的基准值（Pivot）双指针原地划分（Partition）机制、“先划分后递归”与归并“先递归后合并”的分治对比、非稳定性反例构造、极端数据退化为 $O(n^2)$ 的成因与防御策略，以及 $O(n)$ 快速选择（Quick Select）算法**，是考察频率极高的核心重难点。本文将带你彻底吃透快速排序的底层脉络。

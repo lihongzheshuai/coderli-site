@@ -7,6 +7,7 @@ comments: true
 math: true
 tags: [GESP, C++, 考试大纲]
 categories: [GESP, 一级]
+canonical: "https://wiki.coderli.com/gesp/1/syllabus/gesp-1-exam-syllabus-computer-basics/"
 ---
 
 GESP C++一级官方考试大纲中，除可通过编码掌握的Dev C++开发工具的使用和C++编程基础语法知识外(考纲2-13)，还涉及计算机基础知识的要求（考纲1）：

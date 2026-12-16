@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 树]
 categories: [GESP, 六级]
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-exam-syllabus-1-tree/"
 ---
 
 GESP C++六级官方考试大纲中，包含了对更高级数据结构（如树）和基础算法的深入要求。本文针对第`1`条考点进行分析介绍。

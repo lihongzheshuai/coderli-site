@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 图论, DFS, BFS]
 categories: [GESP, 七级]
+canonical: "https://wiki.coderli.com/gesp/7/syllabus/gesp-7-exam-syllabus-graph-theory/"
 ---
 
 GESP C++七级考试大纲的第 3 条考点正式引入了**图论 (Graph Theory)**。图论是计算机科学中极其重要的数据结构，用来解决大量的“关系”问题（如地图导航、社交网络）。七级要求掌握图的基本概念、存储方式以及最核心的两种遍历算法：DFS 和 BFS。

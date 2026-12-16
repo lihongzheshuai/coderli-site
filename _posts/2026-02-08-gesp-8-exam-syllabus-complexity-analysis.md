@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 复杂度分析, 算法]
 categories: [GESP, 八级]
+canonical: "https://wiki.coderli.com/gesp/8/syllabus/gesp-8-exam-syllabus-complexity-analysis/"
 ---
 
 > **GESP C++ 八级考试大纲知识点梳理系列文章：**

@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-floating-point-precision
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-floating-point-precision/"
 ---
 
 为什么在 C++ 中写下最简单的条件判断 `if (0.1 + 0.2 == 0.3)`，程序运行的结果竟然是 `false`（假）？为什么十进制里短短一位的有限小数 `0.1`，放进计算机内存后却变成了一串永远写不完的二进制无限循环小数？在 GESP 三级认证客观题以及 CSP-J 初赛进制转换与复赛几何/实数计算中，**十进制小数的“乘 2 取整”二进制转换、IEEE 754 浮点数尾数截断机制以及 `eps (1e-8)` 误差容忍判等规范** 是出题频率极高的核心考点。本文将从二进制小数的位权本质出发，带你亲手推演 `0.1` 的无限循环诞生过程，并彻底掌握考场实数比较的黄金准则。

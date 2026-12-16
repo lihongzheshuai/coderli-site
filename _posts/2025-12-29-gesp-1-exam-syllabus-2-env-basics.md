@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 基础语句]
 categories: [GESP, 一级]
+canonical: "https://wiki.coderli.com/gesp/1/syllabus/gesp-1-exam-syllabus-2-env-basics/"
 ---
 
 GESP C++一级考试大纲的第`2`、`4`、`10`、`13`条考点主要涉及开发环境的使用、程序的基本结构以及一些最基础的概念。这些是编写任何 C++ 程序的前提。

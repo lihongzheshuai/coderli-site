@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 动态规划]
 categories: [GESP, 七级]
+canonical: "https://wiki.coderli.com/gesp/7/syllabus/gesp-7-exam-syllabus-complex-dp/"
 ---
 
 GESP C++七级考试大纲的第`2`条考点是整个七级的“重头戏”——复杂动态规划。相比于低级别的线性DP，七级要求掌握更复杂的模型（如区间DP）以及处理两个序列的问题（LCS），同时对空间复杂度优化提出了明确要求。

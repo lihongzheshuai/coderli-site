@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 五级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-5-knowledge-divide-conquer-merge-sort
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-5-knowledge-divide-conquer-merge-sort/"
 ---
 
 当题目给出的数据规模从 $n = 1000$ 跃升到 $n = 10^5$ 时，无论是冒泡排序、直接插入排序，还是用双重 `for` 循环暴力枚举统计“逆序对”，运算次数都会瞬间飙升至 $\frac{n(n-1)}{2} \approx 5 \times 10^9$ 次，在 1 秒时限面前毫无悬念地触发 **TLE（运行超时）**！而许多同学熟悉的快速排序虽然也很快，却不仅会在特定极端数据下退化成 $O(n^2)$，还会因为跨距交换彻底打乱相等元素的相对顺序，无法直接用来统计逆序对。究竟有没有一种算法，无论面对有序、逆序还是全相等的毒瘤数据，都能像精密钟表一样雷打不动地保持 **$O(n \log n)$**，既严格保持排序**稳定性**，又能在合并有序数组的过程中仅凭一行 **`cnt += mid - i + 1`** 顺手把几十亿个逆序对一次性秒杀？在 GESP 五级认证以及 CSP-J/S 初赛与复赛中，**分治法（Divide and Conquer）三步曲、归并排序（Merge Sort）的底层机制与复杂度严格证明，以及基于归并排序的 $O(n \log n)$ 逆序对计数模型**，是跨越初级暴力迈向高效算法的核心里程碑。本文将带你把这套经典分治组合拳彻底吃透。

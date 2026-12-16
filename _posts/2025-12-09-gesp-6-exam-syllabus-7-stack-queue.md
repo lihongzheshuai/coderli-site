@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 栈, 队列]
 categories: [GESP, 六级]
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-exam-syllabus-7-stack-queue/"
 ---
 
 GESP C++六级官方考试大纲中，第`7`条考点回归到了最基础也是最常用的两个线性数据结构：**栈 (Stack)** 和 **队列 (Queue)**。

@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 三级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-3-knowledge-twos-complement
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-twos-complement/"
 ---
 
 为什么 8 位有符号整数（`signed char`）的取值范围是 $-128 \sim 127$，而不是对称的 $-127 \sim 127$？为什么 32 位 `int` 的最大值是 $2147483647$，而最小值却能多出一个，达到 $-2147483648$？在 GESP 三级认证与 CSP-J 初赛（第一轮）客观题中，**原码、反码与补码的转换规则及底层表示范围**是每年必考的核心重点。很多同学在死记硬背“除符号位外按位取反再加 1”的口诀时，一旦遇到 `10000000` 或 `11111111` 这样的边界编码就彻底乱了阵脚。本文将从 CPU 加法器的硬件瓶颈与“时钟模运算”模型出发，带你彻底揭秘原码、反码与补码的演进逻辑，并掌握考场秒算补码的黄金技巧。

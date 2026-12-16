@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 六级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-6-knowledge-stack-queue-expressions
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-knowledge-stack-queue-expressions/"
 ---
 
 在 GESP 六级与 CSP-J/S 初赛考场上，有三大“几乎年年露面、看似送分却总有人阴沟翻船”的线性结构经典题型：**合法出栈序列判定**、**循环队列指针与容量计算**、**前/中/后缀表达式转换与求值**。很多同学碰到出栈序列题，只能拿草稿纸对 4 个选项逐一硬画入栈出栈过程，既耗时又容易漏看一步；碰到循环队列回绕（`rear < front`），直接套 `(rear - front) % M` 算出了负数，或忘记“牺牲 1 格判满”把容量多算了 1；碰到中缀转前缀、后缀，一遇到 `-`、`/` 同级运算或嵌套括号就乱了顺序，甚至写后缀求值代码时把先弹出的右操作数当成左操作数，把 `8 - 3` 算成了 `-5`。本文直接从**栈（LIFO）**与**队列（FIFO）**的底层操作约束切入，打通“3-1-2 禁令”秒判法则、循环队列取模公式、手算加括号转换大法，以及标准 C++11 栈求值代码实现。

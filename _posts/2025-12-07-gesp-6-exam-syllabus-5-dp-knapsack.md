@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 动态规划]
 categories: [GESP, 六级]
+canonical: "https://wiki.coderli.com/gesp/6/syllabus/gesp-6-exam-syllabus-5-dp-knapsack/"
 ---
 
 GESP C++六级官方考试大纲中，第`5`条考点标志着我们正式跨入了“算法设计”的深水区——动态规划。

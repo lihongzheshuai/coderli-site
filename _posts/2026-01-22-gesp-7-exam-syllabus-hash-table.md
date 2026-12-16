@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲, 哈希表]
 categories: [GESP, 七级]
+canonical: "https://wiki.coderli.com/gesp/7/syllabus/gesp-7-exam-syllabus-hash-table/"
 ---
 
 GESP C++七级考试大纲的第 4 条考点聚焦于**哈希表 (Hash Table)**。这是一种非常高效的数据结构，能够在理想情况下实现 $O(1)$ 的快速查找、插入和删除操作。在算法竞赛和实际开发中，哈希表是处理“查找”、“统计”和“判重”类问题的神兵利器。

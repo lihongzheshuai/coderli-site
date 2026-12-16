@@ -8,6 +8,7 @@ math: true
 mermaid: true
 tags: [GESP, C++, 考试大纲]
 categories: [GESP, 三级, 考点]
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-one-dimensional-array-declaration/"
 ---
 
 一维数组是GESP C++三级考试大纲中的要求，

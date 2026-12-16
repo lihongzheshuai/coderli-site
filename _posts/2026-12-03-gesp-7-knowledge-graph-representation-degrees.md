@@ -8,6 +8,7 @@ math: true
 categories: [GESP, 七级]
 tags: [GESP, CSP-J, C++, 考点精讲]
 slug: gesp-7-knowledge-graph-representation-degrees
+canonical: "https://wiki.coderli.com/gesp/7/syllabus/gesp-7-knowledge-graph-representation-degrees/"
 ---
 
 很多同学刚在树结构里站稳脚跟，一迈进图论（Graph Theory）的大门就立刻在两个看似最基础的关口上丢分：初赛笔试里，题目丢出一串顶点度数问“这样的简单无向图存不存在？”或者给出一张边线交错的网络问“至少要几笔才能画完？”，靠画草图硬试半天还是容易算漏；到了复赛机试，拿到一张 $V = 10^5$、$E = 2 \times 10^5$ 的稀疏图，顺手开出一个 `int g[100005][100005]` 的二维邻接矩阵，代码刚提交就被评测机秒判 MLE（直接试图申请近 `40 GB` 内存！）。其实，图论世界的底层秩序由三条朴素却极其锋利的基石撑起：**用“握手定理”锁死度数与边数的守恒关系、用“奇点计数 + 连通性”秒杀一笔画（欧拉路/欧拉回路）判定、用“点边规模刻度”精准抉择邻接矩阵与 `vector` 邻接表**。本文把这三大核心支柱从数学证明、内存图解到 C++11 实战代码彻底讲透。
