@@ -510,12 +510,19 @@ export default async function PostPage({ params }: PageProps) {
           label="广告推荐"
         />
 
-        {/* Article HTML Body split cleanly before the 2nd H2 so Slot 2 renders TRUE mid-article */}
+        {/* Article HTML Body split cleanly mid-article (before 2nd H2, or middle H3 on solution posts) */}
         {(() => {
           const html = post.contentHtml;
           const h2Matches = Array.from(html.matchAll(/<h2\b[^>]*>/gi));
+          const h3Matches = Array.from(html.matchAll(/<h3\b[^>]*>/gi));
+          let splitIdx: number | null = null;
           if (h2Matches.length >= 2 && html.length >= 1200 && typeof h2Matches[1].index === 'number') {
-            const splitIdx = h2Matches[1].index;
+            splitIdx = h2Matches[1].index;
+          } else if (h3Matches.length >= 3 && html.length >= 1200) {
+            const target = h3Matches[Math.floor(h3Matches.length / 2)];
+            if (typeof target?.index === 'number') splitIdx = target.index;
+          }
+          if (splitIdx !== null && splitIdx > 200) {
             const part1 = html.slice(0, splitIdx);
             const part2 = html.slice(splitIdx);
             return (
@@ -524,7 +531,7 @@ export default async function PostPage({ params }: PageProps) {
                   className="prose max-w-none"
                   dangerouslySetInnerHTML={{ __html: part1 }}
                 />
-                {/* Google Ad Slot 2: True mid-article in-article native unit (before 2nd H2) */}
+                {/* Google Ad Slot 2: True mid-article in-article native unit */}
                 <GoogleAd
                   slot="2477304429"
                   format="fluid"
@@ -545,7 +552,7 @@ export default async function PostPage({ params }: PageProps) {
                 className="prose max-w-none"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
-              {/* Fallback for short posts (< 2 H2 headings) */}
+              {/* Fallback for very short posts */}
               <GoogleAd
                 slot="2477304429"
                 format="fluid"
