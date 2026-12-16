@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 interface GoogleAdProps {
   slot: string;
-  format?: 'auto' | 'fluid' | 'rectangle';
+  format?: 'auto' | 'fluid' | 'rectangle' | 'autorelaxed';
   layout?: string;
   layoutKey?: string;
   responsive?: boolean;
@@ -66,9 +66,9 @@ export default function GoogleAd({
         data-ad-client="ca-pub-7615326632728696"
         data-ad-slot={slot}
         data-ad-format={format}
-        data-ad-layout={resolvedLayout}
-        data-ad-layout-key={layoutKey}
-        data-full-width-responsive={format === 'fluid' ? undefined : responsive ? 'true' : 'false'}
+        data-ad-layout={format === 'autorelaxed' ? undefined : resolvedLayout}
+        data-ad-layout-key={format === 'autorelaxed' ? undefined : layoutKey}
+        data-full-width-responsive={format === 'fluid' || format === 'autorelaxed' ? undefined : responsive ? 'true' : 'false'}
       />
     </div>
   );

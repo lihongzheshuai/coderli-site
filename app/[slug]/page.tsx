@@ -619,12 +619,12 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Google Ad Slot 3: Post footer recommendation banner (Preserved) */}
+        {/* Google Ad Slot 3: Post footer Multiplex recommendation grid */}
         <GoogleAd
-          slot="6416549436"
-          format="auto"
-          minHeight={100}
-          label="广告位 3 · 文末推荐横幅"
+          slot="9994356075"
+          format="autorelaxed"
+          instanceKey="footer-multiplex"
+          label="广告推荐"
         />
 
         {/* One-Click Share Banner (Title + Excerpt + URL) */}
