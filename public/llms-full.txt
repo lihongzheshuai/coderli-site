@@ -1,9 +1,12 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1098 | 最新更新：2026-12-16 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1101 | 最新更新：2026-12-17 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (597 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (600 篇)
 
+- [五级] [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P2367 语文成绩](https://www.coderli.com/gesp-5-luogu-p2367/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p2367.md), 2026-12-17): 多达 500 万名学生和 500 万次区间加分，暴力循环加分必超时！本文紧扣今日一维差分数组精讲，边读入边建单数组差分，O(1) 修改区间两端点并一遍前缀和还原求最低分，手推样例并附全注释 C++11 代码。
+- [五级] [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：一维差分数组——为什么只需要改两个端点就能给整段区间加分？](https://www.coderli.com/gesp-5-knowledge-1d-difference-array/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-1d-difference-array.md), 2026-12-17): 给数组做几十万次区间加减，暴力循环为何直接超时？本文用直观例子讲透一维差分与前缀和的互逆本质，掌握只改两端点 O(1) 区间修改与前缀和还原，附一图速查与全注释 C++11 模板。
+- [考级精选题解] [GESP写题总慢半拍？考场最救命的10个C++函数](https://www.coderli.com/gesp-2026-12-cpp-10-essential-functions-sheet/) ([MD](https://www.coderli.com/md/gesp-2026-12-cpp-10-essential-functions-sheet.md), 2026-12-17): 距2026年12月26日GESP第16次认证仅剩9天，精选3至6级最常用的10个C++11自带函数，拆解sort左闭右开、substr长度与unique先排序三大高频坑，附高清速查卡、实测代码及免费8题自测。
 - [考级精选题解] [考前10天！给GESP孩子做了6个免费算法可视化工具](https://www.coderli.com/gesp-free-algorithm-visualizer-tools/) ([MD](https://www.coderli.com/md/gesp-free-algorithm-visualizer-tools.md), 2026-12-16): 距离12月26日 CCF GESP 第16次认证还有10天！免费免登录的6大信奥算法可视化交互工具正式上线：进制原反补码、位运算、ASCII字符运算、六大排序与二分动画、复杂度防TLE、迷宫BFS与DFS最短路演示，按备考级别一键筛选。
 - [五级] [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P1496 火烧赤壁](https://www.coderli.com/gesp-5-luogu-p1496/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p1496.md), 2026-12-16): 赤壁江面起火船只坐标横跨负21亿到正21亿，直接开数组标记必爆内存且越界。本文紧扣今日区间合并与离散化精讲，按左端点排序线性扫描合并重叠区间，手推样例并附全注释 C++11 代码，O(n log n) 轻松通关。
 - [五级] [【GESP/CSP考点精讲】GESP五级/六级 / CSP-J 必背：坐标范围 10^9 怎么开数组？离散化与区间合并一次讲透](https://www.coderli.com/gesp-5-knowledge-discretization-interval-merge/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-discretization-interval-merge.md), 2026-12-16): 坐标跨度高达 [-10^9, 10^9] 却只有 10^5 个点，直接开数组为何会爆内存？本文讲透保序离散化（sort+unique+lower_bound）与排序扫描区间合并，附一图速查与全注释 C++11 模板。

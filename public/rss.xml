@@ -5,8 +5,56 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P2367 语文成绩</title>
+      <link>https://www.coderli.com/gesp-5-luogu-p2367/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-luogu-p2367/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>多达 500 万名学生和 500 万次区间加分，暴力循环加分必超时！本文紧扣今日一维差分数组精讲，边读入边建单数组差分，O(1) 修改区间两端点并一遍前缀和还原求最低分，手推样例并附全注释 C++11 代码。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>差分数组</category>
+      <category>前缀和</category>
+      <category>区间修改</category>
+      <category>GESP五级</category>
+      <category>CSP-J</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：一维差分数组——为什么只需要改两个端点就能给整段区间加分？</title>
+      <link>https://www.coderli.com/gesp-5-knowledge-1d-difference-array/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-5-knowledge-1d-difference-array/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>给数组做几十万次区间加减，暴力循环为何直接超时？本文用直观例子讲透一维差分与前缀和的互逆本质，掌握只改两端点 O(1) 区间修改与前缀和还原，附一图速查与全注释 C++11 模板。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>五级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>差分数组</category>
+      <category>前缀和</category>
+      <category>区间修改</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>GESP写题总慢半拍？考场最救命的10个C++函数</title>
+      <link>https://www.coderli.com/gesp-2026-12-cpp-10-essential-functions-sheet/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-cpp-10-essential-functions-sheet/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>距2026年12月26日GESP第16次认证仅剩9天，精选3至6级最常用的10个C++11自带函数，拆解sort左闭右开、substr长度与unique先排序三大高频坑，附高清速查卡、实测代码及免费8题自测。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>STL</category>
+      <category>常用函数</category>
+      <category>考前速查</category>
+      <category>互动自测</category>
+    </item>
     <item>
       <title>SQL 与数据库优化（五）：手把手看懂 EXPLAIN 执行计划——type、key、rows、Extra 四个核心列入门</title>
       <link>https://www.coderli.com/sql-opt-05-explain-execution-plan-guide/</link>
@@ -715,49 +763,6 @@
       <category>CSP-S</category>
       <category>C++</category>
       <category>考点精讲</category>
-    </item>
-    <item>
-      <title>MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP</title>
-      <link>https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/</link>
-      <guid isPermaLink="true">https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-      <description>《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。</description>
-      <category>AI 工程与大模型实战</category>
-      <category>AI工程</category>
-      <category>MCP 协议实战系列</category>
-      <category>AI</category>
-      <category>MCP</category>
-      <category>Streamable HTTP</category>
-      <category>JSON-RPC</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP八级 / CSP-J/S 初赛必背：排列组合四大经典模型——捆绑法、插空法、隔板法与圆排列秒杀公式</title>
-      <link>https://www.coderli.com/gesp-8-knowledge-combinatorics-models/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-combinatorics-models/</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-      <description>一到 GESP 八级认证与 CSP-J/S 初赛的数学计数题，很多同学明明背熟了排列数 A_n^m 和组合数 C_n^m 的公式，一上手却还是算得心虚：几个同学排队要求“必须站一起”或“绝不能挨着”怎么算才不重不漏？把完全相同的苹果分给小朋友，“每人至少 1 个”和“允许有人分到...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>八级</category>
-      <category>CSP-J</category>
-      <category>CSP-S</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>GESP 2级循环嵌套总写乱？用电影院选座3步秒懂</title>
-      <link>https://www.coderli.com/gesp-2-nested-loop-patterns-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2-nested-loop-patterns-guide/</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-      <description>面向GESP C++ 1-3级学生与家长，用生活比喻和带中文注释的C++11实测代码讲透循环嵌套与图形打印万能三步公式，附1640px高清一图通与永久免登录8题实战自测。</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>信奥成长指南</category>
-      <category>GESP二级</category>
-      <category>C++</category>
-      <category>循环嵌套</category>
-      <category>图形打印</category>
-      <category>互动自测</category>
     </item>
   </channel>
 </rss>
