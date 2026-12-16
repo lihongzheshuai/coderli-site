@@ -875,24 +875,18 @@ html.dark .prose mark {
 }
 
 .wb-ad-infeed {
-  background-color: var(--bg-subtle);
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
-  padding: 12px 16px;
+  background: transparent;
+  padding: 8px 0;
 }
 
 .wb-ad-sidebar {
-  border-radius: 10px;
-  background-color: var(--bg-surface-elevated);
-  box-shadow: 0 0 0 1px var(--border-hairline);
-  padding: 10px;
+  background: transparent;
+  padding: 4px 0;
 }
 
 .wb-ad-banner {
-  border-radius: 10px;
-  background-color: var(--bg-surface-elevated);
-  box-shadow: 0 0 0 1px var(--border-hairline);
-  padding: 12px 14px;
+  background: transparent;
+  padding: 2px 0;
 }
 
 /* ========================================================

@@ -502,27 +502,60 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         )}
 
-        {/* Google Ad Slot 1: Top in-article flow (Preserved) */}
+        {/* Google Ad Slot 1: Top in-article native unit */}
         <GoogleAd
           slot="1669039692"
           format="fluid"
-          minHeight={90}
-          label="广告位 1 · 文首流式"
+          layout="in-article"
+          label="广告推荐"
         />
 
-        {/* Article HTML Body (KaTeX + Shiki Ligatures Off) */}
-        <div
-          className="prose max-w-none"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-        />
-
-        {/* Google Ad Slot 2: In-content (Preserved) */}
-        <GoogleAd
-          slot="2477304429"
-          format="fluid"
-          minHeight={90}
-          label="广告位 2 · 文中穿插"
-        />
+        {/* Article HTML Body split cleanly before the 2nd H2 so Slot 2 renders TRUE mid-article */}
+        {(() => {
+          const html = post.contentHtml;
+          const h2Matches = Array.from(html.matchAll(/<h2\b[^>]*>/gi));
+          if (h2Matches.length >= 2 && html.length >= 1200 && typeof h2Matches[1].index === 'number') {
+            const splitIdx = h2Matches[1].index;
+            const part1 = html.slice(0, splitIdx);
+            const part2 = html.slice(splitIdx);
+            return (
+              <>
+                <div
+                  className="prose max-w-none"
+                  dangerouslySetInnerHTML={{ __html: part1 }}
+                />
+                {/* Google Ad Slot 2: True mid-article in-article native unit (before 2nd H2) */}
+                <GoogleAd
+                  slot="2477304429"
+                  format="fluid"
+                  layout="in-article"
+                  instanceKey="mid-article"
+                  label="广告推荐"
+                />
+                <div
+                  className="prose max-w-none"
+                  dangerouslySetInnerHTML={{ __html: part2 }}
+                />
+              </>
+            );
+          }
+          return (
+            <>
+              <div
+                className="prose max-w-none"
+                dangerouslySetInnerHTML={{ __html: html }}
+              />
+              {/* Fallback for short posts (< 2 H2 headings) */}
+              <GoogleAd
+                slot="2477304429"
+                format="fluid"
+                layout="in-article"
+                instanceKey="post-body-fallback"
+                label="广告推荐"
+              />
+            </>
+          );
+        })()}
 
         {/* OI-Game Banner */}
         <OiGamePromo variant="banner" />

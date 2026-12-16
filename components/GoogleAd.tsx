@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 interface GoogleAdProps {
   slot: string;
   format?: 'auto' | 'fluid' | 'rectangle';
+  layout?: string;
   layoutKey?: string;
   responsive?: boolean;
   minHeight?: number;
@@ -18,11 +19,11 @@ interface GoogleAdProps {
 export default function GoogleAd({
   slot,
   format = 'auto',
+  layout,
   layoutKey,
   responsive = true,
-  minHeight = 100,
   className = '',
-  label = '赞助推荐',
+  label = '广告推荐',
   variant = 'banner',
   instanceKey = 'default',
 }: GoogleAdProps) {
@@ -30,6 +31,7 @@ export default function GoogleAd({
   const adRef = useRef<HTMLModElement | null>(null);
   const pushedKeyRef = useRef<string | null>(null);
   const compositeKey = `${pathname}-${slot}-${instanceKey}`;
+  const resolvedLayout = layout ?? (format === 'fluid' && !layoutKey ? 'in-article' : undefined);
 
   useEffect(() => {
     if (pushedKeyRef.current === compositeKey) return;
@@ -49,40 +51,25 @@ export default function GoogleAd({
       ? 'wb-ad-shell wb-ad-infeed'
       : variant === 'sidebar'
       ? 'wb-ad-shell wb-ad-sidebar mt-3'
-      : 'wb-ad-shell wb-ad-banner my-4';
+      : 'wb-ad-shell wb-ad-banner my-6';
 
   return (
     <div
       className={`${variantCls} text-center overflow-hidden ${className}`}
       aria-label={label}
     >
-      <div className="flex items-center justify-between gap-2 mb-1.5 text-[10.5px] font-mono text-[var(--ink-faint)]">
-        <span className="inline-flex items-center gap-1.5">
-          <span
-            className="inline-block w-1.5 h-1.5 rounded-full"
-            style={{ backgroundColor: 'var(--brand)', opacity: 0.65 }}
-          />
-          <span className="uppercase tracking-[0.06em]">{label}</span>
-        </span>
-        <span className="px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-canvas)] text-[9.5px] uppercase tracking-[0.05em]"
-              style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}>
-          AD
-        </span>
-      </div>
-
-      <div style={{ minHeight: `${minHeight}px` }} className="w-full">
-        <ins
-          key={compositeKey}
-          ref={adRef}
-          className="adsbygoogle block w-full"
-          style={{ display: 'block', minHeight: `${minHeight}px` }}
-          data-ad-client="ca-pub-7615326632728696"
-          data-ad-slot={slot}
-          data-ad-format={format}
-          data-ad-layout-key={layoutKey}
-          data-full-width-responsive={responsive ? 'true' : 'false'}
-        />
-      </div>
+      <ins
+        key={compositeKey}
+        ref={adRef}
+        className="adsbygoogle block w-full"
+        style={{ display: 'block', textAlign: 'center' }}
+        data-ad-client="ca-pub-7615326632728696"
+        data-ad-slot={slot}
+        data-ad-format={format}
+        data-ad-layout={resolvedLayout}
+        data-ad-layout-key={layoutKey}
+        data-full-width-responsive={format === 'fluid' ? undefined : responsive ? 'true' : 'false'}
+      />
     </div>
   );
 }
