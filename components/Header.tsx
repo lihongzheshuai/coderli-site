@@ -267,6 +267,15 @@ export default function Header({ postCount }: HeaderProps) {
             <span>GESP Wiki</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
+          <a
+            href="https://wiki.coderli.com/tools/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] wb-nav-link font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+          >
+            <span>算法工具</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
 
           <span
             className="hidden md:block w-px h-[18px] mx-1"
@@ -564,6 +573,14 @@ export default function Header({ postCount }: HeaderProps) {
             >
               <Zap className="w-3.5 h-3.5" />
               <span>GESP Wiki ↗</span>
+            </a>
+            <a
+              href="https://wiki.coderli.com/tools/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[6px] text-xs font-medium text-[var(--ink-primary)] bg-[var(--bg-subtle)]"
+            >
+              <span>算法工具 ↗</span>
             </a>
           </div>
         </div>
