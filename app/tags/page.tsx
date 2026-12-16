@@ -70,10 +70,10 @@ export default function AllTagsPage() {
       </div>
 
       <GoogleAd
-        slot="6416549436"
-        format="auto"
-        minHeight={100}
-        label="广告位 · 标签页底部推荐"
+        slot="9994356075"
+        format="autorelaxed"
+        instanceKey="tags-bottom-multiplex"
+        label="广告推荐"
       />
     </div>
   );

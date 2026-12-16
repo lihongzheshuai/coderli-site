@@ -685,15 +685,48 @@ export default async function PostPage({ params }: PageProps) {
          ========================================================= */}
       <aside
         aria-label="本文目录与工具"
-        className="hidden lg:flex flex-col gap-4 px-4 py-5 border-l sticky top-[52px] h-[calc(100vh-52px)] overflow-y-auto"
+        className="hidden lg:flex flex-col gap-3.5 px-4 py-5 border-l sticky top-[52px] h-[calc(100vh-52px)] overflow-y-auto"
         style={{ borderColor: 'var(--border-hairline)' }}
       >
-        <TOC toc={post.toc} />
+        <div className="max-h-[30vh] overflow-y-auto pr-1 flex-shrink-0">
+          <TOC toc={post.toc} />
+        </div>
+
+        {/* Google Ad Slot 4: Desktop sticky right-rail ad positioned above the fold directly below TOC */}
+        <GoogleAd
+          slot="6734143049"
+          format="auto"
+          variant="sidebar"
+          instanceKey="post-sidebar-sticky"
+          label="广告推荐"
+        />
 
         <OiGamePromo
           variant="sidebar"
           contextLabel={post.topic === 'gesp' && post.subtopic ? `GESP ${post.subtopic}` : undefined}
         />
+
+        {/* Compact WeChat QR */}
+        <div
+          className="rounded-[8px] p-3 flex items-center gap-2.5"
+          style={{
+            backgroundColor: 'var(--bg-subtle)',
+            boxShadow: '0 0 0 1px var(--border-hairline)',
+          }}
+        >
+          <img
+            src="/images/wechat_qrcode.jpg"
+            alt="OneCoder 公众号二维码"
+            loading="lazy"
+            className="w-11 h-11 rounded-[5px] flex-shrink-0 object-cover"
+          />
+          <div className="min-w-0">
+            <div className="text-[12px] font-semibold text-[var(--ink-primary)]">学习公众号</div>
+            <div className="text-[11px] text-[var(--ink-muted)] leading-snug">
+              扫码订阅考纲精讲
+            </div>
+          </div>
+        </div>
 
         <div className="space-y-1.5">
           <ShareArticleButton
@@ -723,36 +756,6 @@ export default async function PostPage({ params }: PageProps) {
             <span>全站 AI 知识库目录</span>
           </a>
         </div>
-
-        {/* Compact WeChat QR */}
-        <div
-          className="rounded-[8px] p-3 flex items-center gap-2.5"
-          style={{
-            backgroundColor: 'var(--bg-subtle)',
-            boxShadow: '0 0 0 1px var(--border-hairline)',
-          }}
-        >
-          <img
-            src="/images/wechat_qrcode.jpg"
-            alt="OneCoder 公众号二维码"
-            loading="lazy"
-            className="w-11 h-11 rounded-[5px] flex-shrink-0 object-cover"
-          />
-          <div className="min-w-0">
-            <div className="text-[12px] font-semibold text-[var(--ink-primary)]">学习公众号</div>
-            <div className="text-[11px] text-[var(--ink-muted)] leading-snug">
-              扫码订阅考纲精讲
-            </div>
-          </div>
-        </div>
-
-        {/* Google Ad Slot 4: Sidebar sticky ad (Preserved) */}
-        <GoogleAd
-          slot="6734143049"
-          format="auto"
-          minHeight={220}
-          label="广告位 4 · 侧边栏吸顶"
-        />
       </aside>
     </div>
   );

@@ -1372,14 +1372,13 @@ export default function WorkbenchHome({
           </div>
         </div>
 
-        {/* Bottom Horizontal Banner AdSense Unit */}
+        {/* Bottom Multiplex Recommendation Grid */}
         <GoogleAd
-          slot="6416549436"
-          format="auto"
+          slot="9994356075"
+          format="autorelaxed"
           variant="banner"
-          minHeight={95}
-          instanceKey="home-bottom-banner"
-          label="赞助推荐 · 合作伙伴"
+          instanceKey="home-bottom-multiplex"
+          label="广告推荐"
         />
       </div>
     </div>
