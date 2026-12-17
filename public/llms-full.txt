@@ -1,9 +1,12 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1101 | 最新更新：2026-12-17 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1107 | 最新更新：2026-12-18 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (600 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (603 篇)
 
+- [六级] [【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3397 地毯](https://www.coderli.com/gesp-6-luogu-p3397/) ([MD](https://www.coderli.com/md/gesp-6-luogu-p3397.md), 2026-12-18): 在 1000×1000 网格上批量铺设 1000 张地毯，暴力遍历最坏达十亿次加法极易超时。本文紧扣今日二维差分精讲，用容斥四角标记 O(1) 登记地毯，再一遍二维前缀和原地还原，手推样例并附全注释 C++11 代码。
+- [六级] [【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：二维差分矩阵——用容斥原理搞懂为什么给子矩阵加 1 要改 4 个角？](https://www.coderli.com/gesp-6-knowledge-2d-difference-matrix/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-2d-difference-matrix.md), 2026-12-18): 给二维网格批量做几万次矩形区域加减，两层循环暴力修改为何直接超时？本文用容斥原理图解二维差分四角标记（+v/-v/-v/+v）与二维前缀和还原规则，讲清 N+2 防越界写法，附一图速查与全注释 C++11 模板。
+- [考级精选题解] [代码一报错就喊爸妈？教娃3分钟自主排错四步法](https://www.coderli.com/gesp-2026-12-self-debug-4steps-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-self-debug-4steps-guide.md), 2026-12-18): 距2026年12月26日GESP第16次认证仅剩8天，针对孩子代码一报错就慌、依赖大人的痛点，拆解看行号、代小样例、打印中间值与查边界四步自主排错法，附常见报错翻译、C++11实测代码及家长4句零代码陪练话术。
 - [五级] [【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P2367 语文成绩](https://www.coderli.com/gesp-5-luogu-p2367/) ([MD](https://www.coderli.com/md/gesp-5-luogu-p2367.md), 2026-12-17): 多达 500 万名学生和 500 万次区间加分，暴力循环加分必超时！本文紧扣今日一维差分数组精讲，边读入边建单数组差分，O(1) 修改区间两端点并一遍前缀和还原求最低分，手推样例并附全注释 C++11 代码。
 - [五级] [【GESP/CSP考点精讲】GESP五级 / CSP-J 必背：一维差分数组——为什么只需要改两个端点就能给整段区间加分？](https://www.coderli.com/gesp-5-knowledge-1d-difference-array/) ([MD](https://www.coderli.com/md/gesp-5-knowledge-1d-difference-array.md), 2026-12-17): 给数组做几十万次区间加减，暴力循环为何直接超时？本文用直观例子讲透一维差分与前缀和的互逆本质，掌握只改两端点 O(1) 区间修改与前缀和还原，附一图速查与全注释 C++11 模板。
 - [考级精选题解] [GESP写题总慢半拍？考场最救命的10个C++函数](https://www.coderli.com/gesp-2026-12-cpp-10-essential-functions-sheet/) ([MD](https://www.coderli.com/md/gesp-2026-12-cpp-10-essential-functions-sheet.md), 2026-12-17): 距2026年12月26日GESP第16次认证仅剩9天，精选3至6级最常用的10个C++11自带函数，拆解sort左闭右开、substr长度与unique先排序三大高频坑，附高清速查卡、实测代码及免费8题自测。
@@ -790,8 +793,10 @@
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 
-## Java 服务端架构演进与工程实战 (200 篇)
+## Java 服务端架构演进与工程实战 (202 篇)
 
+- [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（六）：为什么 @Transactional 声明式事务经常默默失效？8 大翻车现场逐一拆解](https://www.coderli.com/spring-boot-06-transactional-pitfalls/) ([MD](https://www.coderli.com/md/spring-boot-06-transactional-pitfalls.md), 2026-12-17): 从 AOP 代理、回滚规则与 ThreadLocal 线程绑定三道闸门切入，拆解 @Transactional 8 大静默失效翻车现场，附 Spring Boot 3.x 最新机制差异与最小复现修法。
+- [Java核心集合与并发基石系列] [Java 核心基石（三）：为什么多线程不能直接用 HashMap？ConcurrentHashMap 并发安全演进实战](https://www.coderli.com/java-core-03-concurrenthashmap-safety/) ([MD](https://www.coderli.com/md/java-core-03-concurrenthashmap-safety.md), 2026-12-17): JDK 8 修掉了 HashMap 扩容死循环，为何多线程用它仍会丢数据？本文讲清并发写覆盖与扩容丢值真相、ConcurrentHashMap 桶锁演进，以及 computeIfAbsent 原子操作与三大高频误用坑。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（五）：Spring AOP 从入门到踩坑——JDK 动态代理 vs CGLIB 与日志切面实战](https://www.coderli.com/spring-boot-05-aop-proxy-and-practice/) ([MD](https://www.coderli.com/md/spring-boot-05-aop-proxy-and-practice.md), 2026-12-16): 以接口耗时统计与操作审计日志切面为例，讲清 Spring AOP 代理外壳原理、JDK 动态代理与 CGLIB 核心差异及 Boot 3.x 默认策略，拆解类内 this 自调用绕过代理的经典坑与实战解法。
 - [Java核心集合与并发基石系列] [Java 核心基石（二）：HashMap 底层原理解密——数组、链表、红黑树与扩容机制通俗图解](https://www.coderli.com/java-core-02-hashmap-internals-resize/) ([MD](https://www.coderli.com/md/java-core-02-hashmap-internals-resize.md), 2026-12-16): 按 1000 条数据写了 new HashMap<>(1000)，为何插到第 769 条仍触发扩容？本文图解 HashMap 数组、链表与红黑树演进，讲透扰动函数、0.75 负载因子与容量估算。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（四）：一张流程图走通 Spring Bean 完整生命周期（实例化到销毁）](https://www.coderli.com/spring-boot-04-bean-lifecycle-explained/) ([MD](https://www.coderli.com/md/spring-boot-04-bean-lifecycle-explained.md), 2026-12-15): 用一张全景流程图按时间顺序串起 Spring Bean 从实例化、属性填充、Aware 回调、BeanPostProcessor 前后置增强（含 AOP 代理诞生点）到初始化与销毁的 7 大节点，讲清各扩展点实战选型与避坑。
@@ -993,8 +998,9 @@
 - [JDK] [Java文件读取 jar包内文件读取](https://www.coderli.com/jar-classloader/) ([MD](https://www.coderli.com/md/jar-classloader.md), 2012-05-29): 最近遇到一些Jar包内外配置文件读取的问题。索性自己测试总结一下，与大家分享。 主要是关于ClassLoader.getResource和Class.getResource方法路径区别的问题。
 - [Spring] [Java 利用ASM读取变量值(Field value)问题研究](https://www.coderli.com/asm-fieldvalue/) ([MD](https://www.coderli.com/md/asm-fieldvalue.md), 2012-05-29): 最近在学习Spring源码的过程中，遇到了spring-asm工程的重新打包的问题，于是突然就想研究一下asm这个开源字节码操作工具。秉承我的一贯风格，想到啥就立马学啥。 对于开源产品，我的一贯风格就是通过其官方提供的源码版本管理地址(svn/git等)，直接下载最新代码，构建J...
 
-## 数据库技术与 SQL 优化实战 (43 篇)
+## 数据库技术与 SQL 优化实战 (44 篇)
 
+- [SQL与数据库优化实战系列] [SQL 与数据库优化（六）：线上最高频的 8 大索引失效写法陷阱（附实测改写对照）](https://www.coderli.com/sql-opt-06-eight-index-invalidation-traps/) ([MD](https://www.coderli.com/md/sql-opt-06-eight-index-invalidation-traps.md), 2026-12-17): 明明建了索引，EXPLAIN 却满屏 type=ALL？本文把函数运算、隐式转换、左模糊 LIKE、OR、负向条件、字符集不一致等 8 大线上高频索引失效陷阱一次拆透，附改写对照与达梦 DM8 避坑。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（五）：手把手看懂 EXPLAIN 执行计划——type、key、rows、Extra 四个核心列入门](https://www.coderli.com/sql-opt-05-explain-execution-plan-guide/) ([MD](https://www.coderli.com/md/sql-opt-05-explain-execution-plan-guide.md), 2026-12-16): 面对 EXPLAIN 一大排陌生字段无从下手？本文拆解日常调优 90% 用得上的 type、key、rows、Extra 四个核心列，配真实慢 SQL 优化前后对照，并附达梦 DM8 树状执行计划读法与避坑。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（四）：索引下推（ICP）与范围查询截断——为什么 WHERE a = 1 AND b > 5 AND c = 2 用不到 c？](https://www.coderli.com/sql-opt-04-index-condition-pushdown-range/) ([MD](https://www.coderli.com/md/sql-opt-04-index-condition-pushdown-range.md), 2026-12-15): 联合索引 (a, b, c) 遇 WHERE a = 1 AND b > 5 AND c = 2，为何 c 用不到定位？本文讲透范围截断本质、等值前置改法与 MySQL 索引下推（ICP），并对照达梦 DM8 避坑要点。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（三）：联合索引与最左前缀法则——为什么 (a, b, c) 跳着查就会让索引失效？](https://www.coderli.com/sql-opt-03-composite-index-leftmost-prefix/) ([MD](https://www.coderli.com/md/sql-opt-03-composite-index-leftmost-prefix.md), 2026-12-14): 为什么建了联合索引 (a, b, c)，跳着查 b 或 c 就会失效？本文用电话簿排序类比讲透最左前缀法则，逐条验证 6 种 WHERE 组合的 EXPLAIN 表现与优化器重排细节，并对照达梦 DM8 的避坑要点。

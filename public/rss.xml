@@ -5,8 +5,100 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3397 地毯</title>
+      <link>https://www.coderli.com/gesp-6-luogu-p3397/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-luogu-p3397/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>在 1000×1000 网格上批量铺设 1000 张地毯，暴力遍历最坏达十亿次加法极易超时。本文紧扣今日二维差分精讲，用容斥四角标记 O(1) 登记地毯，再一遍二维前缀和原地还原，手推样例并附全注释 C++11 代码。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>二维差分</category>
+      <category>二维前缀和</category>
+      <category>容斥原理</category>
+      <category>GESP六级</category>
+      <category>CSP-J</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：二维差分矩阵——用容斥原理搞懂为什么给子矩阵加 1 要改 4 个角？</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-2d-difference-matrix/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-2d-difference-matrix/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>给二维网格批量做几万次矩形区域加减，两层循环暴力修改为何直接超时？本文用容斥原理图解二维差分四角标记（+v/-v/-v/+v）与二维前缀和还原规则，讲清 N+2 防越界写法，附一图速查与全注释 C++11 模板。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>C++</category>
+      <category>二维差分</category>
+      <category>前缀和</category>
+      <category>容斥原理</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>代码一报错就喊爸妈？教娃3分钟自主排错四步法</title>
+      <link>https://www.coderli.com/gesp-2026-12-self-debug-4steps-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-self-debug-4steps-guide/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>距2026年12月26日GESP第16次认证仅剩8天，针对孩子代码一报错就慌、依赖大人的痛点，拆解看行号、代小样例、打印中间值与查边界四步自主排错法，附常见报错翻译、C++11实测代码及家长4句零代码陪练话术。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>C++</category>
+      <category>Debug排错</category>
+      <category>家长陪练</category>
+      <category>考前冲刺</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>SQL 与数据库优化（六）：线上最高频的 8 大索引失效写法陷阱（附实测改写对照）</title>
+      <link>https://www.coderli.com/sql-opt-06-eight-index-invalidation-traps/</link>
+      <guid isPermaLink="true">https://www.coderli.com/sql-opt-06-eight-index-invalidation-traps/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>明明建了索引，EXPLAIN 却满屏 type=ALL？本文把函数运算、隐式转换、左模糊 LIKE、OR、负向条件、字符集不一致等 8 大线上高频索引失效陷阱一次拆透，附改写对照与达梦 DM8 避坑。</description>
+      <category>数据库技术</category>
+      <category>SQL与数据库优化实战系列</category>
+      <category>SQL</category>
+      <category>MySQL</category>
+      <category>数据库优化</category>
+      <category>索引失效</category>
+      <category>慢查询</category>
+      <category>达梦DM8</category>
+    </item>
+    <item>
+      <title>Spring Boot 由浅入深（六）：为什么 @Transactional 声明式事务经常默默失效？8 大翻车现场逐一拆解</title>
+      <link>https://www.coderli.com/spring-boot-06-transactional-pitfalls/</link>
+      <guid isPermaLink="true">https://www.coderli.com/spring-boot-06-transactional-pitfalls/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 AOP 代理、回滚规则与 ThreadLocal 线程绑定三道闸门切入，拆解 @Transactional 8 大静默失效翻车现场，附 Spring Boot 3.x 最新机制差异与最小复现修法。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Spring Boot由浅入深实战系列</category>
+      <category>Java</category>
+      <category>Spring</category>
+      <category>Spring Boot</category>
+      <category>事务</category>
+      <category>Transactional</category>
+    </item>
+    <item>
+      <title>Java 核心基石（三）：为什么多线程不能直接用 HashMap？ConcurrentHashMap 并发安全演进实战</title>
+      <link>https://www.coderli.com/java-core-03-concurrenthashmap-safety/</link>
+      <guid isPermaLink="true">https://www.coderli.com/java-core-03-concurrenthashmap-safety/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>JDK 8 修掉了 HashMap 扩容死循环，为何多线程用它仍会丢数据？本文讲清并发写覆盖与扩容丢值真相、ConcurrentHashMap 桶锁演进，以及 computeIfAbsent 原子操作与三大高频误用坑。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Java核心集合与并发基石系列</category>
+      <category>Java</category>
+      <category>ConcurrentHashMap</category>
+      <category>并发编程</category>
+      <category>集合框架</category>
+    </item>
     <item>
       <title>【GESP/CSP练习】GESP五级 / CSP-J 题解：luogu-P2367 语文成绩</title>
       <link>https://www.coderli.com/gesp-5-luogu-p2367/</link>
@@ -673,93 +765,6 @@
       <category>GESP C++ 编程考级</category>
       <category>GESP</category>
       <category>八级</category>
-      <category>CSP-S</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>MCP 协议实战（三）：Python SDK v2 上手实战——从零写出结构化 MCP Server</title>
-      <link>https://www.coderli.com/mcp-series-03-python-sdk-v2-server-hands-on/</link>
-      <guid isPermaLink="true">https://www.coderli.com/mcp-series-03-python-sdk-v2-server-hands-on/</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>《MCP 协议实战系列》第 3 篇：基于官方 MCP Python SDK v2（v2.3.0），大白话讲透 MCPServer 替代 FastMCP、进程级 lifespan 复用连接池、Pydantic 自动生成 outputSchema 双通道、Resource/Prompt 分工及 Tool</description>
-      <category>AI 工程与大模型实战</category>
-      <category>AI工程</category>
-      <category>MCP 协议实战系列</category>
-      <category>AI</category>
-      <category>MCP</category>
-      <category>Python</category>
-      <category>Agent</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：倍增（Binary Lifting）思想——从 O(log b) 快速幂到树上倍增求最近公共祖先（LCA）</title>
-      <link>https://www.coderli.com/gesp-8-knowledge-binary-lifting-fast-pow-lca/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-binary-lifting-fast-pow-lca/</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>在 GESP 七级/八级认证与 CSP-S 复赛中，每当题目数据范围飙到 10^18 级别的大指数运算，或者在高达 10^5 个节点的树上连续抛出 10^5 次“找两个节点的最近公共祖先（LCA）”询问时，一步步硬算的老办法都会瞬间超时（TLE）。能把这些 O(N) 蜗牛爬行一举...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>八级</category>
-      <category>CSP-S</category>
-      <category>C++</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>GESP 3-4级数组字符串总出错？用储物柜一次讲透</title>
-      <link>https://www.coderli.com/gesp-3-4-array-string-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-3-4-array-string-guide/</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>面向GESP C++ 3-4级学生与家长，用储物柜比喻和带中文注释的C++11实测代码讲清一维/二维数组下标从0、防越界、字符串与ASCII字符算术及考场3大隐形雷区，附1640px高清一图通与永久免登录8题实战自测。</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>信奥成长指南</category>
-      <category>GESP三级</category>
-      <category>GESP四级</category>
-      <category>C++</category>
-      <category>数组</category>
-      <category>字符串</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>JDK 21/25 现代并发（二）：虚拟线程 Pinning 排查、JDK 24 JEP 491 与 ScopedValue 改造</title>
-      <link>https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/</link>
-      <guid isPermaLink="true">https://www.coderli.com/java-concurrency-02-pinning-diagnosis-jep491-scopedvalue/</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>《JDK 21/25 现代并发系列》第 2 篇：用大白话讲透虚拟线程遇 synchronized 钉住（Pinning）的根因、JFR 线上排查命令、JDK 24 JEP 491 无钉住演进，以及禁用池化与 JDK 25 ScopedValue 替代 ThreadLocal 实战改造。</description>
-      <category>Java 架构演进与实战</category>
-      <category>Java技术研究</category>
-      <category>JDK 21/25 现代并发系列</category>
-      <category>Java</category>
-      <category>JDK24</category>
-      <category>JEP491</category>
-      <category>虚拟线程</category>
-      <category>ScopedValue</category>
-    </item>
-    <item>
-      <title>数学一般能学C++和信奥吗？1-8级门槛一图看懂</title>
-      <link>https://www.coderli.com/gesp-math-threshold-1-to-8-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-math-threshold-1-to-8-guide/</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>面向全体信奥家长，用大白话和带中文注释的C++11实测代码讲透CCF GESP 1-8级到底需要几年级校内数学基础、为什么1-4级不需要奥数、5-8级数学如何帮程序提速，附1640px高清一图通与永久免登录自测。</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>信奥成长指南</category>
-      <category>C++</category>
-      <category>家长规划</category>
-      <category>数学基础</category>
-      <category>少儿编程</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP八级 / CSP-J/S 必背：容斥原理、全错位排列（D_n）递推推导与杨辉三角求组合数</title>
-      <link>https://www.coderli.com/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-inclusion-exclusion-derangement-pascal/</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>在 GESP 八级认证与 CSP-J/S 初赛、复赛中，计数难题经常换着花样考三把“数学手术刀”：统计“满足条件 A、B 或 C 之一”的元素个数时，直接把三个集合加起来为什么总会多算，三集合公式最后又为什么要把三者交集加回来？把 n 封写好收件人的信全部装进错误的信封（全错位排...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>八级</category>
-      <category>CSP-J</category>
       <category>CSP-S</category>
       <category>C++</category>
       <category>考点精讲</category>
