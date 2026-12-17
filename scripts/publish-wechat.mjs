@@ -9,7 +9,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { execSync } from 'child_process';
+import { execSync, execFileSync } from 'child_process';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const matter = require('gray-matter');
@@ -357,7 +357,7 @@ function setCachedImageUrl(src, wxUrl) {
   fs.writeFileSync(IMAGE_CACHE_FILE, JSON.stringify(cache, null, 2));
 }
 
-async function resolveAndUploadImage(token, src) {
+async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false } = {}) {
   try {
     const cached = getCachedImageUrl(src);
     if (cached) {
@@ -415,18 +415,20 @@ async function resolveAndUploadImage(token, src) {
       body: formCdn
     });
 
-    try {
-      const formMat = new FormData();
-      formMat.append('media', new Blob([fileBuffer], { type: mime }), fileName);
-      const matRes = await requestWechatApi(`/cgi-bin/material/add_material?access_token=${token}&type=image`, {
-        method: 'POST',
-        body: formMat
-      });
-      if (matRes && matRes.media_id) {
-        console.log(`[WeChat] Registered to WeChat Material Library (MediaId: ${matRes.media_id})`);
+    if (!skipMaterialLibrary) {
+      try {
+        const formMat = new FormData();
+        formMat.append('media', new Blob([fileBuffer], { type: mime }), fileName);
+        const matRes = await requestWechatApi(`/cgi-bin/material/add_material?access_token=${token}&type=image`, {
+          method: 'POST',
+          body: formMat
+        });
+        if (matRes && matRes.media_id) {
+          console.log(`[WeChat] Registered to WeChat Material Library (MediaId: ${matRes.media_id})`);
+        }
+      } catch (e) {
+        console.warn(`[WeChat] Material library register warning:`, e.message);
       }
-    } catch (e) {
-      console.warn(`[WeChat] Material library register warning:`, e.message);
     }
 
     if (cdnRes && cdnRes.url) {
@@ -815,11 +817,13 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
   // Use <section> instead of <blockquote> to avoid WeChat Web Editor's 300-character blockquote limit
   html = html.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, '<section style="border-left: 3.5px solid #0d9488; background-color: #f0fdfa; padding: 10px 14px; margin: 14px 0; color: #0f766e; font-size: 14px; border-radius: 0 4px 4px 0; line-height: 1.7;">$1</section>');
 
-  // 6b. WeChat external-link policy: WeChat articles do not allow clicking external <a> links
-  // in body text; all actionable URLs must live in "阅读原文" (content_source_url).
-  // Clean out dead external <a> tags & duplicate parenthesized raw URLs so mobile readers
-  // are never misled by unclickable links.
-  html = html.replace(/<a\s+[^>]*href=["']https?:\/\/[^"']+["'][^>]*>([\s\S]*?)<\/a>/gi, (_, text) => {
+  // 6b. WeChat external-link policy: WeChat articles do NOT allow clicking external non-WeChat <a> links
+  // in body text (actionable external URLs live in "阅读原文" / content_source_url),
+  // whereas internal WeChat Official Account links (mp.weixin.qq.com) ARE natively clickable and MUST be preserved.
+  html = html.replace(/<a\s+[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, text) => {
+    if (/^https?:\/\/mp\.weixin\.qq\.com\//i.test(href)) {
+      return `<a href="${href}" style="color: #0d9488; font-weight: 600; text-decoration: underline;">${text}</a>`;
+    }
     const cleanText = text.replace(/^(?:点击直达|点击查看|点击进入|点击访问)\s*/u, '');
     return `<strong style="color: #0f766e;">${cleanText}</strong>`;
   });
@@ -853,25 +857,39 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
     </section>
   `;
 
-  // 9. Clean Footer Call-to-Action Card (explicit "阅读原文" guidance)
+  // 9. Clean Multi-Link Direct QR Cards + Footer Call-to-Action (solves the single-"阅读原文" bottleneck!)
+  const promoSpecs = collectPromoQrSpecs(rawContent, metadata);
+  const renderedQrCards = await renderAndUploadPromoQrCards(token, promoSpecs, { dryRun: Boolean(metadata.dryRun) });
+
   const hasCustomSource = Boolean(metadata.sourceUrl);
   const rawSourceTitle = (metadata.sourceLabel || '').trim();
   const sourceTitle = rawSourceTitle
     ? (/^[《「【]/.test(rawSourceTitle) ? rawSourceTitle : `「${rawSourceTitle}」`)
-    : (hasCustomSource ? '「本文专属免登录在线自测 / 互动页面」' : '「OneCoder 个人网站完整网页版」');
-  const footerBox = hasCustomSource
-    ? `<section style="margin-bottom: 18px; padding: 15px 16px; background-color: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; text-align: left;">
-        <p style="font-size: 14.5px; font-weight: bold; color: #1e3a8a; margin: 0 0 6px 0; line-height: 1.5;">🎯 温馨提示：如何进入${sourceTitle}？</p>
-        <p style="font-size: 13.5px; color: #334155; margin: 0 0 8px 0; line-height: 1.65;">由于微信公众号正文不支持直接点击外部链接，本文配套的<strong>永久直达链接</strong>已统一放置在文章最底部的<strong>「阅读原文」</strong>中。</p>
-        <p style="font-size: 14px; font-weight: bold; color: #2563eb; margin: 0; line-height: 1.6;">↙️ 请直接滑至本文最底部，点击左下角蓝字「阅读原文」，1 秒免登录直达！</p>
-      </section>`
-    : `<section style="margin-bottom: 18px; padding: 14px 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #0d9488; text-align: left;">
-        <p style="font-size: 14px; font-weight: bold; color: #0f766e; margin: 0 0 6px 0; line-height: 1.5;">📚 温馨提示：查看完整网页版与往期系统真题</p>
-        <p style="font-size: 13px; color: #475569; margin: 0 0 6px 0; line-height: 1.65;">由于微信公众号正文不支持外部链接直接跳转，本文网页版与全站 1000+ 篇信奥专题链接已统一放入<strong>「阅读原文」</strong>中。</p>
-        <p style="font-size: 13.5px; font-weight: bold; color: #0d9488; margin: 0; line-height: 1.5;">↙️ 请滑至文末点击左下角蓝字「阅读原文」，即可使用全局搜索（Ctrl+K）与一键复制代码！</p>
-      </section>`;
+    : (hasCustomSource ? '「本文主推在线互动页」' : '「本文完整网页版」');
 
-  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${footerBox}${metadata.qrcodeUrl ? `<p style="margin: 14px 0;"><img src="${metadata.qrcodeUrl}" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #94a3b8;">长按关注「OneCoder」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
+  let qrCardsHtml = '';
+  if (renderedQrCards.length > 0) {
+    const cardsMarkup = renderedQrCards.map((card) =>
+      `<p style="margin: 10px 0; text-align: center; line-height: 0;"><img src="${card.imgUrl}" alt="${card.title}" style="width: 100%; border-radius: 8px; display: block;" /></p>`
+    ).join('');
+    qrCardsHtml = `<section style="margin-bottom: 18px; padding: 14px 14px 10px 14px; background-color: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: left;">` +
+      `<p style="font-size: 14.5px; font-weight: bold; color: #1e293b; margin: 0 0 4px 0; line-height: 1.45;">📌 本文配套直达通道（长按识别对应二维码）</p>` +
+      `<p style="font-size: 12.5px; color: #64748b; margin: 0 0 10px 0; line-height: 1.55;">微信正文不支持直接点击外链，每张卡片已生成独立直达二维码，<strong>长按对应卡片</strong>即可直达；左下角<strong>「阅读原文」</strong>同步绑定${sourceTitle}。</p>` +
+      `${cardsMarkup}` +
+      `</section>`;
+  } else {
+    qrCardsHtml = hasCustomSource
+      ? `<section style="margin-bottom: 18px; padding: 15px 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #3b5b8c; text-align: left;">
+          <p style="font-size: 14.5px; font-weight: bold; color: #1e293b; margin: 0 0 6px 0; line-height: 1.5;">🎯 温馨提示：如何进入${sourceTitle}？</p>
+          <p style="font-size: 13.5px; color: #475569; margin: 0 0 6px 0; line-height: 1.65;">请滑至本文最底部，点击左下角蓝字<strong>「阅读原文」</strong>即可 1 秒免登录直达。</p>
+        </section>`
+      : `<section style="margin-bottom: 18px; padding: 14px 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #2b6e68; text-align: left;">
+          <p style="font-size: 14px; font-weight: bold; color: #1e293b; margin: 0 0 6px 0; line-height: 1.5;">📚 温馨提示：查看完整网页版与往期系统真题</p>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.65;">请滑至文末点击左下角蓝字<strong>「阅读原文」</strong>，支持电脑端全局搜索与一键复制代码。</p>
+        </section>`;
+  }
+
+  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${metadata.qrcodeUrl ? `<p style="margin: 14px 0 4px 0;"><img src="${metadata.qrcodeUrl}" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
 
   return `
     <section style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
@@ -880,6 +898,248 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
       ${footerCard}
     </section>
   `;
+}
+
+// ---------------------------------------------------------------------------
+// 3b. Multi-Link Direct QR Card Engine (OI / Wiki / Tools / Blog)
+// ---------------------------------------------------------------------------
+
+const QR_CARD_RENDERER = '/home/ubuntu/scripts/wechat_publisher/render_link_qr_card.py';
+
+function normalizePromoUrl(rawUrl) {
+  try {
+    const u = new URL(String(rawUrl || '').trim());
+    if (!['http:', 'https:'].includes(u.protocol)) return '';
+    u.hash = '';
+    const pathname = u.pathname === '/' ? '/' : u.pathname.replace(/\/+$/, '/');
+    return `${u.protocol}//${u.host.toLowerCase()}${pathname}${u.search}`;
+  } catch {
+    return '';
+  }
+}
+
+function isStaticAssetUrl(url) {
+  return /\.(png|jpe?g|webp|gif|svg|css|js|ico|pdf|zip|xml|txt)(\?|$)/i.test(url) || /\/images\//i.test(url);
+}
+
+function classifyPromoLink(url, hintLabel = '', metadata = {}) {
+  const cleanLabel = String(hintLabel || '').replace(/^[《「【\s]+|[》」】\s]+$/g, '').trim();
+  let host = '';
+  let pathname = '';
+  try {
+    const u = new URL(url);
+    host = u.host.toLowerCase();
+    pathname = u.pathname.toLowerCase();
+  } catch {}
+
+  if (host === 'oi.coderli.com') {
+    if (pathname.startsWith('/assess')) {
+      return {
+        url,
+        tag: '在线自测',
+        title: cleanLabel && cleanLabel.length <= 20 ? cleanLabel : 'GESP 考前 1 分钟免费摸底测',
+        desc: '免登录即测即出分 · 自动生成能力雷达诊断报告',
+        accent: 'slate_blue',
+        bucket: 'oi_assess',
+      };
+    }
+    if (pathname.startsWith('/gesp')) {
+      return {
+        url,
+        tag: '真题题库',
+        title: cleanLabel && cleanLabel.length <= 20 ? cleanLabel : 'GESP 1~8 级 108 套官方真题库',
+        desc: '2023–2026 历年单选与判断详解 · 免费在线刷题',
+        accent: 'slate_blue',
+        bucket: 'oi',
+      };
+    }
+    return {
+      url,
+      tag: 'OI-Game 闯关',
+      title: 'OI-Game 免费刷题闯关站',
+      desc: '108 套 GESP 真题 + 240 关考纲阶梯闯关与错题本',
+      accent: 'slate_blue',
+      bucket: 'oi',
+    };
+  }
+
+  if (host === 'wiki.coderli.com') {
+    if (pathname.startsWith('/tools')) {
+      return {
+        url,
+        tag: '免费可视化工具',
+        title: cleanLabel && cleanLabel.length <= 20 ? cleanLabel : '6 大信奥算法可视化实验室',
+        desc: '进制、位运算、ASCII、排序与 BFS 动画免登录演示',
+        accent: 'muted_teal',
+        bucket: 'wiki_tools',
+      };
+    }
+    return {
+      url,
+      tag: '信奥 Wiki',
+      title: cleanLabel && cleanLabel.length <= 20 ? cleanLabel : '信奥知识库 · 698 篇精讲题解',
+      desc: '按 GESP 1~8 级考纲归类 · 含 C++11 全中文注释代码',
+      accent: 'muted_teal',
+      bucket: 'wiki',
+    };
+  }
+
+  if (host === 'www.coderli.com' || host === 'coderli.com') {
+    const isThisPost = metadata.blogPermalink && normalizePromoUrl(metadata.blogPermalink) === normalizePromoUrl(url);
+    return {
+      url,
+      tag: isThisPost ? '网页完整版' : '技术博客',
+      title: isThisPost
+        ? '本文网页完整版（一键复制代码）'
+        : (cleanLabel && cleanLabel.length <= 20 ? cleanLabel : 'OneCoder 技术与信奥博客'),
+      desc: isThisPost
+        ? '支持电脑端大屏排版、全局搜索与完整 C++11 代码复制'
+        : '考前冲刺清单、真题速览与完整体系专栏',
+      accent: 'muted_indigo',
+      bucket: 'blog',
+    };
+  }
+
+  if (host === 'invest.coderli.com') {
+    return {
+      url,
+      tag: '免费数据工具',
+      title: cleanLabel && cleanLabel.length <= 20 ? cleanLabel : '投资实验 · A 股公开数据工具箱',
+      desc: '公募全量重仓、基金撞车检测与盘后游资机构榜',
+      accent: 'slate_blue',
+      bucket: 'invest',
+    };
+  }
+
+  return {
+    url,
+    tag: '直达通道',
+    title: cleanLabel || host || '点击直达配套页面',
+    desc: '微信内长按右侧二维码识别，直接打开对应网页',
+    accent: 'slate_blue',
+    bucket: host || 'other',
+  };
+}
+
+function collectPromoQrSpecs(markdownContent, metadata = {}) {
+  if (metadata.disableQrCards) return [];
+
+  const cards = [];
+  const seenUrl = new Set();
+  const seenBucket = new Set();
+
+  const addSpec = (rawSpec, { allowSameBucket = false } = {}) => {
+    if (!rawSpec || !rawSpec.url) return;
+    const norm = normalizePromoUrl(rawSpec.url);
+    if (!norm || isStaticAssetUrl(norm)) return;
+    // Skip internal mp.weixin.qq.com links (already natively clickable in WeChat prose!)
+    if (/^https?:\/\/mp\.weixin\.qq\.com\//i.test(norm)) return;
+    if (seenUrl.has(norm)) return;
+    const classified = classifyPromoLink(norm, rawSpec.title || rawSpec.label || '', metadata);
+    const spec = {
+      url: norm,
+      tag: rawSpec.tag || classified.tag,
+      title: rawSpec.title || classified.title,
+      desc: rawSpec.desc || classified.desc,
+      accent: rawSpec.accent || classified.accent,
+      bucket: rawSpec.bucket || classified.bucket,
+    };
+    if (!allowSameBucket && seenBucket.has(spec.bucket)) return;
+    seenUrl.add(norm);
+    seenBucket.add(spec.bucket);
+    cards.push(spec);
+  };
+
+  // 1. Explicit frontmatter promo_links (highest priority)
+  if (Array.isArray(metadata.promoLinks)) {
+    for (const item of metadata.promoLinks) {
+      if (typeof item === 'string') {
+        addSpec({ url: item }, { allowSameBucket: true });
+      } else if (item && item.url) {
+        addSpec(item, { allowSameBucket: true });
+      }
+    }
+  }
+
+  // 2. Primary source_url (from frontmatter, e.g. permanent /assess/<slug> or /tools/)
+  if (metadata.sourceUrl) {
+    addSpec({ url: metadata.sourceUrl, title: metadata.sourceLabel || '' });
+  }
+
+  // 3. Auto-extract any coderli.com URLs mentioned inside Markdown body before link stripping
+  const mdText = String(markdownContent || '');
+  const mdLinkRe = /\[([^\]]{1,60})\]\((https?:\/\/(?:oi|wiki|www|invest)\.coderli\.com[^\s)]*)\)/gi;
+  let m;
+  while ((m = mdLinkRe.exec(mdText)) !== null) {
+    addSpec({ url: m[2], label: m[1] });
+  }
+  const bareUrlRe = /https?:\/\/(?:oi|wiki|www|invest)\.coderli\.com[^\s)"'<>]*/gi;
+  while ((m = bareUrlRe.exec(mdText)) !== null) {
+    addSpec({ url: m[0] });
+  }
+
+  // 4. Smart ecosystem completion for GESP / CSP / NOIP / OI articles
+  const topicText = [
+    metadata.title || '',
+    metadata.slug || '',
+    ...(Array.isArray(metadata.tags) ? metadata.tags : []),
+    ...(Array.isArray(metadata.categories) ? metadata.categories : []),
+  ].join(' ');
+  const isOiArticle = /GESP|CSP|NOIP|信奥|算法|C\+\+|编程|oi\.coderli|wiki\.coderli/i.test(topicText) || seenBucket.has('oi') || seenBucket.has('oi_assess') || seenBucket.has('wiki') || seenBucket.has('wiki_tools');
+
+  if (isOiArticle) {
+    // Ensure OI-Game practice entry exists
+    if (!seenBucket.has('oi') && !seenBucket.has('oi_assess')) {
+      addSpec({ url: 'https://oi.coderli.com/' });
+    }
+    // Ensure Wiki interactive tools / knowledge base entry exists
+    if (!seenBucket.has('wiki_tools') && !seenBucket.has('wiki')) {
+      addSpec({ url: 'https://wiki.coderli.com/tools/' });
+    } else if (seenBucket.has('wiki') && !seenBucket.has('wiki_tools') && cards.length < 3) {
+      addSpec({ url: 'https://wiki.coderli.com/tools/' });
+    }
+    // Ensure this article's full web permalink exists (for desktop code copy & search)
+    if (!seenBucket.has('blog') && metadata.blogPermalink) {
+      addSpec({ url: metadata.blogPermalink });
+    }
+  }
+
+  return cards.slice(0, 4);
+}
+
+async function renderAndUploadPromoQrCards(token, specs, { dryRun = false } = {}) {
+  if (!Array.isArray(specs) || specs.length === 0) return [];
+  if (!fs.existsSync(QR_CARD_RENDERER)) {
+    console.warn(`[WeChat] QR card renderer not found: ${QR_CARD_RENDERER}`);
+    return [];
+  }
+
+  const results = [];
+  for (const spec of specs) {
+    try {
+      const cardPath = execFileSync('python3', [
+        QR_CARD_RENDERER,
+        '--url', spec.url,
+        '--tag', spec.tag,
+        '--title', spec.title,
+        '--desc', spec.desc,
+        '--accent', spec.accent || 'slate_blue',
+      ], { encoding: 'utf8', timeout: 15000 }).trim();
+
+      if (!cardPath || !fs.existsSync(cardPath)) continue;
+      if (dryRun) {
+        results.push({ ...spec, imgUrl: cardPath });
+      } else {
+        const cdnUrl = await resolveAndUploadImage(token, cardPath, { skipMaterialLibrary: true });
+        if (cdnUrl) {
+          results.push({ ...spec, imgUrl: cdnUrl });
+        }
+      }
+    } catch (e) {
+      console.warn(`[WeChat] Failed to render/upload QR card for ${spec.url}:`, e.message);
+    }
+  }
+  return results;
 }
 
 // ---------------------------------------------------------------------------
@@ -917,17 +1177,20 @@ async function main() {
   let targetFile = '';
   let cliWechatTitle = '';
   let forceNewspic = false;
+  let dryRun = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--wechat-title' && i + 1 < args.length) {
       cliWechatTitle = args[++i];
     } else if (args[i] === '--newspic') {
       forceNewspic = true;
+    } else if (args[i] === '--dry-run') {
+      dryRun = true;
     } else if (!targetFile) {
       targetFile = args[i];
     }
   }
   if (!targetFile) {
-    console.error('Usage: node scripts/publish-wechat.mjs <path-to-markdown> [--wechat-title <title>]');
+    console.error('Usage: node scripts/publish-wechat.mjs <path-to-markdown> [--wechat-title <title>] [--dry-run]');
     console.error('       node scripts/publish-wechat.mjs --newspic <manifest.json|newspic.md> [--wechat-title <title>]');
     process.exit(1);
   }
@@ -979,7 +1242,32 @@ async function main() {
 
   const filename = path.basename(filePath);
   const dateMatch = filename.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
-  const slug = dateMatch ? dateMatch[2] : filename.replace(/\.md$/, '');
+  const slug = data.slug || (dateMatch ? dateMatch[2] : filename.replace(/\.md$/, ''));
+
+  const blogPermalink = `${SITE_URL}/${slug}/`;
+  const postUrl = data.source_url || blogPermalink;
+
+  if (dryRun) {
+    const wechatHtml = await formatMarkdownForWechat(content, null, {
+      title: data.title || slug,
+      author: data.author || 'OneCoder',
+      categories: data.categories || [],
+      tags: data.tags || [],
+      slug,
+      qrcodeUrl: '/images/wechat_qrcode.jpg',
+      sourceUrl: data.source_url || '',
+      sourceLabel: data.source_label || '',
+      promoLinks: data.promo_links || [],
+      disableQrCards: Boolean(data.disable_qr_cards),
+      blogPermalink,
+      postUrl,
+      dryRun: true,
+    });
+    const outPreview = `/home/ubuntu/.hermes/cache/scratch/wechat_dryrun_${slug}.html`;
+    fs.writeFileSync(outPreview, wechatHtml, 'utf8');
+    console.log(`[DRY-RUN] Generated WeChat HTML (${wechatHtml.length} chars) -> ${outPreview}`);
+    return;
+  }
 
   const token = await getAccessToken();
 
@@ -1062,15 +1350,20 @@ async function main() {
 
   // 3. Format Markdown into WeChat Rich HTML
   console.log(`[WeChat] Converting Markdown & LaTeX to MathJax SVG Rich Text...`);
-  const postUrl = data.source_url || `${SITE_URL}/${slug}/`;
   const wechatHtml = await formatMarkdownForWechat(content, token, {
     title: data.title || slug,
     author: data.author || 'OneCoder',
     categories: data.categories || [],
+    tags: data.tags || [],
+    slug,
     qrcodeUrl,
     sourceUrl: data.source_url || '',
     sourceLabel: data.source_label || '',
+    promoLinks: data.promo_links || [],
+    disableQrCards: Boolean(data.disable_qr_cards),
+    blogPermalink,
     postUrl,
+    dryRun: false,
   });
 
   // 4. Create Draft via WeChat Official API
