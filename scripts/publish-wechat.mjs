@@ -1036,10 +1036,13 @@ function collectPromoQrSpecs(markdownContent, metadata = {}) {
     if (/^https?:\/\/mp\.weixin\.qq\.com\//i.test(norm)) return;
     if (seenUrl.has(norm)) return;
     const classified = classifyPromoLink(norm, rawSpec.title || rawSpec.label || '', metadata);
+    const cleanTitle = String(rawSpec.title || classified.title || '')
+      .replace(/^[《「【\s]+|[》」】\s]+$/g, '')
+      .trim() || classified.title;
     const spec = {
       url: norm,
       tag: rawSpec.tag || classified.tag,
-      title: rawSpec.title || classified.title,
+      title: cleanTitle,
       desc: rawSpec.desc || classified.desc,
       accent: rawSpec.accent || classified.accent,
       bucket: rawSpec.bucket || classified.bucket,
@@ -1064,6 +1067,11 @@ function collectPromoQrSpecs(markdownContent, metadata = {}) {
   // 2. Primary source_url (from frontmatter, e.g. permanent /assess/<slug> or /tools/)
   if (metadata.sourceUrl) {
     addSpec({ url: metadata.sourceUrl, title: metadata.sourceLabel || '' });
+  }
+
+  // 2b. Prioritize this article's own full web permalink over random other blog links in prose
+  if (metadata.blogPermalink && !seenBucket.has('blog')) {
+    addSpec({ url: metadata.blogPermalink });
   }
 
   // 3. Auto-extract any coderli.com URLs mentioned inside Markdown body before link stripping
