@@ -704,7 +704,9 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
         return l.replace(/ /g, '&nbsp;');
       }).join('<br/>');
 
-      const sampleBox = `<section style="margin: 8px 0 14px 0; padding: 8px 12px; background-color: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; text-align: left;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, 'Courier New', Courier, monospace; font-size: 13.5px; line-height: 1.55; color: #24292e; text-align: left; white-space: pre-wrap; word-break: break-all;">${cleanLines}</p></section>`;
+      // IMPORTANT: Never put single quotes (e.g. 'Courier New') inside style="..." —
+      // WeChat's server-side sanitizer wipes the entire style attribute to style="" whenever single quotes appear!
+      const sampleBox = `<section style="margin: 8px 0 14px 0; padding: 8px 12px; background-color: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; text-align: left; font-family: Consolas, Monaco, Menlo, monospace; font-size: 13px; line-height: 1.55; color: #24292e;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, Menlo, monospace; font-size: 13px; line-height: 1.55; color: #24292e; text-align: left; word-break: break-all;">${cleanLines}</p></section>`;
       html = html.replace(fullMatch, () => sampleBox);
       continue;
     }
@@ -773,13 +775,14 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
       }
 
       return mergedTokens
-        .map((tok) => `<span style="${tok.style}">${tok.text.replace(/ /g, '&nbsp;')}</span>`)
+        .map((tok) => `<span style="${tok.style} font-size: 12.5px; font-family: Consolas, Monaco, Menlo, monospace;">${tok.text.replace(/ /g, '&nbsp;')}</span>`)
         .join('');
     });
 
     const codeBody = highlightedLines.join('<br/>');
 
-    const macCodeCard = `<section style="margin: 14px 0 18px 0; border-radius: 6px; overflow: hidden; background-color: #24292e; border: 1px solid #1b1f23; box-shadow: 0 2px 6px rgba(0,0,0,0.12);"><section style="padding: 8px 14px; background-color: #1f2428; border-bottom: 1px solid #2f363d; text-align: left; line-height: 1.2;"><p style="margin: 0; padding: 0; line-height: 1.2; text-align: left;"><span style="color: #ff5f56; font-size: 12px; margin-right: 6px;">●</span><span style="color: #ffbd2e; font-size: 12px; margin-right: 6px;">●</span><span style="color: #27c93f; font-size: 12px; margin-right: 10px;">●</span><span style="color: #8b949e; font-size: 11px; font-family: Consolas, Monaco, monospace; text-transform: uppercase; font-weight: 600;">${lang}</span></p></section><section style="margin: 0; padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; background-color: #24292e; text-align: left;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, 'Courier New', Courier, monospace; font-size: 12.5px; line-height: 1.65; color: #e1e4e8; background: transparent; border: none; text-align: left; white-space: pre-wrap; word-break: break-all;">${codeBody}</p></section></section>`;
+    // IMPORTANT: Never use single quotes inside style="..." (WeChat strips the whole style attribute to style="").
+    const macCodeCard = `<section style="margin: 14px 0 18px 0; border-radius: 6px; overflow: hidden; background-color: #24292e; border: 1px solid #1b1f23; box-shadow: 0 2px 6px rgba(0,0,0,0.12);"><section style="padding: 8px 14px; background-color: #1f2428; border-bottom: 1px solid #2f363d; text-align: left; line-height: 1.2;"><p style="margin: 0; padding: 0; line-height: 1.2; text-align: left;"><span style="color: #ff5f56; font-size: 12px; margin-right: 6px;">●</span><span style="color: #ffbd2e; font-size: 12px; margin-right: 6px;">●</span><span style="color: #27c93f; font-size: 12px; margin-right: 10px;">●</span><span style="color: #8b949e; font-size: 11px; font-family: Consolas, Monaco, Menlo, monospace; text-transform: uppercase; font-weight: 600;">${lang}</span></p></section><section style="margin: 0; padding: 12px 14px; overflow-x: auto; background-color: #24292e; text-align: left; font-family: Consolas, Monaco, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: #e1e4e8;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: #e1e4e8; text-align: left; word-break: break-all;">${codeBody}</p></section></section>`;
 
     html = html.replace(fullMatch, () => macCodeCard);
   }
@@ -892,7 +895,7 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
   const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${metadata.qrcodeUrl ? `<p style="margin: 14px 0 4px 0;"><img src="${metadata.qrcodeUrl}" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
 
   return `
-    <section style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
+    <section style="font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
       ${headerCard}
       ${html}
       ${footerCard}
