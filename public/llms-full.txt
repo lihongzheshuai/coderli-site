@@ -1,9 +1,12 @@
 # OneCoder 全量文章索引目录 (llms-full.txt)
 
-> 站点：https://www.coderli.com | 总篇数：1107 | 最新更新：2026-12-18 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
+> 站点：https://www.coderli.com | 总篇数：1114 | 最新更新：2026-12-19 | 单篇纯 Markdown：https://www.coderli.com/md/<slug>.md
 
-## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (603 篇)
+## GESP C++ 编程考级（1～8级考纲精讲与真题题解） (606 篇)
 
+- [六级] [【GESP/CSP练习】GESP六级 / CSP-J/S 题解：luogu-P1776 宝物筛选](https://www.coderli.com/gesp-6-luogu-p1776/) ([MD](https://www.coderli.com/md/gesp-6-luogu-p1776.md), 2026-12-19): 采集车载重高达 40000、宝物总数达 10 万件，多重背包直接按单件拆分最坏需 40 亿次运算必然超时。本文紧扣今日二进制拆分精讲，结合完全背包退化剪枝，手推官方样例并附全注释 C++11 满分代码。
+- [六级] [【GESP/CSP考点精讲】GESP六级/七级 / CSP-J/S 必背：多重背包为什么会超时？二进制打包拆分成 0-1 背包的绝妙思想](https://www.coderli.com/gesp-6-knowledge-bounded-knapsack-binary-splitting/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-bounded-knapsack-binary-splitting.md), 2026-12-19): 多重背包拆成单件跑 0-1 背包为何瞬间超时？本文从生活凑数例子出发，手推“1、2、4、…、余数”二进制打包定理，将复杂度从 O(N·V·S) 压至 O(N·V·log S)，附速查图与全注释 C++11 模板。
+- [考级精选题解] [距GESP剩7天别盲刷！60分保底与90分跳级表](https://www.coderli.com/gesp-2026-12-last-week-plan-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-last-week-plan-guide.md), 2026-12-19): 距2026年12月26日CCF GESP第16次认证整整剩7天，12月22日9:30起打印准考证。本文按模考分拆分60分保底与90分跳级两条冲刺路线，附7天极简每日表、C++11分支统计实测代码与家长3件必做事。
 - [六级] [【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3397 地毯](https://www.coderli.com/gesp-6-luogu-p3397/) ([MD](https://www.coderli.com/md/gesp-6-luogu-p3397.md), 2026-12-18): 在 1000×1000 网格上批量铺设 1000 张地毯，暴力遍历最坏达十亿次加法极易超时。本文紧扣今日二维差分精讲，用容斥四角标记 O(1) 登记地毯，再一遍二维前缀和原地还原，手推样例并附全注释 C++11 代码。
 - [六级] [【GESP/CSP考点精讲】GESP六级 / CSP-J 必背：二维差分矩阵——用容斥原理搞懂为什么给子矩阵加 1 要改 4 个角？](https://www.coderli.com/gesp-6-knowledge-2d-difference-matrix/) ([MD](https://www.coderli.com/md/gesp-6-knowledge-2d-difference-matrix.md), 2026-12-18): 给二维网格批量做几万次矩形区域加减，两层循环暴力修改为何直接超时？本文用容斥原理图解二维差分四角标记（+v/-v/-v/+v）与二维前缀和还原规则，讲清 N+2 防越界写法，附一图速查与全注释 C++11 模板。
 - [考级精选题解] [代码一报错就喊爸妈？教娃3分钟自主排错四步法](https://www.coderli.com/gesp-2026-12-self-debug-4steps-guide/) ([MD](https://www.coderli.com/md/gesp-2026-12-self-debug-4steps-guide.md), 2026-12-18): 距2026年12月26日GESP第16次认证仅剩8天，针对孩子代码一报错就慌、依赖大人的痛点，拆解看行号、代小样例、打印中间值与查边界四步自主排错法，附常见报错翻译、C++11实测代码及家长4句零代码陪练话术。
@@ -784,8 +787,9 @@
 - [核心算法] [LeetCode[Algorithms] Add Two Numbers](https://www.coderli.com/leetcode-algorithms-add-two-numbers/) ([MD](https://www.coderli.com/md/leetcode-algorithms-add-two-numbers.md), 2015-09-06): You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain...
 - [核心算法] [数据结构 有序数组表示稀疏矩阵](https://www.coderli.com/datastructure-sparse-matrix/) ([MD](https://www.coderli.com/md/datastructure-sparse-matrix.md), 2013-03-17): 一般存储矩阵，自然想到二维数据。但是对于稀疏矩阵（0项很多），这无疑浪费的大量的空间。所以，这里考虑换一种表示方法。用一个三元组表示矩阵中的非零元素。 可以看到，相对于传统的使用二维数据的方式存储矩阵，该存储方式对于稀疏矩阵来说，无疑节省了大量空间。 但是对于矩阵的打印和转置来说...
 
-## AI 工程与大模型架构实战 (6 篇)
+## AI 工程与大模型架构实战 (7 篇)
 
+- [Agent 上下文工程系列] [Agent 上下文工程（三）：Structured Outputs 受限解码与 Tool Calling 生产容错](https://www.coderli.com/agent-context-03-structured-outputs-tool-reliability/) ([MD](https://www.coderli.com/md/agent-context-03-structured-outputs-tool-reliability.md), 2026-12-18): 《Agent 上下文工程系列》第 3 篇：拆解靠 Prompt 祈祷输出合法 JSON 必然翻车的根因，讲透受限解码（FSM/CFG）如何 100% 锁死 Schema，以及参数校验、幂等防重与幻觉兜底重试中间件实战。
 - [Agent 上下文工程系列] [Agent 上下文工程（二）：KV Prefix Cache 友好型 Prompt 布局与结构化压缩实战](https://www.coderli.com/agent-context-02-kv-prefix-cache-compaction/) ([MD](https://www.coderli.com/md/agent-context-02-kv-prefix-cache-compaction.md), 2026-12-16): 《Agent 上下文工程系列》第 2 篇：拆解静态前缀放前、动态状态放后的 KV Prefix Cache 降本提速法则，并用可运行代码讲透大体积工具输出裁剪与保留关键决策锚点的结构化压缩实战。
 - [Agent 上下文工程系列] [Agent 上下文工程（一）：为什么百万窗口也会“失忆”？Context Rot 与三层记忆模型](https://www.coderli.com/agent-context-01-context-rot-three-layer-memory/) ([MD](https://www.coderli.com/md/agent-context-01-context-rot-three-layer-memory.md), 2026-12-14): 《Agent 上下文工程系列》开篇：揭秘百万窗口依然“失忆”的真相——Context Rot（上下文腐烂），讲透从 Prompt 到上下文工程的升级，以及工作、情景、语义三层记忆的边界与实战代码。
 - [MCP 协议实战系列] [MCP 协议实战（四）：企业级 OAuth 2.1 鉴权、Nginx 无缓冲部署与安全避坑清单](https://www.coderli.com/mcp-series-04-oauth21-nginx-production-security/) ([MD](https://www.coderli.com/md/mcp-series-04-oauth21-nginx-production-security.md), 2026-12-11): 《MCP 协议实战系列》收官篇：大白话讲透 MCP Server 作为纯 OAuth 2.1 Resource Server 的 RFC 8707 aud 验签、为何严禁令牌透传、Nginx 无缓冲与按 Mcp-Name 限流，以及 6 条上线安全红线。
@@ -793,8 +797,10 @@
 - [MCP 协议实战系列] [MCP 协议实战（二）：传输层演进全解——从 stdio、HTTP+SSE 到无状态 Streamable HTTP](https://www.coderli.com/mcp-series-02-transport-stdio-to-stateless-streamable-http/) ([MD](https://www.coderli.com/md/mcp-series-02-transport-stdio-to-stateless-streamable-http.md), 2026-12-07): 《MCP 协议实战系列》第 2 篇：用大白话讲透本机 stdio 管道与 stdout 污染避坑、老 HTTP+SSE 与粘性 Session 在 K8s 下为何翻车，以及 2026-07-28 无状态 Streamable HTTP 的去握手、路由头、MRTR 与 KV Cache 确定性排序。
 - [MCP 协议实战系列] [MCP 协议实战（一）：为什么它是 AI 生态的 USB-C？三层架构与三大原语精讲](https://www.coderli.com/mcp-model-context-protocol-architecture-and-server-guide/) ([MD](https://www.coderli.com/md/mcp-model-context-protocol-architecture-and-server-guide.md), 2026-12-04): 《MCP 协议实战系列》第 1 篇：用通俗大白话讲透为什么需要 MCP、它和 Function Calling 的关系、三层角色分工、三大核心能力，以及一次完整的查询交互是如何闭环的。
 
-## Java 服务端架构演进与工程实战 (202 篇)
+## Java 服务端架构演进与工程实战 (204 篇)
 
+- [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（七）：事务传播行为实战——REQUIRED 与 REQUIRES_NEW 怎么避免主业务回滚带崩日志？](https://www.coderli.com/spring-boot-07-transaction-propagation-practice/) ([MD](https://www.coderli.com/md/spring-boot-07-transaction-propagation-practice.md), 2026-12-18): 围绕下单与审计日志留痕场景，大白话讲透 Spring Boot 中 REQUIRED、REQUIRES_NEW 与 NESTED 的连接与回滚边界，拆解意外回滚异常与连接池死锁隐患及避坑方案。
+- [Java核心集合与并发基石系列] [Java 核心基石（四）：ThreadLocal 到底怎么传递上下文？弱引用与线程池内存泄漏避坑指南](https://www.coderli.com/java-core-04-threadlocal-memory-leak/) ([MD](https://www.coderli.com/md/java-core-04-threadlocal-memory-leak.md), 2026-12-18): 用 ThreadLocal 透传登录用户和 TraceId，为何线程池下会串号又内存泄漏？本文讲清 ThreadLocalMap 弱引用链、remove() 铁律与 JDK 25 ScopedValue 现代解法。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（六）：为什么 @Transactional 声明式事务经常默默失效？8 大翻车现场逐一拆解](https://www.coderli.com/spring-boot-06-transactional-pitfalls/) ([MD](https://www.coderli.com/md/spring-boot-06-transactional-pitfalls.md), 2026-12-17): 从 AOP 代理、回滚规则与 ThreadLocal 线程绑定三道闸门切入，拆解 @Transactional 8 大静默失效翻车现场，附 Spring Boot 3.x 最新机制差异与最小复现修法。
 - [Java核心集合与并发基石系列] [Java 核心基石（三）：为什么多线程不能直接用 HashMap？ConcurrentHashMap 并发安全演进实战](https://www.coderli.com/java-core-03-concurrenthashmap-safety/) ([MD](https://www.coderli.com/md/java-core-03-concurrenthashmap-safety.md), 2026-12-17): JDK 8 修掉了 HashMap 扩容死循环，为何多线程用它仍会丢数据？本文讲清并发写覆盖与扩容丢值真相、ConcurrentHashMap 桶锁演进，以及 computeIfAbsent 原子操作与三大高频误用坑。
 - [Spring Boot由浅入深实战系列] [Spring Boot 由浅入深（五）：Spring AOP 从入门到踩坑——JDK 动态代理 vs CGLIB 与日志切面实战](https://www.coderli.com/spring-boot-05-aop-proxy-and-practice/) ([MD](https://www.coderli.com/md/spring-boot-05-aop-proxy-and-practice.md), 2026-12-16): 以接口耗时统计与操作审计日志切面为例，讲清 Spring AOP 代理外壳原理、JDK 动态代理与 CGLIB 核心差异及 Boot 3.x 默认策略，拆解类内 this 自调用绕过代理的经典坑与实战解法。
@@ -998,8 +1004,9 @@
 - [JDK] [Java文件读取 jar包内文件读取](https://www.coderli.com/jar-classloader/) ([MD](https://www.coderli.com/md/jar-classloader.md), 2012-05-29): 最近遇到一些Jar包内外配置文件读取的问题。索性自己测试总结一下，与大家分享。 主要是关于ClassLoader.getResource和Class.getResource方法路径区别的问题。
 - [Spring] [Java 利用ASM读取变量值(Field value)问题研究](https://www.coderli.com/asm-fieldvalue/) ([MD](https://www.coderli.com/md/asm-fieldvalue.md), 2012-05-29): 最近在学习Spring源码的过程中，遇到了spring-asm工程的重新打包的问题，于是突然就想研究一下asm这个开源字节码操作工具。秉承我的一贯风格，想到啥就立马学啥。 对于开源产品，我的一贯风格就是通过其官方提供的源码版本管理地址(svn/git等)，直接下载最新代码，构建J...
 
-## 数据库技术与 SQL 优化实战 (44 篇)
+## 数据库技术与 SQL 优化实战 (45 篇)
 
+- [SQL与数据库优化实战系列] [SQL 与数据库优化（七）：ORDER BY 为什么出现 Using filesort？利用联合索引彻底消除文件排序](https://www.coderli.com/sql-opt-07-order-by-eliminate-filesort/) ([MD](https://www.coderli.com/md/sql-opt-07-order-by-eliminate-filesort.md), 2026-12-18): 加了 ORDER BY 后 EXPLAIN 亮起 Using filesort？本文拆解 MySQL 8.0/8.4 内存与磁盘排序代价，演示联合索引与降序索引消除排序的实战写法，附达梦 DM8 对照。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（六）：线上最高频的 8 大索引失效写法陷阱（附实测改写对照）](https://www.coderli.com/sql-opt-06-eight-index-invalidation-traps/) ([MD](https://www.coderli.com/md/sql-opt-06-eight-index-invalidation-traps.md), 2026-12-17): 明明建了索引，EXPLAIN 却满屏 type=ALL？本文把函数运算、隐式转换、左模糊 LIKE、OR、负向条件、字符集不一致等 8 大线上高频索引失效陷阱一次拆透，附改写对照与达梦 DM8 避坑。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（五）：手把手看懂 EXPLAIN 执行计划——type、key、rows、Extra 四个核心列入门](https://www.coderli.com/sql-opt-05-explain-execution-plan-guide/) ([MD](https://www.coderli.com/md/sql-opt-05-explain-execution-plan-guide.md), 2026-12-16): 面对 EXPLAIN 一大排陌生字段无从下手？本文拆解日常调优 90% 用得上的 type、key、rows、Extra 四个核心列，配真实慢 SQL 优化前后对照，并附达梦 DM8 树状执行计划读法与避坑。
 - [SQL与数据库优化实战系列] [SQL 与数据库优化（四）：索引下推（ICP）与范围查询截断——为什么 WHERE a = 1 AND b > 5 AND c = 2 用不到 c？](https://www.coderli.com/sql-opt-04-index-condition-pushdown-range/) ([MD](https://www.coderli.com/md/sql-opt-04-index-condition-pushdown-range.md), 2026-12-15): 联合索引 (a, b, c) 遇 WHERE a = 1 AND b > 5 AND c = 2，为何 c 用不到定位？本文讲透范围截断本质、等值前置改法与 MySQL 索引下推（ICP），并对照达梦 DM8 避坑要点。

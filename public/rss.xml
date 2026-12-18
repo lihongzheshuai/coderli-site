@@ -5,8 +5,102 @@
     <link>https://www.coderli.com/</link>
     <description>始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S &amp; NOIP 信奥算法、Java 架构与 Python 工程实战。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.coderli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>【GESP/CSP练习】GESP六级 / CSP-J/S 题解：luogu-P1776 宝物筛选</title>
+      <link>https://www.coderli.com/gesp-6-luogu-p1776/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-luogu-p1776/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>采集车载重高达 40000、宝物总数达 10 万件，多重背包直接按单件拆分最坏需 40 亿次运算必然超时。本文紧扣今日二进制拆分精讲，结合完全背包退化剪枝，手推官方样例并附全注释 C++11 满分代码。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>洛谷</category>
+      <category>C++</category>
+      <category>动态规划</category>
+      <category>多重背包</category>
+      <category>二进制拆分</category>
+      <category>GESP六级</category>
+      <category>CSP-J</category>
+      <category>CSP-S</category>
+    </item>
+    <item>
+      <title>【GESP/CSP考点精讲】GESP六级/七级 / CSP-J/S 必背：多重背包为什么会超时？二进制打包拆分成 0-1 背包的绝妙思想</title>
+      <link>https://www.coderli.com/gesp-6-knowledge-bounded-knapsack-binary-splitting/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-6-knowledge-bounded-knapsack-binary-splitting/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>多重背包拆成单件跑 0-1 背包为何瞬间超时？本文从生活凑数例子出发，手推“1、2、4、…、余数”二进制打包定理，将复杂度从 O(N·V·S) 压至 O(N·V·log S)，附速查图与全注释 C++11 模板。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>六级</category>
+      <category>CSP-J</category>
+      <category>CSP-S</category>
+      <category>C++</category>
+      <category>动态规划</category>
+      <category>多重背包</category>
+      <category>二进制拆分</category>
+      <category>考点精讲</category>
+    </item>
+    <item>
+      <title>距GESP剩7天别盲刷！60分保底与90分跳级表</title>
+      <link>https://www.coderli.com/gesp-2026-12-last-week-plan-guide/</link>
+      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-last-week-plan-guide/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>距2026年12月26日CCF GESP第16次认证整整剩7天，12月22日9:30起打印准考证。本文按模考分拆分60分保底与90分跳级两条冲刺路线，附7天极简每日表、C++11分支统计实测代码与家长3件必做事。</description>
+      <category>GESP C++ 编程考级</category>
+      <category>GESP</category>
+      <category>信奥成长指南</category>
+      <category>考前冲刺</category>
+      <category>C++</category>
+      <category>家长必看</category>
+      <category>复习计划</category>
+      <category>互动自测</category>
+    </item>
+    <item>
+      <title>SQL 与数据库优化（七）：ORDER BY 为什么出现 Using filesort？利用联合索引彻底消除文件排序</title>
+      <link>https://www.coderli.com/sql-opt-07-order-by-eliminate-filesort/</link>
+      <guid isPermaLink="true">https://www.coderli.com/sql-opt-07-order-by-eliminate-filesort/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>加了 ORDER BY 后 EXPLAIN 亮起 Using filesort？本文拆解 MySQL 8.0/8.4 内存与磁盘排序代价，演示联合索引与降序索引消除排序的实战写法，附达梦 DM8 对照。</description>
+      <category>数据库技术</category>
+      <category>SQL与数据库优化实战系列</category>
+      <category>SQL</category>
+      <category>MySQL</category>
+      <category>数据库优化</category>
+      <category>ORDER BY</category>
+      <category>filesort</category>
+      <category>达梦DM8</category>
+    </item>
+    <item>
+      <title>Spring Boot 由浅入深（七）：事务传播行为实战——REQUIRED 与 REQUIRES_NEW 怎么避免主业务回滚带崩日志？</title>
+      <link>https://www.coderli.com/spring-boot-07-transaction-propagation-practice/</link>
+      <guid isPermaLink="true">https://www.coderli.com/spring-boot-07-transaction-propagation-practice/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>围绕下单与审计日志留痕场景，大白话讲透 Spring Boot 中 REQUIRED、REQUIRES_NEW 与 NESTED 的连接与回滚边界，拆解意外回滚异常与连接池死锁隐患及避坑方案。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Spring Boot由浅入深实战系列</category>
+      <category>Java</category>
+      <category>Spring</category>
+      <category>Spring Boot</category>
+      <category>事务传播</category>
+      <category>数据库</category>
+    </item>
+    <item>
+      <title>Java 核心基石（四）：ThreadLocal 到底怎么传递上下文？弱引用与线程池内存泄漏避坑指南</title>
+      <link>https://www.coderli.com/java-core-04-threadlocal-memory-leak/</link>
+      <guid isPermaLink="true">https://www.coderli.com/java-core-04-threadlocal-memory-leak/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>用 ThreadLocal 透传登录用户和 TraceId，为何线程池下会串号又内存泄漏？本文讲清 ThreadLocalMap 弱引用链、remove() 铁律与 JDK 25 ScopedValue 现代解法。</description>
+      <category>Java 架构演进与实战</category>
+      <category>Java技术研究</category>
+      <category>Java核心集合与并发基石系列</category>
+      <category>Java</category>
+      <category>ThreadLocal</category>
+      <category>内存泄漏</category>
+      <category>并发编程</category>
+    </item>
     <item>
       <title>【GESP/CSP练习】GESP六级 / CSP-J 题解：luogu-P3397 地毯</title>
       <link>https://www.coderli.com/gesp-6-luogu-p3397/</link>
@@ -54,6 +148,20 @@
       <category>家长陪练</category>
       <category>考前冲刺</category>
       <category>互动自测</category>
+    </item>
+    <item>
+      <title>Agent 上下文工程（三）：Structured Outputs 受限解码与 Tool Calling 生产容错</title>
+      <link>https://www.coderli.com/agent-context-03-structured-outputs-tool-reliability/</link>
+      <guid isPermaLink="true">https://www.coderli.com/agent-context-03-structured-outputs-tool-reliability/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>《Agent 上下文工程系列》第 3 篇：拆解靠 Prompt 祈祷输出合法 JSON 必然翻车的根因，讲透受限解码（FSM/CFG）如何 100% 锁死 Schema，以及参数校验、幂等防重与幻觉兜底重试中间件实战。</description>
+      <category>AI 工程与大模型实战</category>
+      <category>AI工程</category>
+      <category>Agent 上下文工程系列</category>
+      <category>AI</category>
+      <category>LLM</category>
+      <category>Structured Outputs</category>
+      <category>Function Calling</category>
     </item>
     <item>
       <title>SQL 与数据库优化（六）：线上最高频的 8 大索引失效写法陷阱（附实测改写对照）</title>
@@ -663,111 +771,6 @@
       <category>考前急救</category>
       <category>少儿编程</category>
       <category>互动自测</category>
-    </item>
-    <item>
-      <title>MCP 协议实战（四）：企业级 OAuth 2.1 鉴权、Nginx 无缓冲部署与安全避坑清单</title>
-      <link>https://www.coderli.com/mcp-series-04-oauth21-nginx-production-security/</link>
-      <guid isPermaLink="true">https://www.coderli.com/mcp-series-04-oauth21-nginx-production-security/</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>《MCP 协议实战系列》收官篇：大白话讲透 MCP Server 作为纯 OAuth 2.1 Resource Server 的 RFC 8707 aud 验签、为何严禁令牌透传、Nginx 无缓冲与按 Mcp-Name 限流，以及 6 条上线安全红线。</description>
-      <category>AI 工程与大模型实战</category>
-      <category>AI工程</category>
-      <category>MCP 协议实战系列</category>
-      <category>AI</category>
-      <category>MCP</category>
-      <category>OAuth2.1</category>
-      <category>安全合规</category>
-      <category>Nginx</category>
-    </item>
-    <item>
-      <title>【GESP/CSP练习】GESP四级 / CSP-J 题解：luogu-P3156 【深基15.例1】询问学号</title>
-      <link>https://www.coderli.com/gesp-4-luogu-p3156/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-luogu-p3156/</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>教室里陆陆续续走进多达 200 万名同学，老师记下每个人的学号后，紧接着要连续抽查多达 10 万次“第 i 个进教室的是谁”——洛谷 P3156《【深基15.例1】询问学号》表面上看起来只是一道朴素的“先存入、再查询”基础题，却是检验初学者有没有真正跨过“大数组内存安全与 STL...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>洛谷</category>
-      <category>C++</category>
-      <category>STL</category>
-      <category>vector</category>
-      <category>动态数组</category>
-      <category>模拟</category>
-      <category>GESP四级</category>
-      <category>CSP-J</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP四级/五级 / CSP-J 必背：STL vector 动态数组——为什么 push_back 均摊是 O(1)？</title>
-      <link>https://www.coderli.com/gesp-4-knowledge-stl-vector-dynamic-array/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-4-knowledge-stl-vector-dynamic-array/</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>学完一维数组和二维数组之后，很多同学在刷 GESP 四级、五级或 CSP-J 题目时都会撞上一堵墙：题目告诉你全校有 10^5 个班、总共只有 10^5 条入班记录，但每个班具体有多少人事前不知道！如果硬开普通二维数组 int a[100005][100005]，光内存就要吃掉约...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>四级</category>
-      <category>CSP-J</category>
-      <category>C++</category>
-      <category>STL</category>
-      <category>考点精讲</category>
-    </item>
-    <item>
-      <title>样例全过却拿0分？GESP编程题6大隐形杀手排雷</title>
-      <link>https://www.coderli.com/gesp-2026-12-wa-re-killers-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-2026-12-wa-re-killers-guide/</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>面向 2026 年 12 月 26 日 CCF GESP 1–6 级考生与家长，用通俗例子和带中文注释的 C++11 实测代码拆解“本地样例全过、提交评测 0 分”的 6 大隐形扣分杀手与提交前 2 分钟四步自查法，附 1640px 高清一图通与永久免登录 8 题自测。</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>信奥成长指南</category>
-      <category>C++</category>
-      <category>考前急救</category>
-      <category>编程题避坑</category>
-      <category>少儿编程</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>家长不懂代码怎么陪考GESP？每天15分钟复习法</title>
-      <link>https://www.coderli.com/parent-zero-code-gesp-prep-guide/</link>
-      <guid isPermaLink="true">https://www.coderli.com/parent-zero-code-gesp-prep-guide/</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>面向不懂代码的信奥陪考家长，用大白话和带中文注释的C++11实测代码讲透每天15分钟「5-5-5」GESP高效复习法、费曼小老师复盘、零成本免费工具清单与3大避坑误区，附1640px高清一图通与永久免登录自测。</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>信奥成长指南</category>
-      <category>C++</category>
-      <category>家长陪考</category>
-      <category>复习方法</category>
-      <category>少儿编程</category>
-      <category>互动自测</category>
-    </item>
-    <item>
-      <title>JDK 21/25 现代并发（三）：CompletableFuture 共用池死锁根因与线程池三层隔离设计</title>
-      <link>https://www.coderli.com/java-concurrency-03-completablefuture-isolation-structured/</link>
-      <guid isPermaLink="true">https://www.coderli.com/java-concurrency-03-completablefuture-isolation-structured/</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>《JDK 21/25 现代并发系列》收官篇：用大白话讲透 CompletableFuture 默认共用池陷阱与父子任务同池死锁根因、Tomcat/业务 IO/CPU 计算三层隔离法则、orTimeout 超时熔断暗坑，以及 JDK 25 结构化并发 StructuredTaskScope 实战预览。</description>
-      <category>Java 架构演进与实战</category>
-      <category>Java技术研究</category>
-      <category>JDK 21/25 现代并发系列</category>
-      <category>Java</category>
-      <category>CompletableFuture</category>
-      <category>线程池</category>
-      <category>高并发</category>
-      <category>Spring Boot</category>
-    </item>
-    <item>
-      <title>【GESP/CSP考点精讲】GESP七级/八级 / CSP-S 必背：哈希表冲突处理、前缀和/差分与区间数据结构（树状数组/线段树）全景导引</title>
-      <link>https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</link>
-      <guid isPermaLink="true">https://www.coderli.com/gesp-8-knowledge-hashing-prefix-sum-fenwick-segment-tree/</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>在 GESP 七级/八级认证与 CSP-S 初复赛中，几乎每一套卷子都会围绕“快速查数”与“快速维护区间”两类核心场景设卡：遇到动辄 10^12 范围的学号判重，普通桶数组瞬间爆内存（MLE），暴力遍历瞬间超时（TLE）；遇到 10^5 次区间求和或区间加减，单靠 for 循环硬...</description>
-      <category>GESP C++ 编程考级</category>
-      <category>GESP</category>
-      <category>八级</category>
-      <category>CSP-S</category>
-      <category>C++</category>
-      <category>考点精讲</category>
     </item>
   </channel>
 </rss>
