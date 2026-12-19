@@ -357,6 +357,26 @@ function setCachedImageUrl(src, wxUrl) {
   fs.writeFileSync(IMAGE_CACHE_FILE, JSON.stringify(cache, null, 2));
 }
 
+function getLocalImageDimensions(src) {
+  try {
+    let localFilePath = src;
+    if (src.startsWith('/') && !src.startsWith('/home') && !src.startsWith('/tmp')) {
+      localFilePath = path.join(SITE_DIR, 'public', src.replace(/^\//, ''));
+    } else if (!path.isAbsolute(localFilePath)) {
+      localFilePath = path.join(SITE_DIR, 'public', src.replace(/^\.?\/?/, ''));
+    }
+    if (!fs.existsSync(localFilePath)) return null;
+    const out = execFileSync(
+      'python3',
+      ['-c', 'import sys; from PIL import Image; im=Image.open(sys.argv[1]); print(im.size[0], im.size[1])', localFilePath],
+      { encoding: 'utf8', timeout: 5000 }
+    ).trim();
+    const [w, h] = out.split(/\s+/).map(Number);
+    if (w > 0 && h > 0) return { w, h, ratio: (h / w).toFixed(6) };
+  } catch {}
+  return null;
+}
+
 async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false } = {}) {
   try {
     const cached = getCachedImageUrl(src);
@@ -788,26 +808,32 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
   }
 
   // 5. Transform Images: upload both local & remote images to WeChat CDN & Material Library
-  const imgRegex = /<img\s+([^>]*?)src=["']([^"']+)["']([^>]*?)>/g;
-  const imgMatches = Array.from(html.matchAll(imgRegex));
+  // Match standalone <p><img ...></p> first so we never create illegal nested <p><p><img></p></p>
+  const pImgRegex = /<p>\s*<img\s+([^>]*?)src=["']([^"']+)["']([^>]*?)>\s*<\/p>|<img\s+([^>]*?)src=["']([^"']+)["']([^>]*?)>/g;
+  const imgMatches = Array.from(html.matchAll(pImgRegex));
 
   for (const match of imgMatches) {
     const fullImg = match[0];
-    let src = match[2];
+    const src = match[2] || match[5];
 
-    if (src.includes('mmbiz.qpic.cn')) {
+    if (!src || src.includes('mmbiz.qpic.cn')) {
       continue;
     }
+
+    const dims = getLocalImageDimensions(src);
+    const dimAttrs = dims ? ` data-w="${dims.w}" data-ratio="${dims.ratio}"` : '';
 
     if (token) {
       const wxUrl = await resolveAndUploadImage(token, src);
       if (wxUrl) {
-        html = html.replace(fullImg, `<p style="text-align: center; margin: 16px 0;"><img src="${wxUrl}" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: inline-block;" /></p>`);
+        const imgTag = `<section style="text-align: center; margin: 16px 0;"><img src="${wxUrl}"${dimAttrs} style="width: 100%; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: block;" /></section>`;
+        html = html.replace(fullImg, () => imgTag);
         continue;
       }
     }
 
-    html = html.replace(fullImg, `<p style="text-align: center; margin: 16px 0;"><img src="${src}" style="max-width: 100%; border-radius: 6px;" /></p>`);
+    const fallbackTag = `<section style="text-align: center; margin: 16px 0;"><img src="${src}"${dimAttrs} style="width: 100%; max-width: 100%; height: auto; border-radius: 6px; display: block;" /></section>`;
+    html = html.replace(fullImg, () => fallbackTag);
   }
 
   // 6. Typography Styling optimized for Mobile WeChat
@@ -873,7 +899,7 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
   let qrCardsHtml = '';
   if (renderedQrCards.length > 0) {
     const cardsMarkup = renderedQrCards.map((card) =>
-      `<p style="margin: 10px 0; text-align: center; line-height: 0;"><img src="${card.imgUrl}" alt="${card.title}" style="width: 100%; border-radius: 8px; display: block;" /></p>`
+      `<section style="margin: 10px 0; text-align: center; line-height: 0;"><img src="${card.imgUrl}" alt="${card.title}" data-w="900" data-ratio="0.244444" style="width: 100%; max-width: 100%; height: auto; border-radius: 8px; display: block;" /></section>`
     ).join('');
     qrCardsHtml = `<section style="margin-bottom: 18px; padding: 14px 14px 10px 14px; background-color: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: left;">` +
       `<p style="font-size: 14.5px; font-weight: bold; color: #1e293b; margin: 0 0 4px 0; line-height: 1.45;">📌 本文配套直达通道（长按识别对应二维码）</p>` +
@@ -892,7 +918,7 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
         </section>`;
   }
 
-  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${metadata.qrcodeUrl ? `<p style="margin: 14px 0 4px 0;"><img src="${metadata.qrcodeUrl}" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
+  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${metadata.qrcodeUrl ? `<p style="margin: 14px 0 4px 0;"><img src="${metadata.qrcodeUrl}" data-w="258" data-ratio="1.000000" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
 
   return `
     <section style="font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
