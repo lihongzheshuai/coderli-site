@@ -1,0 +1,65 @@
+{
+  "title": "OneCoder 小绿书互动题库 · 答案与源码解析合集",
+  "subtitle": "收录《代码除虫大作战》《人脑当编译器》《考场生死2选1》《1分钟逻辑谜题》全系列完整解析，最新一期永久置顶，按期号一键直达。",
+  "updated_at": "2026-12-19",
+  "episodes": [
+    {
+      "id": "BUG01",
+      "issue_no": "No.01",
+      "series": "代码除虫大作战",
+      "date": "2026-12-19",
+      "level": "GESP 1–4 级",
+      "title": "代码除虫01：这3段短代码错在哪？",
+      "summary": "每段不到 10 行、编译零报错、小样例甚至能过，却在 GESP 考场里坑掉无数人分数的 3 只隐形虫。",
+      "answer_key": "1B · 2A · 3C",
+      "challenges": [
+        {
+          "round": "第 3 关（压轴彩蛋 · 公众号留题详解）",
+          "tag": "GESP 2–4 级",
+          "is_finale": true,
+          "title": "if (10 <= x <= 20)，输入 x = 99 输出「合格」还是「不合格」？",
+          "answer": "选 C（输出「合格」，因 10 <= x 先算成 1）",
+          "symptom": "题意要求 10 到 20 才合格，输入 99 实测却输出「合格」",
+          "bad_code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x = 99; // 明显超出范围的数\n    if (10 <= x <= 20) // 错误：C++ 不能连写不等式\n        cout << \"合格\" << endl;\n    else\n        cout << \"不合格\" << endl;\n    return 0;\n}",
+          "good_code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x = 99; // 测试超出范围的数\n    if (10 <= x && x <= 20) // 正确：必须用逻辑与 && 连接\n        cout << \"合格\" << endl;\n    else\n        cout << \"不合格\" << endl;\n    return 0;\n}",
+          "why": [
+            "数学课本和 Python 里可以连写 10 <= x <= 20，但 C++ 的比较运算符（<=）是从左到右两两结合计算的。",
+            "第一步先算 10 <= 99：条件成立，结果变成布尔值 true，再参与下一步比较时自动转成整数 1。",
+            "第二步再算 1 <= 20：永远成立！所以只要 x >= 10，哪怕输入 99 或 99999，结果全是「合格」；更可怕的是，如果 x = 5，第一步 10 <= 5 算成 0，第二步 0 <= 20 依然成立——也就是说无论 x 输入任何整数，if (10 <= x <= 20) 永远恒为真！"
+          ],
+          "takeaway": "C++ 判断区间范围，永远用 && 拆成两段写：10 <= x && x <= 20。"
+        },
+        {
+          "round": "第 1 关（热身）",
+          "tag": "GESP 1–2 级",
+          "is_finale": false,
+          "title": "求 1+2+…+5，为什么实测输出了 6？",
+          "answer": "选 B（第 5 行 for (...) 末尾多写了一个分号 ;）",
+          "symptom": "期望输出 15，g++ 实测输出 6",
+          "bad_code": "int i = 1, sum = 0; // 累加 1 到 5\nfor (i = 1; i <= 5; i++); { // 多余的分号让循环原地空转\n    sum += i; // 只在循环结束后执行 1 次，此时 i = 6\n}\ncout << sum << endl; // 输出 6",
+          "good_code": "int sum = 0; // 累加 1 到 5\nfor (int i = 1; i <= 5; i++) { // 去掉分号，正常进入循环体\n    sum += i; // 依次累加 1, 2, 3, 4, 5\n}\ncout << sum << endl; // 输出 15",
+          "why": [
+            "for (...) 末尾的分号 ; 在 C++ 里代表一条「空语句」——循环老老实实空转 5 圈，直到 i 变成 6 才结束循环。",
+            "后面的大括号 { sum += i; } 已经和 for 彻底断绝关系，只执行了 1 次，把 i = 6 加给了 sum，所以输出 6。"
+          ],
+          "takeaway": "写完 for(...) / if(...) / while(...) 后瞄一眼括号右边，绝对不要顺手多敲分号。"
+        },
+        {
+          "round": "第 2 关（进阶）",
+          "tag": "GESP 2–4 级",
+          "is_finale": false,
+          "title": "明明开了 long long，为什么 50000 × 50000 算出负数？",
+          "answer": "选 A（第 6 行右侧 int * int 先溢出成负数，再赋给 long long）",
+          "symptom": "期望输出 2500000000，g++ 实测输出 -1794967296",
+          "bad_code": "int a = 50000, b = 50000;\n// 等号右边先按 32 位 int 相乘溢出，左边是 long long 也救不回\nlong long ans = a * b;\ncout << ans << endl; // 输出 -1794967296",
+          "good_code": "int a = 50000, b = 50000;\n// 乘以 1LL 先把左侧提升为 64 位 long long 再相乘\nlong long ans = 1LL * a * b;\ncout << ans << endl; // 输出 2500000000",
+          "why": [
+            "C++ 计算赋值语句时，会先把等号右边的表达式完整算完，再把结果放进左边的变量里。",
+            "a 和 b 都是 32 位 int，50000 × 50000 = 25 亿超过 int 上限（约 21.47 亿），已经在 32 位里回绕爆成负数 -1794967296，之后再塞进 64 位 long long 也无法恢复。"
+          ],
+          "takeaway": "两个 int 相乘可能超 2×10^9 时，要么把变量直接定义为 long long，要么乘法最前面补上 1LL *。"
+        }
+      ]
+    }
+  ]
+}
