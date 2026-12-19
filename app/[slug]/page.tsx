@@ -415,6 +415,34 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         </div>
 
+        {/* Gentle Migration Banner on Historical GESP/CSP Posts -> Channel Organic Search to wiki.coderli.com */}
+        {isOiTrack && (
+          <a
+            href={
+              post.canonical && post.canonical.includes('wiki.coderli.com')
+                ? post.canonical
+                : wikiDeepUrl
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 mb-4 rounded-[8px] text-[12.5px] transition-colors"
+            style={{
+              backgroundColor: 'var(--brand-surface)',
+              boxShadow: '0 0 0 1px var(--brand-border)',
+            }}
+          >
+            <span className="text-[var(--ink-secondary)] leading-snug">
+              <strong className="text-[var(--brand)] font-semibold">信奥专栏已升级独立站点：</strong>
+              最新 GESP / CSP 考纲精讲、每日题解与家长备考指南均集中更新于{' '}
+              <strong className="text-[var(--ink-primary)] font-mono">wiki.coderli.com</strong>
+            </span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[var(--brand)] whitespace-nowrap flex-shrink-0">
+              <span>前往信奥 Wiki</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </span>
+          </a>
+        )}
+
         {/* Horizontal Series Progress Banner (Stitch Editorial Pattern) */}
         {post.series && series.items.length > 0 && (
           <div

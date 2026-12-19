@@ -179,8 +179,8 @@ export default function SearchModal() {
             onChange={e => setQuery(e.target.value)}
             placeholder={
               indexData.length > 0
-                ? `输入洛谷题号（如 P17456）、GESP 考点或 Java 关键词（共 ${indexData.length.toLocaleString()} 篇）…`
-                : '输入洛谷题号（如 P17456）、GESP 考点或 Java 关键词…'
+                ? `搜索 AI Agent、Spring Boot、SQL 优化、JVM 或历史文章（共 ${indexData.length.toLocaleString()} 篇）…`
+                : '搜索 AI Agent、Spring Boot、SQL 优化、JVM 或历史文章…'
             }
             style={{ outline: 'none' }}
             className="flex-1 bg-transparent border-none !outline-none focus:!outline-none focus-visible:!outline-none text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
@@ -317,30 +317,45 @@ export default function SearchModal() {
               <kbd className="wb-kbd flex-shrink-0">⌥T</kbd>
             </button>
             <a
-              href="https://oi.coderli.com/?utm_source=coderli_cmd"
+              href="https://wiki.coderli.com/?utm_source=coderli_cmd"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
               className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-[7px] text-left text-[13px] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors"
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <Zap className="w-3.5 h-3.5 text-[var(--brand)] flex-shrink-0" />
-                <span className="truncate">前往 OI-Game 信奥远征（oi.coderli.com）</span>
+                <BookOpen className="w-3.5 h-3.5 text-[var(--brand)] flex-shrink-0" />
+                <span className="truncate">前往 OneCoder 信奥 Wiki（wiki.coderli.com）</span>
               </span>
               <span className="inline-flex items-center justify-end text-[var(--ink-muted)] flex-shrink-0">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </a>
             <a
-              href="https://wiki.coderli.com/"
+              href="https://invest.coderli.com/?utm_source=coderli_cmd"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
               className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-[7px] text-left text-[13px] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors"
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <BookOpen className="w-3.5 h-3.5 text-[var(--ink-muted)] flex-shrink-0" />
-                <span className="truncate">前往 GESP 考纲 Wiki 字典（wiki.coderli.com）</span>
+                <Zap className="w-3.5 h-3.5 text-[var(--contest-fg)] flex-shrink-0" />
+                <span className="truncate">前往 OneCoder 投资洞察（invest.coderli.com）</span>
+              </span>
+              <span className="inline-flex items-center justify-end text-[var(--ink-muted)] flex-shrink-0">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </a>
+            <a
+              href="https://oi.coderli.com/debug-answers/?utm_source=coderli_cmd"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-[7px] text-left text-[13px] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Zap className="w-3.5 h-3.5 text-[var(--ink-muted)] flex-shrink-0" />
+                <span className="truncate">前往 OI-Game 互动闯关与除虫答案库（oi.coderli.com）</span>
               </span>
               <span className="inline-flex items-center justify-end text-[var(--ink-muted)] flex-shrink-0">
                 <ArrowUpRight className="w-3.5 h-3.5" />

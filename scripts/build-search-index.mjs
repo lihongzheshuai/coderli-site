@@ -264,6 +264,7 @@ for (const file of files) {
     previewGraphic,
     readTime: `${Math.max(2, Math.ceil(content.length / 450))} 分钟`,
     excerpt: cleanExcerpt(content),
+    series: typeof data.series === 'string' && data.series.trim() ? data.series.trim() : undefined,
     pinned,
     pinOrder,
   });

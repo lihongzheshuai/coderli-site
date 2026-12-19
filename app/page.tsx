@@ -1,20 +1,22 @@
 import React from 'react';
-import { getAllPosts, getWorkbenchStats, sortPostsWithPinnedFirst, toPostCardMeta } from '@/lib/posts';
+import { getAllPosts, getWorkbenchStats, toPostCardMeta } from '@/lib/posts';
 import WorkbenchHome, { type FeaturedSeriesItem } from '@/components/WorkbenchHome';
 
 export const revalidate = false; // Static export
 
+const ENGINEERING_TOPICS = new Set(['ai', 'java', 'database', 'python-data', 'algo']);
+
 export default function HomePage() {
   const posts = getAllPosts();
   const stats = getWorkbenchStats(posts);
-  // Dedicated pinned spotlight guides rendered in compact strip above the featured/recent showcase
-  const pinnedPosts = sortPostsWithPinnedFirst(posts.filter(p => p.pinned)).map(toPostCardMeta);
-  // Chronological initial feed (pinned guides shown above showcase to avoid duplication); full index lazy-loads on filter/pagination
-  const initialPosts = posts.filter(p => !p.pinned).slice(0, 20).map(toPostCardMeta);
+  // Pure software engineering & AI architecture stream for main portal homepage
+  // (Historical GESP/CSP posts remain 100% accessible via static URLs, /archives/, /topics/gesp/, and ⌘K search)
+  const engineeringPosts = posts.filter(p => ENGINEERING_TOPICS.has(p.topic));
+  const initialPosts = engineeringPosts.slice(0, 20).map(toPostCardMeta);
 
-  // Aggregate real active series from post frontmatter (zero hardcoded mock data)
+  // Aggregate all real active engineering series from post frontmatter
   const seriesMap = new Map<string, FeaturedSeriesItem>();
-  for (const p of posts) {
+  for (const p of engineeringPosts) {
     if (!p.series) continue;
     const existing = seriesMap.get(p.series);
     if (!existing) {
@@ -38,15 +40,9 @@ export default function HomePage() {
       }
     }
   }
-  const featuredSeries = Array.from(seriesMap.values())
-    .sort((a, b) => (a.latestDate < b.latestDate ? 1 : -1))
-    .slice(0, 4);
-
-  // Latest GESP / CSP spotlight guides (exclude pinned guide so it isn't duplicated above the feed)
-  const spotlightPosts = posts
-    .filter(p => (p.topic === 'gesp' || p.topic === 'csp') && !p.pinned)
-    .slice(0, 4)
-    .map(toPostCardMeta);
+  const featuredSeries = Array.from(seriesMap.values()).sort((a, b) =>
+    a.latestDate < b.latestDate ? 1 : a.latestDate > b.latestDate ? -1 : b.count - a.count
+  );
 
   const homeJsonLd = {
     '@context': 'https://schema.org',
@@ -55,9 +51,9 @@ export default function HomePage() {
         '@type': 'CollectionPage',
         '@id': 'https://www.coderli.com/#home-collection',
         url: 'https://www.coderli.com/',
-        name: 'OneCoder · 全站题解与技术索引',
+        name: 'OneCoder · 现代软件工程与 AI 架构笔记',
         description:
-          '始于 2012 年的独立技术知识库：涵盖 GESP C++ 1-8级考纲精讲与真题题解、CSP-J/S & NOIP 信奥算法、AI 工程实战、Java 架构演进与 Python 数据工程实战。',
+          '始于 2012 年的独立工程技术博客：专注 AI Agent 上下文工程、Java / Spring Boot 源码架构、MySQL 与达梦数据库 SQL 优化及 Python 数据工程实战。',
         inLanguage: 'zh-CN',
         isPartOf: { '@id': 'https://www.coderli.com/#website' },
         mainEntity: { '@id': 'https://www.coderli.com/#latest-list' },
@@ -65,7 +61,7 @@ export default function HomePage() {
       {
         '@type': 'ItemList',
         '@id': 'https://www.coderli.com/#latest-list',
-        name: 'OneCoder 最新原创文章与信奥题解',
+        name: 'OneCoder 最新工程实战文章',
         numberOfItems: initialPosts.length,
         itemListElement: initialPosts.map((p, idx) => ({
           '@type': 'ListItem',
@@ -87,10 +83,8 @@ export default function HomePage() {
       />
       <WorkbenchHome
         initialPosts={initialPosts}
-        pinnedPosts={pinnedPosts}
         stats={stats}
         featuredSeries={featuredSeries}
-        spotlightPosts={spotlightPosts}
       />
     </>
   );

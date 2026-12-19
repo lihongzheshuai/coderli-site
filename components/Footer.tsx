@@ -23,7 +23,7 @@ export default function Footer() {
             © 2012–2026 OneCoder
           </span>
           <span className="text-[var(--ink-faint)]">·</span>
-          <span>始于 2012 · C++ 信奥算法与工程知识库</span>
+          <span>始于 2012 · 现代软件工程与 AI 架构笔记</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12px]">
@@ -43,30 +43,39 @@ export default function Footer() {
             llms.txt
           </a>
           <a
+            href="https://wiki.coderli.com/?utm_source=coderli_footer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 hover:text-[var(--brand)] transition-colors"
+          >
+            <span>信奥 Wiki</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
+          <a
+            href="https://invest.coderli.com/?utm_source=coderli_footer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 hover:text-[var(--brand)] transition-colors"
+          >
+            <span>投资洞察</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
+          <a
+            href="https://oi.coderli.com/?utm_source=coderli_footer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 hover:text-[var(--brand)] transition-colors"
+          >
+            <span>OI-Game</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
+          <a
             href="https://github.com/lihongzheshuai"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-0.5 hover:text-[var(--brand)] transition-colors"
           >
             <span>GitHub</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
-          <a
-            href="https://qm.qq.com/q/fykBPjH8ru"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 hover:text-[var(--brand)] transition-colors"
-          >
-            <span>QQ答疑群</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
-          <a
-            href="https://wiki.coderli.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 hover:text-[var(--brand)] transition-colors"
-          >
-            <span>GESP Wiki</span>
             <ArrowUpRight className="w-3 h-3" />
           </a>
           <button

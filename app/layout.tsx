@@ -12,23 +12,22 @@ import AnalyticsTracker from '@/components/AnalyticsTracker';
 import { getAllPosts } from '@/lib/posts';
 
 export const metadata: Metadata = {
-  title: 'OneCoder · C++ GESP/CSP信奥题解与Java后端架构知识库',
+  title: 'OneCoder · 现代软件工程与 AI 架构笔记',
   description:
-    'OneCoder（李宏哲）独立技术知识库，始于2012年。系统沉淀 C++ GESP 1-8级考纲考点精讲与历年真题题解、CSP-J/S 与 NOIP 信奥算法推导、Java 服务端架构与 Python 数据工程实战。唯一官方网址：https://www.coderli.com',
+    'OneCoder（李宏哲）独立技术博客，始于 2012 年。专注 AI Agent 上下文工程、MCP 协议、Java / Spring Boot 架构演进、MySQL 与达梦 SQL 优化及 Python 数据工程实战。旗下另设信奥 Wiki（wiki.coderli.com）、OI-Game（oi.coderli.com）与投资洞察（invest.coderli.com）。',
   keywords: [
     'OneCoder',
-    'GESP',
-    'GESP考级',
-    'GESP真题题解',
-    'CSP-J',
-    'CSP-S',
-    'NOIP',
-    '信奥C++',
-    'C++算法',
+    'AI工程',
+    'Agent',
+    'MCP协议',
     'Java架构',
-    'Spring',
+    'Spring Boot',
+    'JVM',
     'Netty',
-    'Python',
+    'SQL优化',
+    'MySQL',
+    '达梦数据库',
+    'Python数据工程',
   ],
   authors: [{ name: 'OneCoder', url: 'https://www.coderli.com' }],
   creator: 'OneCoder',
@@ -41,9 +40,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'OneCoder · C++ GESP/CSP信奥题解与Java后端架构知识库',
+    title: 'OneCoder · 现代软件工程与 AI 架构笔记',
     description:
-      '始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S & NOIP 信奥算法、Java 架构与 Python 工程实战。',
+      '始于 2012 年的独立工程技术博客：连载 AI Agent 工程、Java / Spring 架构演进、SQL 与数据库调优及 Python 数据工程实战。',
     url: 'https://www.coderli.com/',
     siteName: 'OneCoder',
     locale: 'zh_CN',
@@ -53,15 +52,15 @@ export const metadata: Metadata = {
         url: '/images/gesp_csp_default_cover.png',
         width: 1200,
         height: 630,
-        alt: 'OneCoder 技术与信奥算法知识库',
+        alt: 'OneCoder 现代软件工程与 AI 架构笔记',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OneCoder · C++ GESP/CSP信奥题解与Java后端架构知识库',
+    title: 'OneCoder · 现代软件工程与 AI 架构笔记',
     description:
-      '始于2012年的独立技术知识库：涵盖 GESP 1-8级考纲精讲与真题题解、CSP-J/S & NOIP 信奥算法、Java 架构与 Python 工程实战。',
+      '始于 2012 年的独立工程技术博客：连载 AI Agent 工程、Java / Spring 架构演进、SQL 与数据库调优及 Python 数据工程实战。',
     images: ['/images/gesp_csp_default_cover.png'],
   },
   icons: {
@@ -113,7 +112,7 @@ export default function RootLayout({
                   name: 'OneCoder',
                   alternateName: ['OneCoder 技术博客', 'coderli.com'],
                   description:
-                    '始于2012年的独立技术知识库，专注 C++ GESP 1-8级考纲与真题解析、CSP-J/S 与 NOIP 信奥算法、Java 架构演进与 Python 数据工程。',
+                    '始于 2012 年的独立工程技术博客，专注 AI Agent 工程、Java / Spring 架构演进、MySQL 与达梦 SQL 调优及 Python 数据工程实战。',
                   inLanguage: 'zh-CN',
                   publisher: { '@id': 'https://www.coderli.com/#author' },
                 },
@@ -129,6 +128,7 @@ export default function RootLayout({
                     'https://twitter.com/wushikezuohehe',
                     'https://wiki.coderli.com/',
                     'https://oi.coderli.com/',
+                    'https://invest.coderli.com/',
                   ],
                 },
               ],
