@@ -14,8 +14,8 @@ tags:
   - "周末阅读"
 previewImg: "/images/weekend_game_algo_cover.png"
 cover: "weekend_game_algo_cover.png"
-source_url: "https://wiki.coderli.com/tools/?tab=maze"
-source_label: "《免费算法可视化实验室：BFS / DFS 迷宫探索动画》"
+source_url: "https://www.coderli.com/weekend-algorithms-in-minesweeper-and-subway/"
+source_label: "《玩扫雷也能学编程？游戏和地铁导航背后的3个信奥算法（完整网页版）》"
 promo_links:
   - url: "https://wiki.coderli.com/tools/?tab=maze"
     tag: "迷宫动画"
@@ -128,6 +128,6 @@ int main() {
 
 光听文字可能还不够过瘾。我们专门做了一个免费、免登录的**算法可视化实验室**，里面自带交互式 **BFS / DFS 迷宫探索动画**。
 
-周末花 3 分钟，点击文末**「阅读原文」**或长按下方迷宫卡片二维码打开它：让孩子亲手用鼠标在方格里砌几道墙、放一个起点和终点，再按下“开始搜索”，就能亲眼看到蓝色的 BFS 波纹像扫雷翻牌一样一圈圈往外铺开，最后亮起一条从起点直通终点的最短路径。
+周末花 3 分钟，长按下方迷宫卡片二维码打开它：让孩子亲手用鼠标在方格里砌几道墙、放一个起点和终点，再按下“开始搜索”，就能亲眼看到蓝色的 BFS 波纹像扫雷翻牌一样一圈圈往外铺开，最后亮起一条从起点直通终点的最短路径（点文末**「阅读原文」**可在电脑端查看完整图文并一键复制扫雷 C++11 代码）。
 
 当孩子发现，自己课本里学的数组和算法，竟然能造出扫雷、油漆桶和地图导航时，编程对他来说，就再也不是一份作业，而是一把看懂数字世界运转规律的钥匙。

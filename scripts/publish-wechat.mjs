@@ -1189,9 +1189,12 @@ async function main() {
   let cliWechatTitle = '';
   let forceNewspic = false;
   let dryRun = false;
+  let updateMediaId = '';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--wechat-title' && i + 1 < args.length) {
       cliWechatTitle = args[++i];
+    } else if (args[i] === '--update-media-id' && i + 1 < args.length) {
+      updateMediaId = args[++i];
     } else if (args[i] === '--newspic') {
       forceNewspic = true;
     } else if (args[i] === '--dry-run') {
@@ -1381,21 +1384,37 @@ async function main() {
   console.log(`[WeChat] Submitting article to WeChat Drafts...`);
 
   const wechatTitle = fitWechatTitle(cliWechatTitle || data.wechat_title || data.title || slug, 128);
-  const draftPayload = {
-    articles: [
-      {
-        title: wechatTitle,
-        author: data.author || 'OneCoder',
-        digest: data.excerpt || (wechatTitle ? `${wechatTitle} - C++ 完整题解与考点剖析` : ''),
-        content: wechatHtml,
-        content_source_url: postUrl,
-        thumb_media_id: thumbMediaId,
-        need_open_comment: 1,
-        only_fans_can_comment: 0,
-      },
-    ],
+  const articleObj = {
+    title: wechatTitle,
+    author: data.author || 'OneCoder',
+    digest: data.excerpt || (wechatTitle ? `${wechatTitle} - C++ 完整题解与考点剖析` : ''),
+    content: wechatHtml,
+    content_source_url: postUrl,
+    thumb_media_id: thumbMediaId,
+    need_open_comment: 1,
+    only_fans_can_comment: 0,
   };
 
+  if (updateMediaId) {
+    const endpoint = `/cgi-bin/draft/update?access_token=${token}`;
+    const updRes = await requestWechatApi(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ media_id: updateMediaId, index: 0, articles: articleObj }),
+    });
+    if (updRes.errcode && updRes.errcode !== 0) {
+      throw new Error(`Failed to update WeChat draft: ${JSON.stringify(updRes)}`);
+    }
+    console.log(`====================================================`);
+    console.log(`🎉 成功原地更新微信公众号草稿！`);
+    console.log(`Article Title: ${wechatTitle}`);
+    console.log(`WeChat Media ID: ${updateMediaId}`);
+    console.log(`Blog Permalink: ${postUrl}`);
+    console.log(`====================================================`);
+    return;
+  }
+
+  const draftPayload = { articles: [articleObj] };
   const endpoint = `/cgi-bin/draft/add?access_token=${token}`;
   const draftRes = await requestWechatApi(endpoint, {
     method: 'POST',

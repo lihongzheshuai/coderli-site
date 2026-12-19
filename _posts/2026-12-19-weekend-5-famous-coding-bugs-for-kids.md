@@ -14,8 +14,8 @@ tags:
   - "周末阅读"
 previewImg: "/images/weekend_5_bugs_cover.png"
 cover: "weekend_5_bugs_cover.png"
-source_url: "https://wiki.coderli.com/tools/?tab=radix"
-source_label: "《免费算法可视化实验室：进制与整数补码互动演示》"
+source_url: "https://www.coderli.com/weekend-5-famous-coding-bugs-for-kids/"
+source_label: "《炸掉3.7亿美元火箭的5个低级Bug，孩子看完再也不忘开long long（完整网页版）》"
 promo_links:
   - url: "https://wiki.coderli.com/tools/?tab=radix"
     tag: "可视化实验室"
@@ -132,4 +132,4 @@ long long 加 1 后变成：2147483648
 
 大概率他会脱口而出：**数字会不会溢（开 `long long`）、单位统不统一、小数会不会丢精度**。
 
-你看，不需要板着脸讲大道理，5 个真实故事，就把孩子未来好几年编程考试里最核心的“防坑直觉”种进了心里。如果想和孩子亲眼看一看二进制补码是怎么在装满那一刻瞬间翻转的，点文章左下角**「阅读原文」**或长按下方卡片二维码，就能直接打开免费可视化实验室动手演示！
+你看，不需要板着脸讲大道理，5 个真实故事，就把孩子未来好几年编程考试里最核心的“防坑直觉”种进了心里。点击文章左下角**「阅读原文」**可在电脑端查看完整网页版并一键复制演示代码；如果想和孩子亲眼看看二进制补码翻转演示，长按下方独立二维码卡片即可免登录体验！

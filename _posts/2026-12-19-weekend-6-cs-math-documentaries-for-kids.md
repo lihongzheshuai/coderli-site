@@ -14,8 +14,8 @@ tags:
   - "考前减压"
 previewImg: "/images/weekend_cs_watchlist_cover.png"
 cover: "weekend_cs_watchlist_cover.png"
-source_url: "https://wiki.coderli.com/tools/"
-source_label: "《免费算法可视化实验室：6大互动演示免登录直玩》"
+source_url: "https://www.coderli.com/weekend-6-cs-math-documentaries-for-kids/"
+source_label: "《考前周末松口气！6部适合全家看的计算机与数学科普片单（完整网页版）》"
 promo_links:
   - url: "https://wiki.coderli.com/tools/"
     tag: "可视化工具"
@@ -112,4 +112,4 @@ description: "分龄推荐6部适合中小学生与家长周末共赏的高分�
 
 陪孩子看科普片，**千万别在看完之后立刻“布置观后感”或出十道填空题**！那样会把放松变成另一种补课。
 
-只要在片尾随口聊一句：“刚才那个排序实验，你觉得哪个方法最聪明？”或者趁着孩子刚看完排序、寻路动画的热乎劲，点文章左下角**「阅读原文」**（或长按下方二维码卡片）打开我们的免费算法可视化实验室，让他自己动手点两下排序和迷宫动画——把“看懂了”变成“玩爽了”，就是周末最高效的充电！
+只要在片尾随口聊一句：“刚才那个排序实验，你觉得哪个方法最聪明？”如果想把这份 6 部科普片单存进电脑书签，点文章左下角**「阅读原文」**即可直达本文网页版；趁着孩子看完排序、寻路动画的热乎劲，也可以长按下方二维码卡片免登录打开免费算法可视化实验室，把“看懂了”变成“玩爽了”！
