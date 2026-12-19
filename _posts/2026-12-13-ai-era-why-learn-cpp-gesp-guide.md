@@ -19,8 +19,8 @@ source_url: "https://oi.coderli.com/assess/ai-era-coding-value-check"
 source_label: "《AI都会写代码了，孩子还用学C++和GESP吗？家长AI认知与代码找茬8题自测》"
 excerpt: "AI几秒就能写完上百行代码，孩子还有必要学C++和考GESP吗？一线技术爸爸用大白话和满减实测代码讲透：AI淘汰的是死背语法，真正值钱的是拆解问题与审查漏洞的底层逻辑，附1640px高清一图通与免费8题自测！"
 description: "一线技术爸爸从工程实战出发，用通俗例子与带中文注释的C++11实测代码回答家长最关心的问题：AI时代为何仍要学编程思维、如何把AI当反问教练、12月26日GESP官方规则与家庭三步用法，附高清一图通与免费8题自测。"
+canonical: "https://wiki.coderli.com/parents/ai-era-why-learn-cpp-gesp-guide/"
 ---
-
 距离 **12 月 26 日** CCF GESP 第 16 次认证只剩 **13 天**（还没报名的家长注意：**12 月 16 日 24:00 报名截止**，12 月 22 日 9:30 起开放打印准考证）。
 
 最近几乎每天都在家长群里看到同一个灵魂拷问：**“现在 AI 写代码比人快 100 倍，几秒钟吐出上百行，孩子还有必要学 C++ 和 GESP 吗？”**

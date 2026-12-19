@@ -12,8 +12,8 @@ previewImg: "/images/gesp_dry_run_cover.png"
 cover: "gesp_dry_run_cover.png"
 source_url: "https://oi.coderli.com/assess/gesp-2026-12-dry-run-trace"
 source_label: "《12 月 GESP 考场“读程序写结果”反直觉防坑测》"
+canonical: "https://wiki.coderli.com/parents/gesp-2026-12-dry-run-trace-guide/"
 ---
-
 每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 **50 分的客观题（单选 30 分 + 判断 20 分）**。
 
 很多孩子平时编程题都能 AC，一到考场却因为客观题只拿了 30 分，硬生生与 **90 分跳级线** 或 **60 分及格线** 擦肩而过。复盘卷面你会发现，错题清一色栽在同一类题上——**「读程序写结果」**！

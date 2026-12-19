@@ -6,8 +6,8 @@ author: OneCoder
 comments: true
 tags: [GESP, C++]
 categories: [GESP, 经验交流]
+canonical: "https://wiki.coderli.com/parents/gesp-common-dad-struggle/"
 ---
-
 孩子从开24年开号学习GESP至今，已经过去1年多了。在这1年多的时间里，我确实看到了孩子的成长，从最初教他敲下第一行 `Hello World`，到如今可以独立解决一些稍有难度的题目，也算达到了我当初决定带他一起学习编程的初衷。
 
 在学习过程中，也第一次开了公众号“亲子编程GESP CSP”，用于记录和分享学习的过程。不过，一直以来，分享的都是考纲解析和练习题目，今天想唠点别的。

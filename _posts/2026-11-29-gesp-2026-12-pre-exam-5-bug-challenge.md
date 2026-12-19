@@ -11,8 +11,8 @@ excerpt: "考前30秒捉虫挑战+12大白丢分深坑一图速查卡，文末�
 previewImg: "/images/gesp_pitfall_challenge_cover.png"
 cover: "gesp_pitfall_challenge_cover.png"
 source_url: "https://oi.coderli.com/assess/gesp-2026-12-pitfalls"
+canonical: "https://wiki.coderli.com/parents/gesp-2026-12-pre-exam-5-bug-challenge/"
 ---
-
 每次 GESP 认证出分，后台总能收到不少家长和同学的懊恼留言：
 
 “老师，编程题思路全对，样例也过了，怎么一提交就只有 30 分？”
