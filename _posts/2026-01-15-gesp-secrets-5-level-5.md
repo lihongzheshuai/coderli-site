@@ -7,8 +7,8 @@ comments: true
 math: true
 tags: [GESP, C++, 武器库]
 categories: [GESP, 考纲解密]
+canonical: "https://wiki.coderli.com/gesp/5/syllabus/gesp-secrets-5-level-5/"
 ---
-
 ## 引言：为什么五级是编程学习的第一个“分水岭”？
 
 在 GESP 的晋级之路上，如果说一至四级是在“新手村”磨练语法和简单模拟，那么五级就是真正的“成人礼”。许多考生在这里会遭遇初次挫败：代码逻辑没问题，却因为“时间超限（TLE）”或“内存超限（MLE）”被拒之门外。

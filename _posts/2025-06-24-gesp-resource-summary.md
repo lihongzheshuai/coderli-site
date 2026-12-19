@@ -178,11 +178,11 @@ description: 汇总 OneCoder 信奥全矩阵 740+ 篇 GESP C++ 1-8 级考纲精�
 | 标题 | 类别 / 级别 |
 | --- | --- |
 | [【GESP最新考纲解读】C++考生必读，考纲改了什么？C++11标准需要注意什么？](https://www.coderli.com/gesp-secrets-6-new-syllabus/) | 考纲解读 |
-| [GESP一级C++考纲考点揭秘：深度分析12套真题，揭秘4大核心考点与通关秘籍](https://www.coderli.com/gesp-secrets-1-level-1/) | 一级 |
-| [GESP二级C++考纲考点揭秘：揭秘高频考点与通关逻辑](https://www.coderli.com/gesp-secrets-2-level-2/) | 二级 |
-| [GESP三级C++考纲考点揭秘：揭秘你必须知道的4大核心考点](https://www.coderli.com/gesp-secrets-3-level-3/) | 三级 |
-| [GESP四级C++考纲考点揭秘：揭秘5个四级核心考点](https://www.coderli.com/gesp-secrets-4-level-4/) | 四级 |
-| [GESP五级通关秘籍：从真题逻辑看透算法进阶的5个“深水区”](https://www.coderli.com/gesp-secrets-5-level-5/) | 五级 |
+| [GESP一级C++考纲考点揭秘：深度分析12套真题，揭秘4大核心考点与通关秘籍](https://wiki.coderli.com/gesp/1/syllabus/gesp-secrets-1-level-1/) | 一级 |
+| [GESP二级C++考纲考点揭秘：揭秘高频考点与通关逻辑](https://wiki.coderli.com/gesp/2/syllabus/gesp-secrets-2-level-2/) | 二级 |
+| [GESP三级C++考纲考点揭秘：揭秘你必须知道的4大核心考点](https://wiki.coderli.com/gesp/3/syllabus/gesp-secrets-3-level-3/) | 三级 |
+| [GESP四级C++考纲考点揭秘：揭秘5个四级核心考点](https://wiki.coderli.com/gesp/4/syllabus/gesp-secrets-4-level-4/) | 四级 |
+| [GESP五级通关秘籍：从真题逻辑看透算法进阶的5个“深水区”](https://wiki.coderli.com/gesp/5/syllabus/gesp-secrets-5-level-5/) | 五级 |
 
 ---
 
@@ -658,11 +658,11 @@ description: 汇总 OneCoder 信奥全矩阵 740+ 篇 GESP C++ 1-8 级考纲精�
 | 知识点                                                                         | 考试级别                                                       | 知识讲解                                                                                                                               | 来源                                     |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | GESP考试开发环境配置                                                           | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】Windows系统配置官方要求Dev-C++和g++13.2.0编译环境](https://www.coderli.com/gesp-config-g++/)                                  | [本站](https://www.coderli.com/)         |
-| scanf/printf关于浮点型输出知识拓展                                             | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】C++一级知识点研究，scanf/printf浮点数格式化到底是%lf还是%f](https://www.coderli.com/gesp-knowledge-scanf-printf-floatnumber/) | [本站](https://www.coderli.com/)         |
-| bool型变量                                                                     | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】C++一级知识点研究，布尔(bool)型变量](https://www.coderli.com/gesp-knowledge-bool/)                                            | [本站](https://www.coderli.com/)         |
-| cout/prinf                                                                     | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】C++一级知识点研究，cout和printf性能差异分析](https://www.coderli.com/gesp-knowledge-cout-printf/)                             | [本站](https://www.coderli.com/)         |
+| scanf/printf关于浮点型输出知识拓展                                             | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】C++一级知识点研究，scanf/printf浮点数格式化到底是%lf还是%f](https://wiki.coderli.com/gesp/1/syllabus/gesp-knowledge-scanf-printf-floatnumber/) | [本站](https://www.coderli.com/)         |
+| bool型变量                                                                     | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】C++一级知识点研究，布尔(bool)型变量](https://wiki.coderli.com/gesp/1/syllabus/gesp-knowledge-bool/)                                            | [本站](https://www.coderli.com/)         |
+| cout/prinf                                                                     | [一级](https://www.coderli.com/categories/GESP/%E4%B8%80%E7%BA%A7/) | [【GESP】C++一级知识点研究，cout和printf性能差异分析](https://wiki.coderli.com/gesp/1/syllabus/gesp-knowledge-cout-printf/)                             | [本站](https://www.coderli.com/)         |
 | [一维数组](https://www.coderli.com/tags/%E4%B8%80%E7%BB%B4%E6%95%B0%E7%BB%84/) | [三级](https://www.coderli.com/categories/GESP/%E4%B8%89%E7%BA%A7/) | [【GESP】C++三级知识点研究，一维数组声明合法性](https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-one-dimensional-array-declaration/)           | [本站](https://www.coderli.com/)         |
-| cout输出进制转换                                                               | [三级](https://www.coderli.com/categories/GESP/%E4%B8%89%E7%BA%A7/) | [【GESP】C++三级知识点研究，cout输出进制转换](https://www.coderli.com/gesp-3-knowledge-base-output-for-cout/)                          | [本站](https://www.coderli.com/)         |
+| cout输出进制转换                                                               | [三级](https://www.coderli.com/categories/GESP/%E4%B8%89%E7%BA%A7/) | [【GESP】C++三级知识点研究，cout输出进制转换](https://wiki.coderli.com/gesp/3/syllabus/gesp-3-knowledge-base-output-for-cout/)                          | [本站](https://www.coderli.com/)         |
 | 位运算                                                                         | [三级](https://www.coderli.com/categories/GESP/%E4%B8%89%E7%BA%A7/) | [GESP知识充电站\|位运算的应用](https://mp.weixin.qq.com/s/S-rszHFlwGq5b9JJXHSHFg)                                                      | [CCF GESP官方](https://gesp.ccf.org.cn/) |
 | 位运算                                                                         | [三级](https://www.coderli.com/categories/GESP/%E4%B8%89%E7%BA%A7/) | [位运算规则与技巧](https://mp.weixin.qq.com/s/rEYtVhkKO2HCX4EdtWr5fQ)                                                                  | [CCF GESP官方](https://gesp.ccf.org.cn/) |
 | 枚举法                                                                         | [三级](https://www.coderli.com/categories/GESP/%E4%B8%89%E7%BA%A7/) | [枚举法\|GESP知识充电站](https://mp.weixin.qq.com/s/qrGI23y1m11lo_dkqAFs5Q)                                                            | [CCF GESP官方](https://gesp.ccf.org.cn/) |

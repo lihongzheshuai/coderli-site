@@ -7,8 +7,8 @@ comments: true
 math: true
 tags: [GESP, C++, 武器库]
 categories: [GESP, 考纲解密]
+canonical: "https://wiki.coderli.com/gesp/4/syllabus/gesp-secrets-4-level-4/"
 ---
-
 为了帮助大家更高效地备考，我们深入分析了近年GESP C++四级的真题，从出题人的视角，为你提炼出了考纲背后反复出现的5个核心考察方向。这不仅仅是知识点的罗列，更是对考试命题逻辑的深度揭秘。读懂这五点，你将能更好地理解真题，做到精准复习，事半功倍。
 
 ## 核心考点一：指针与数组的共舞——远不止基础应用

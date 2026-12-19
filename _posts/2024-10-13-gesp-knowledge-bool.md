@@ -6,6 +6,7 @@ author: OneCoder
 comments: true
 tags: [GESP, C++, GESP知识拓展]
 categories: [GESP, 一级]
+canonical: "https://wiki.coderli.com/gesp/1/syllabus/gesp-knowledge-bool/"
 ---
 布尔型变量是GESP大纲中一级知识点要求，孩子之前对于这个类型的变量了解不多，因此整理了一些知识信息，供学习参考。
 

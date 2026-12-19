@@ -6,6 +6,7 @@ author: OneCoder
 comments: true
 tags: [GESP, C++, GESP知识拓展]
 categories: [GESP, 一级]
+canonical: "https://wiki.coderli.com/gesp/1/syllabus/gesp-knowledge-cout-printf/"
 ---
 一道简单循环输出练习题([BCQM3148，循环输出](https://www.coderli.com/gesp-1-bcqm3148/))，由于cout的代码超时问题，让我注意到二者在使用上的差异，遂查阅研究如下。
 

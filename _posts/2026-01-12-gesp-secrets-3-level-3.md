@@ -7,8 +7,8 @@ comments: true
 math: true
 tags: [GESP, C++, 武器库]
 categories: [GESP, 考纲解密]
+canonical: "https://wiki.coderli.com/gesp/3/syllabus/gesp-secrets-3-level-3/"
 ---
-
 许多同学在备考GESP（CCF编程能力等级认证）时，常常陷入“题海战术”的误区，认为刷的题越多，通过考试的几率就越大。然而，如果你仔细研究过往的真题，就会发现GESP考试并非毫无章法，其背后有着清晰且稳定的命题逻辑。
 
 本文剖析了从2023年到2025年的C++三级真题，为你提炼出4个反复出现、必须掌握的核心考点。读完本文，你将告别盲目备考，转而进行精准、高效的复习，真正做到有的放矢。
