@@ -938,17 +938,17 @@ export default function WorkbenchHome({
           <div className="wb-card p-3.5 flex items-center gap-3.5">
             <img
               src="/images/wechat_qrcode.jpg"
-              alt="OneCoder 技术与信奥公众号二维码"
+              alt="GESP / 信奥学习公众号二维码"
               loading="lazy"
               className="w-14 h-14 rounded-[6px] flex-shrink-0 object-cover"
               style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
             />
             <div className="min-w-0">
               <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                OneCoder 官方公众号
+                GESP / 信奥学习公众号
               </div>
               <p className="text-[12px] text-[var(--ink-muted)] mt-0.5 leading-snug">
-                扫码订阅，第一时间获取 AI / Java 架构实战与信奥备考精选。
+                微信扫码关注，同步获取 GESP 1～8 级考纲精讲、真题解析与家长备考精选。
               </p>
             </div>
           </div>
