@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/gesp_csp_default_cover.png',
+        url: '/images/onecoder_tech_default_cover.png',
         width: 1200,
         height: 630,
         alt: 'OneCoder 现代软件工程与 AI 架构笔记',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     title: 'OneCoder · 现代软件工程与 AI 架构笔记',
     description:
       '始于 2012 年的独立工程技术博客：连载 AI Agent 工程、Java / Spring 架构演进、SQL 与数据库调优及 Python 数据工程实战。',
-    images: ['/images/gesp_csp_default_cover.png'],
+    images: ['/images/onecoder_tech_default_cover.png'],
   },
   icons: {
     icon: [

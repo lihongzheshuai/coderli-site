@@ -169,18 +169,32 @@ export function resolveSeoCoverImage(post: Pick<PostMeta, 'previewImg' | 'topic'
     return post.previewImg.startsWith('/') ? post.previewImg : `/${post.previewImg}`;
   }
   const slugAndTitle = `${post.slug} ${post.title}`.toLowerCase();
-  if (slugAndTitle.includes('knowledge') || post.title.includes('考点') || post.title.includes('考纲')) {
-    return '/images/gesp_csp_knowledge_default_cover.png';
-  }
   if (post.topic === 'gesp') {
+    if (slugAndTitle.includes('knowledge') || post.title.includes('考点') || post.title.includes('考纲')) {
+      return '/images/gesp_csp_knowledge_default_cover.png';
+    }
     return '/images/gesp_exam_default_cover.png';
   }
   if (post.topic === 'csp') {
+    if (slugAndTitle.includes('knowledge') || post.title.includes('考点') || post.title.includes('考纲')) {
+      return '/images/gesp_csp_knowledge_default_cover.png';
+    }
     return post.subtopic === 'NOIP'
       ? '/images/noip_exam_default_cover.png'
       : '/images/csp_exam_default_cover.png';
   }
-  return '/images/gesp_csp_default_cover.png';
+  if (post.topic === 'java') {
+    return slugAndTitle.includes('spring')
+      ? '/images/spring_tech_default_cover.png'
+      : '/images/java_tech_default_cover.png';
+  }
+  if (post.topic === 'database') {
+    return '/images/sql_tech_default_cover.png';
+  }
+  if (post.topic === 'ai') {
+    return '/images/ai_tech_default_cover.png';
+  }
+  return '/images/onecoder_tech_default_cover.png';
 }
 
 // Extract first markdown image
