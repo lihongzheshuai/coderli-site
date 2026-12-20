@@ -115,32 +115,32 @@ canonical: "https://wiki.coderli.com/parents/gesp-1-8-complete-directory-hub/"
 
 ### GESP 七级（数学库与复杂动态规划、图论遍历、拓扑排序、哈希与倍增）
 - Wiki 完整专题：[七级考纲（6篇）](https://wiki.coderli.com/gesp/7/syllabus/) · [七级真题（2篇）](https://wiki.coderli.com/gesp/7/codereal/) · [七级练习（6篇）](https://wiki.coderli.com/gesp/7/practice/) · [GitHub 七级源码索引](https://github.com/lihongzheshuai/yummy-code/blob/master/GESP7.md)
-- 微信端：七级考纲深度解析已收录于上方「GESP 考试大纲梳理」合集，完整题解与练习同步日更中。
+- 微信合集直达：[GESP C++ 七级真题（2篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4709733360024469506#wechat_redirect) · [GESP C++ 七级练习（5篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4738974356855635978#wechat_redirect)
 
 ### GESP 八级（排列组合、容斥与错排、最短路、最小生成树、并查集与高阶数据结构）
 - Wiki 完整专题：[八级考纲（14篇）](https://wiki.coderli.com/gesp/8/syllabus/) · [八级真题（2篇）](https://wiki.coderli.com/gesp/8/codereal/) · [八级练习（5篇）](https://wiki.coderli.com/gesp/8/practice/) · [GitHub 八级源码索引](https://github.com/lihongzheshuai/yummy-code/blob/master/GESP8.md)
-- 微信端：八级考纲深度解析已收录于上方「GESP 考试大纲梳理」合集，配套题解与洛谷模板练习持续更新中。
+- 微信合集直达：[GESP C++ 八级真题（2篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4715669043616464896#wechat_redirect) · [GESP C++ 八级练习（2篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4752152585011511303#wechat_redirect)
 
 ## 四、CSP-X（小学组）、CSP-J 普及组与 NOIP 竞赛真题
 
 准备从 GESP 进阶到信奥竞赛的同学，可以直接进入以下竞赛专题（总入口：[Wiki 竞赛真题专区](https://wiki.coderli.com/csp/)）：
 
 - **CSP-J 普及组**：[Wiki CSP-J 初赛/复赛真题（34篇）](https://wiki.coderli.com/csp/j/) · [GitHub CSP 源码汇总](https://github.com/lihongzheshuai/yummy-code/blob/master/CSP.md) · [CSP-J 编程题真题解析微信合集（22篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4363324750396243979#wechat_redirect)
-- **CSP-X（小学组）**：[Wiki 辽宁 CSP-XL 真题（8篇）](https://wiki.coderli.com/csp/xl/) · [2025 辽宁 CSP-XL 复赛真题微信合集（4篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4240119858618548225#wechat_redirect)（GitHub 同步附 2025 复赛完整本地评测数据）
-- **NOIP 历年经典真题**：[Wiki NOIP 历年真题库（32篇）](https://wiki.coderli.com/noirelated/noip/) · [GitHub NOIP 源码汇总](https://github.com/lihongzheshuai/yummy-code/blob/master/NOIP.md) · 微信合集直达：[NOIP 1998（4篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4400858618930167814#wechat_redirect) · [NOIP 2001（4篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4395761322181820421#wechat_redirect) · [NOIP 2011](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4395754493133488130#wechat_redirect)
+- **CSP-X（小学组）**：[Wiki 辽宁 CSP-XL 真题（8篇）](https://wiki.coderli.com/csp/xl/) · [CSP-X 真题解析微信合集（8篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4566768536559599618#wechat_redirect)（GitHub 同步附 2025 复赛完整本地评测数据）
+- **NOIP 历年经典真题**：[Wiki NOIP 历年真题库（32篇）](https://wiki.coderli.com/noirelated/noip/) · [GitHub NOIP 源码汇总](https://github.com/lihongzheshuai/yummy-code/blob/master/NOIP.md) · [NOIP 真题解析微信合集（持续汇总）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4728339926210363392#wechat_redirect)
 
 ## 五、信奥科普、计算机通识与周末亲子拓展
 
 学编程不只为了刷题考级，周末和孩子轻松聊聊计算机历史、生活算法和趣味小游戏，反而更容易激发长久热爱：
 
-- **微信科普合集直达**：[信奥业余科普合集（30篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4422596275498418190#wechat_redirect)
+- **微信科普合集直达**：[信奥业余科普合集（30篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4422596275498418190#wechat_redirect) · [家长备考与提分指南（20篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4804251492214161409#wechat_redirect)
 - **Wiki 通识连载**：[计算机历史 8 讲](https://wiki.coderli.com/cs/history/) · [C++ 奇妙之旅 21 讲](https://wiki.coderli.com/cs/cpp/)
 - **周末亲子趣味拓展精选**：
-  - [炸掉 3.7 亿美元火箭的 5 个低级 Bug，孩子看完再也不忘开 `long long`](https://www.coderli.com/weekend-5-famous-coding-bugs-for-kids/)
-  - [周末不开电脑也能练算法！4 个饭桌就能玩的信奥思维游戏](https://www.coderli.com/weekend-4-unplugged-algorithm-family-games/)
-  - [玩扫雷也能学编程？游戏和地铁导航背后的 3 个信奥算法](https://www.coderli.com/weekend-algorithms-in-minesweeper-and-subway/)
-  - [别只会算鸡兔同笼！周末 10 分钟带娃用 35 行 C++ 写猜数字游戏](https://www.coderli.com/weekend-cpp-35-lines-guess-number-game/)
-  - [考前周末松口气！6 部适合全家看的计算机与数学科普片单](https://www.coderli.com/weekend-6-cs-math-documentaries-for-kids/)
+  - [炸掉 3.7 亿美元火箭的 5 个低级 Bug，孩子看完再也不忘开 `long long`](https://wiki.coderli.com/parents/weekend-5-famous-coding-bugs-for-kids/)
+  - [周末不开电脑也能练算法！4 个饭桌就能玩的信奥思维游戏](https://wiki.coderli.com/parents/weekend-4-unplugged-algorithm-family-games/)
+  - [玩扫雷也能学编程？游戏和地铁导航背后的 3 个信奥算法](https://wiki.coderli.com/parents/weekend-algorithms-in-minesweeper-and-subway/)
+  - [别只会算鸡兔同笼！周末 10 分钟带娃用 35 行 C++ 写猜数字游戏](https://wiki.coderli.com/parents/weekend-cpp-35-lines-guess-number-game/)
+  - [考前周末松口气！6 部适合全家看的计算机与数学科普片单](https://wiki.coderli.com/parents/weekend-6-cs-math-documentaries-for-kids/)
 
 ## 六、加入学习交流群与电脑端阅读
 
