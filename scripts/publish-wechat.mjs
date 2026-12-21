@@ -372,17 +372,125 @@ function getLocalImageDimensions(src) {
       { encoding: 'utf8', timeout: 5000 }
     ).trim();
     const [w, h] = out.split(/\s+/).map(Number);
-    if (w > 0 && h > 0) return { w, h, ratio: (h / w).toFixed(6) };
+    if (w > 0 && h > 0) {
+      // WeChat body images cap at 1080px wide; align data-w with actual uploaded width
+      const clampedW = Math.min(w, 1080);
+      const clampedH = Math.round(h * (clampedW / w));
+      return { w: clampedW, h: clampedH, ratio: (h / w).toFixed(6) };
+    }
   } catch {}
   return null;
 }
 
-async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false } = {}) {
+function isValidImageMagic(buf) {
+  if (!buf || buf.length < 100) return false;
+  // JPEG (FF D8 FF), PNG (89 50 4E 47), GIF (47 49 46 38), WEBP (RIFF....WEBP)
+  const isJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  const isGif = buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x38;
+  const isWebp = buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46
+    && buf.length > 12 && buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50;
+  return isJpeg || isPng || isGif || isWebp;
+}
+
+async function fetchAndVerifyWechatImageUrl(rawUrl, retries = 3) {
+  const url = String(rawUrl || '').replace(/^http:\/\//i, 'https://');
+  if (!url.includes('mmbiz.qpic.cn') && !url.includes('mmbiz.qlogo.cn')) {
+    return { ok: false, status: 0, bytes: 0, reason: 'non-wechat-domain', url };
+  }
+  let lastErr = '';
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.48',
+          'Referer': 'https://mp.weixin.qq.com/',
+        },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      const ab = await res.arrayBuffer();
+      const buf = Buffer.from(ab);
+      if (res.status === 200 && isValidImageMagic(buf)) {
+        return { ok: true, status: 200, bytes: buf.length, url };
+      }
+      lastErr = `HTTP ${res.status} (${buf.length} bytes, magic=${isValidImageMagic(buf)})`;
+    } catch (e) {
+      lastErr = e.message || String(e);
+    }
+    if (attempt < retries) {
+      await new Promise((r) => setTimeout(r, 1200 * attempt));
+    }
+  }
+  return { ok: false, status: 0, bytes: 0, reason: lastErr, url };
+}
+
+function optimizeBodyImageBuffer(fileBuffer, ext) {
+  // Normalize WEBP -> PNG and downscale oversized (>1080px wide) infographics so WeChat CDN
+  // /640?from=appmsg dynamic transcoding finishes instantaneously instead of timing out cold in App.
+  if (ext === 'gif') return { buffer: fileBuffer, ext, resized: false };
+  const scratchDir = process.env.TMPDIR || '/home/ubuntu/.hermes/cache/scratch';
+  try { fs.mkdirSync(scratchDir, { recursive: true }); } catch {}
+  const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const tmpIn = path.join(scratchDir, `wx_opt_in_${stamp}.${ext || 'png'}`);
+  const outExt = (ext === 'jpg' || ext === 'jpeg') ? 'jpg' : 'png';
+  const tmpOut = path.join(scratchDir, `wx_opt_out_${stamp}.${outExt}`);
   try {
-    const cached = getCachedImageUrl(src);
-    if (cached) {
-      console.log(`[WeChat] Using cached WeChat CDN url for: ${src}`);
-      return cached;
+    fs.writeFileSync(tmpIn, fileBuffer);
+    const pyCode = [
+      'import sys',
+      'from PIL import Image',
+      'src, dst, fmt = sys.argv[1], sys.argv[2], sys.argv[3]',
+      'im = Image.open(src)',
+      'w, h = im.size',
+      'need_save = (src.lower().endswith(".webp") or w > 1080)',
+      'if not need_save:',
+      '    print(f"KEEP {w} {h}")',
+      'else:',
+      '    if w > 1080:',
+      '        nh = max(1, round(h * 1080 / w))',
+      '        im = im.resize((1080, nh), Image.Resampling.LANCZOS)',
+      '        w, h = 1080, nh',
+      '    if fmt == "jpg":',
+      '        if im.mode not in ("RGB", "L"):',
+      '            im = im.convert("RGB")',
+      '        im.save(dst, "JPEG", quality=90, optimize=True)',
+      '    else:',
+      '        if im.mode == "P":',
+      '            im = im.convert("RGBA")',
+      '        im.save(dst, "PNG", optimize=True)',
+      '    print(f"RESIZED {w} {h}")',
+    ].join('\n');
+    const out = execFileSync('python3', ['-c', pyCode, tmpIn, tmpOut, outExt], { encoding: 'utf8', timeout: 20000 }).trim();
+    if (out.startsWith('RESIZED') && fs.existsSync(tmpOut)) {
+      const optBuf = fs.readFileSync(tmpOut);
+      console.log(`[WeChat] Optimized image for fast CDN transcoding (${out}, ${(fileBuffer.length / 1024).toFixed(0)}KB -> ${(optBuf.length / 1024).toFixed(0)}KB)`);
+      return { buffer: optBuf, ext: outExt, resized: true };
+    }
+  } catch (e) {
+    console.warn(`[WeChat] Image optimization skipped (${e.message}), using original buffer.`);
+  } finally {
+    try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
+    try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}
+  }
+  return { buffer: fileBuffer, ext, resized: false };
+}
+
+async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false, bypassCache = false } = {}) {
+  try {
+    if (!bypassCache) {
+      const cached = getCachedImageUrl(src);
+      if (cached) {
+        const probe = await fetchAndVerifyWechatImageUrl(cached, 2);
+        if (probe.ok) {
+          console.log(`[WeChat] Using verified cached WeChat CDN url for: ${src}`);
+          return cached;
+        }
+        console.warn(`[WeChat] Cached CDN url failed verification (${probe.reason}), re-uploading: ${src}`);
+      }
     }
 
     let fileBuffer;
@@ -390,7 +498,9 @@ async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false }
 
     if (src.startsWith('http://') || src.startsWith('https://')) {
       console.log(`[WeChat] Downloading external image (IPv4): ${src}`);
-      const tmpDownload = `/tmp/wx_dl_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      const scratchDir = process.env.TMPDIR || '/home/ubuntu/.hermes/cache/scratch';
+      try { fs.mkdirSync(scratchDir, { recursive: true }); } catch {}
+      const tmpDownload = path.join(scratchDir, `wx_dl_${Date.now()}_${Math.random().toString(36).slice(2)}`);
       execSync(`curl -4 -sS -L --max-time 15 -H "Referer: https://www.luogu.com.cn/" -H "User-Agent: Mozilla/5.0" ${JSON.stringify(src)} -o ${JSON.stringify(tmpDownload)}`);
       fileBuffer = fs.readFileSync(tmpDownload);
       try { fs.unlinkSync(tmpDownload); } catch {}
@@ -414,17 +524,13 @@ async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false }
     }
 
     let ext = path.extname(fileName).toLowerCase().replace('.', '') || 'png';
-    // WeChat uploadimg only accepts JPG/PNG; convert WEBP to PNG automatically
-    if (ext === 'webp') {
-      const tmpWebp = `/tmp/wx_in_${Date.now()}.webp`;
-      const tmpPng = `/tmp/wx_out_${Date.now()}.png`;
-      fs.writeFileSync(tmpWebp, fileBuffer);
-      execSync(`python3 -c "from PIL import Image; Image.open('${tmpWebp}').convert('RGBA').save('${tmpPng}', 'PNG')"`);
-      fileBuffer = fs.readFileSync(tmpPng);
-      try { fs.unlinkSync(tmpWebp); fs.unlinkSync(tmpPng); } catch {}
+    // Convert WEBP -> PNG and cap oversized width at 1080px for fast WeChat CDN /640 rendering
+    const opt = optimizeBodyImageBuffer(fileBuffer, ext);
+    fileBuffer = opt.buffer;
+    if (ext === 'webp' && opt.ext === 'png') {
       fileName = fileName.replace(/\.webp$/i, '.png');
-      ext = 'png';
     }
+    ext = opt.ext;
     const mime = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : (ext === 'gif' ? 'image/gif' : 'image/png');
 
     console.log(`[WeChat] Uploading article image (${fileName}) to WeChat CDN...`);
@@ -453,6 +559,15 @@ async function resolveAndUploadImage(token, src, { skipMaterialLibrary = false }
 
     if (cdnRes && cdnRes.url) {
       console.log(`[WeChat] Image uploaded successfully -> ${cdnRes.url}`);
+      // Pre-warm both /0 and /640 CDN variants immediately upon upload
+      const warm0 = await fetchAndVerifyWechatImageUrl(cdnRes.url, 3);
+      const url640 = cdnRes.url.replace(/\/0(\?|$)/, '/640$1');
+      const warm640 = url640 !== cdnRes.url ? await fetchAndVerifyWechatImageUrl(url640, 3) : warm0;
+      if (!warm0.ok || !warm640.ok) {
+        console.warn(`[WeChat] Post-upload CDN warm warning: /0=${warm0.ok} (${warm0.reason || warm0.bytes}B), /640=${warm640.ok} (${warm640.reason || warm640.bytes}B)`);
+      } else {
+        console.log(`[WeChat] Pre-warmed CDN variants OK (/0: ${warm0.bytes}B, /640: ${warm640.bytes}B)`);
+      }
       setCachedImageUrl(src, cdnRes.url);
       return cdnRes.url;
     }
@@ -824,12 +939,19 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
     const dimAttrs = dims ? ` data-w="${dims.w}" data-ratio="${dims.ratio}"` : '';
 
     if (token) {
-      const wxUrl = await resolveAndUploadImage(token, src);
-      if (wxUrl) {
-        const imgTag = `<section style="text-align: center; margin: 16px 0;"><img src="${wxUrl}"${dimAttrs} style="width: 100%; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: block;" /></section>`;
-        html = html.replace(fullImg, () => imgTag);
-        continue;
+      let wxUrlRaw = await resolveAndUploadImage(token, src);
+      if (!wxUrlRaw) {
+        // Retry once bypassing cache in case of transient upload error
+        wxUrlRaw = await resolveAndUploadImage(token, src, { bypassCache: true });
       }
+      if (!wxUrlRaw) {
+        throw new Error(`[WeChat] Aborting draft publish: failed to upload body image to WeChat CDN (${src})`);
+      }
+      const wxUrl = wxUrlRaw.replace(/^http:\/\//i, 'https://');
+      const dType = /\.jpe?g/i.test(src) || wxUrl.includes('mmbiz_jpg') ? 'jpeg' : 'png';
+      const imgTag = `<section style="text-align: center; margin: 16px 0;"><img class="rich_pages wxw-img" data-type="${dType}" src="${wxUrl}"${dimAttrs} style="width: 100%; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: block;" /></section>`;
+      html = html.replace(fullImg, () => imgTag);
+      continue;
     }
 
     const fallbackTag = `<section style="text-align: center; margin: 16px 0;"><img src="${src}"${dimAttrs} style="width: 100%; max-width: 100%; height: auto; border-radius: 6px; display: block;" /></section>`;
@@ -898,9 +1020,10 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
 
   let qrCardsHtml = '';
   if (renderedQrCards.length > 0) {
-    const cardsMarkup = renderedQrCards.map((card) =>
-      `<section style="margin: 10px 0; text-align: center; line-height: 0;"><img src="${card.imgUrl}" alt="${card.title}" data-w="900" data-ratio="0.244444" style="width: 100%; max-width: 100%; height: auto; border-radius: 8px; display: block;" /></section>`
-    ).join('');
+    const cardsMarkup = renderedQrCards.map((card) => {
+      const safeUrl = (card.imgUrl || '').replace(/^http:\/\//i, 'https://');
+      return `<p style="margin: 10px 0; text-align: center;"><img class="rich_pages wxw-img" data-type="png" src="${safeUrl}" alt="${card.title}" data-w="900" data-ratio="0.244444" style="width: 100%; max-width: 100%; height: auto; border-radius: 8px; display: block;" /></p>`;
+    }).join('');
     qrCardsHtml = `<section style="margin-bottom: 18px; padding: 14px 14px 10px 14px; background-color: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: left;">` +
       `<p style="font-size: 14.5px; font-weight: bold; color: #1e293b; margin: 0 0 4px 0; line-height: 1.45;">📌 本文配套直达通道（长按识别对应二维码）</p>` +
       `<p style="font-size: 12.5px; color: #64748b; margin: 0 0 10px 0; line-height: 1.55;">微信正文不支持直接点击外链，每张卡片已生成独立直达二维码，<strong>长按对应卡片</strong>即可直达；左下角<strong>「阅读原文」</strong>同步绑定${sourceTitle}。</p>` +
@@ -918,7 +1041,8 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
         </section>`;
   }
 
-  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${metadata.qrcodeUrl ? `<p style="margin: 14px 0 4px 0;"><img src="${metadata.qrcodeUrl}" data-w="258" data-ratio="1.000000" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
+  const safeQrUrl = metadata.qrcodeUrl ? metadata.qrcodeUrl.replace(/^http:\/\//i, 'https://') : '';
+  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${safeQrUrl ? `<p style="margin: 14px 0 4px 0;"><img class="rich_pages wxw-img" data-type="jpeg" src="${safeQrUrl}" data-w="258" data-ratio="1.000000" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
 
   return `
     <section style="font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
@@ -1421,6 +1545,97 @@ async function main() {
     only_fans_can_comment: 0,
   };
 
+  await createOrUpdateDraftWithVerify(token, { updateMediaId, articleObj, wechatTitle, postUrl });
+}
+
+async function verifyAndWarmDraft(token, mediaId, expectedImgCount) {
+  console.log(`[WeChat Verify & Warm] Reading back draft ${mediaId.slice(0, 16)}... via draft/get...`);
+  const getRes = await requestWechatApi(`/cgi-bin/draft/get?access_token=${token}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ media_id: mediaId }),
+  });
+  const newsItem = getRes && Array.isArray(getRes.news_item) ? getRes.news_item[0] : null;
+  if (!newsItem) {
+    throw new Error(`[WeChat Verify & Warm] draft/get returned empty news_item: ${JSON.stringify(getRes)}`);
+  }
+
+  const storedHtml = newsItem.content || '';
+  const thumbUrl = (newsItem.thumb_url || '').replace(/^http:\/\//i, 'https://');
+  const previewUrl = (newsItem.url || '').replace(/^http:\/\//i, 'https://');
+
+  const imgTags = storedHtml.match(/<img\b[^>]*>/gi) || [];
+  const imgUrls = [];
+  for (const tag of imgTags) {
+    const m = tag.match(/\b(?:data-src|src)=["']([^"']+)["']/i);
+    if (m && m[1]) imgUrls.push(m[1].replace(/^http:\/\//i, 'https://'));
+  }
+
+  const issues = [];
+  if (!thumbUrl) issues.push('missing thumb_url');
+  if (imgTags.length < expectedImgCount) {
+    issues.push(`image count dropped by WeChat (${imgTags.length} stored < ${expectedImgCount} submitted)`);
+  }
+  const nonWechatImgs = imgUrls.filter((u) => !u.includes('mmbiz.qpic.cn') && !u.includes('mmbiz.qlogo.cn'));
+  if (nonWechatImgs.length > 0) {
+    issues.push(`non-WeChat image URLs remaining: ${nonWechatImgs.join(', ')}`);
+  }
+  if (storedHtml.includes('<p><p')) issues.push('nested <p><p detected');
+  if (storedHtml.includes('style=""')) issues.push('WeChat stripped inline style to empty style=""');
+
+  // Pre-warm every stored /640?from=appmsg URL, its /0 original, and thumb_url so 订阅号助手 App
+  // never hits cold CDN transcoding on first open.
+  const urlsToWarm = [];
+  if (thumbUrl) urlsToWarm.push({ label: 'thumb', url: thumbUrl });
+  imgUrls.forEach((u, idx) => {
+    urlsToWarm.push({ label: `img[${idx}]/stored`, url: u });
+    const orig = u.replace(/\/640(\?|$)/, '/0$1');
+    if (orig !== u) urlsToWarm.push({ label: `img[${idx}]/orig`, url: orig });
+  });
+
+  const failedImgs = [];
+  let warmedOk = 0;
+  for (const item of urlsToWarm) {
+    const res = await fetchAndVerifyWechatImageUrl(item.url, 3);
+    if (res.ok) {
+      warmedOk++;
+    } else {
+      failedImgs.push(`${item.label}: ${res.reason}`);
+    }
+  }
+
+  // Also trigger one lightweight GET against the official draft preview page to prime WeChat's preview layer
+  if (previewUrl) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      await fetch(previewUrl, {
+        method: 'GET',
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+        },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+    } catch {}
+  }
+
+  if (failedImgs.length > 0) {
+    issues.push(`CDN image fetch failed (${failedImgs.join('; ')})`);
+  }
+
+  if (issues.length > 0) {
+    throw new Error(`[WeChat Verify & Warm] Draft verification FAILED for ${mediaId}: ${issues.join(' | ')}`);
+  }
+
+  console.log(
+    `[WeChat Verify & Warm] ✅ Verified & CDN pre-warmed: ${imgTags.length}/${expectedImgCount} body imgs + thumb_url (${warmedOk}/${urlsToWarm.length} CDN URLs HTTP 200 valid image bytes).`
+  );
+}
+
+async function createOrUpdateDraftWithVerify(token, { updateMediaId, articleObj, wechatTitle, postUrl }) {
+  const expectedImgCount = (articleObj.content.match(/<img\b[^>]*>/gi) || []).length;
+
   if (updateMediaId) {
     const endpoint = `/cgi-bin/draft/update?access_token=${token}`;
     const updRes = await requestWechatApi(endpoint, {
@@ -1431,13 +1646,14 @@ async function main() {
     if (updRes.errcode && updRes.errcode !== 0) {
       throw new Error(`Failed to update WeChat draft: ${JSON.stringify(updRes)}`);
     }
+    await verifyAndWarmDraft(token, updateMediaId, expectedImgCount);
     console.log(`====================================================`);
-    console.log(`🎉 成功原地更新微信公众号草稿！`);
+    console.log(`🎉 成功原地更新微信公众号草稿（已完成回读校验 + CDN 预热）！`);
     console.log(`Article Title: ${wechatTitle}`);
     console.log(`WeChat Media ID: ${updateMediaId}`);
     console.log(`Blog Permalink: ${postUrl}`);
     console.log(`====================================================`);
-    return;
+    return updateMediaId;
   }
 
   const draftPayload = { articles: [articleObj] };
@@ -1454,13 +1670,16 @@ async function main() {
     throw new Error(`Failed to create WeChat draft: ${JSON.stringify(draftRes)}`);
   }
 
+  await verifyAndWarmDraft(token, draftRes.media_id, expectedImgCount);
+
   console.log(`====================================================`);
-  console.log(`🎉 成功推送到微信公众号草稿箱！`);
+  console.log(`🎉 成功推送到微信公众号草稿箱（已完成回读校验 + CDN 预热）！`);
   console.log(`Article Title: ${wechatTitle}`);
   console.log(`WeChat Media ID: ${draftRes.media_id}`);
   console.log(`Blog Permalink: ${postUrl}`);
   console.log(`请在手机“订阅号助手” App 或微信公众平台草稿箱中查看并群发！`);
   console.log(`====================================================`);
+  return draftRes.media_id;
 }
 
 main().catch((err) => {
