@@ -19,7 +19,6 @@ source_url: "https://oi.coderli.com/assess/child-coding-start-check"
 source_label: "《小学几年级学C++？Scratch/Python/C++选课匹配自测》"
 excerpt: "别被机构“三阶全买”焦虑割韭菜！结合CCF GESP官方规则与校内数学进度，3分钟讲透Scratch、Python、C++的区别与分龄选课时间表，附高清一图通与免费自测。"
 description: "面向小学与初中观望家长，用大白话和带中文注释的C++11入门代码讲清Scratch图形化、Python和C++的核心区别、几年级学C++最合适以及报课3大避坑要点，附高清一图通与免登录在线选课匹配自测。"
-canonical: "https://wiki.coderli.com/parents/child-coding-start-scratch-python-cpp-guide/"
 ---
 最近后台和家长群里，被问得最多的问题就是：
 

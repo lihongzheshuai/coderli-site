@@ -39,7 +39,6 @@ promo_links:
     accent: "slate_blue"
 excerpt: "家长唠叨一百遍“记得开 long long、看清单位”，孩子可能左耳进右耳出。周末给娃讲 5 个改变世界科技史的真实低级 Bug：从 37 秒自毁的 3.7 亿美元火箭到 2038 年时间戳危机，故事听完，5 个核心编程坑一辈子忘不掉。"
 description: "盘点阿丽亚娜5号火箭整数溢出、火星气候轨道器单位混用、爱国者导弹浮点误差、哈佛Mark II真实飞蛾Bug及2038年时间戳溢出5个真实科技事故，用孩子爱听的故事讲透C++整数溢出、浮点精度与边界检查基本功。"
-canonical: "https://wiki.coderli.com/parents/weekend-5-famous-coding-bugs-for-kids/"
 ---
 家长平时陪孩子练 C++，嘴上最常念叨的话大概就是那几句：“题目看清单位了吗？”“这题结果很大，记得开 `long long`！”“小括号少打一个怎么又报错了？”
 

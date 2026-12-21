@@ -12,7 +12,6 @@ previewImg: "/images/gesp_tle_mle_cover.png"
 cover: "gesp_tle_mle_cover.png"
 source_url: "https://oi.coderli.com/assess/gesp-2026-12-complexity-tle"
 source_label: "《12 月 GESP 考场“防超时 & 看数据选算法”3 分钟极限测》"
-canonical: "https://wiki.coderli.com/parents/gesp-2026-12-data-range-tle-mle-guide/"
 ---
 很多孩子考完 GESP 走出考场信心满满：“两道编程题我都写出来了，样例全过！”结果一查成绩，第二题只拿了 30 分，评测结果清一色写着 **TLE（时间超限）**、**MLE（内存超限）** 或 **RE（运行时错误）**。
 

@@ -19,7 +19,6 @@ source_url: "https://oi.coderli.com/assess/gesp-2026-12-free-toolkit-check"
 source_label: "《给娃做了个免费信奥闯关平台：OI-Game游戏化备考与GESP规则8题自测》"
 excerpt: "传统题库白底黑字娃坐不住？程序员爸爸自研免费信奥闯关平台OI-Game：240关覆盖GESP 1-8级+108套真题，配错题炼金与每日15分钟冲刺表，零广告不卖课，附高清一图通与免登录8题自测！"
 description: "一线技术爸爸自研免费信奥闯关平台OI-Game指南：240关覆盖GESP 1-8级与108套真题，配带中文注释的C++11上限保护代码、12月26日考前12天每日15分钟冲刺法与高清一图通、免费自测。"
-canonical: "https://wiki.coderli.com/parents/oi-game-free-gesp-platform-guide/"
 ---
 距离 **12 月 26 日** CCF GESP 第 16 次认证只剩 **12 天**了（还没报名的家长抓紧最后 2 天：**12 月 16 日 24:00 报名截止**，**12 月 22 日 9:30** 起开放下载打印准考证）。
 

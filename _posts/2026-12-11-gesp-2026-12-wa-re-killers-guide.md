@@ -19,7 +19,6 @@ source_url: "https://oi.coderli.com/assess/gesp-2026-12-wa-re-killers"
 source_label: "《样例全过一交却0分？GESP编程题6大隐形杀手8题排雷测》"
 excerpt: "为什么孩子在自己电脑上跑通了样例，一交到考场评测机却只拿 0 分或 10 分？把 GESP 1–6 级最隐蔽的 6 大扣分杀手一次排干净，附 1640px 高清排雷一图通与 8 题免费自测！"
 description: "面向 2026 年 12 月 26 日 CCF GESP 1–6 级考生与家长，用通俗例子和带中文注释的 C++11 实测代码拆解“本地样例全过、提交评测 0 分”的 6 大隐形扣分杀手与提交前 2 分钟四步自查法，附 1640px 高清一图通与永久免登录 8 题自测。"
-canonical: "https://wiki.coderli.com/parents/gesp-2026-12-wa-re-killers-guide/"
 ---
 距离 **12 月 26 日** CCF GESP 第 16 次认证只剩 **15 天**（还没报名的家长注意：**12 月 16 日 24:00 报名截止**，12 月 22 日 9:30 起打印准考证）。
 

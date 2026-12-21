@@ -39,7 +39,6 @@ promo_links:
     accent: "muted_indigo"
 excerpt: "距离 12 月 26 日 GESP 认证只剩最后一周，考前弦绷得太紧反而容易慌。趁着周末晚上，和孩子窝在沙发上选 1 部高分计算机与数学科普片松口气！按小学低段到初中分龄整理 6 部宝藏片单与免费不插电资源，收藏慢慢刷。"
 description: "分龄推荐6部适合中小学生与家长周末共赏的高分计算机与数学科普资源：BBC算法的秘密规则、BBC数学的故事、CrashCourse计算机科学速成课、3Blue1Brown视觉数学、CS Unplugged不插电活动与维度数学漫步。"
-canonical: "https://wiki.coderli.com/parents/weekend-6-cs-math-documentaries-for-kids/"
 ---
 距离 **2026 年 12 月 26 日** CCF GESP 第 16 次认证只剩最后一周了。这几天不少家庭都在紧锣密鼓查漏补缺，但弦绷得太紧，孩子反而容易产生倦怠甚至考前紧张。
 

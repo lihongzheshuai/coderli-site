@@ -19,7 +19,6 @@ source_url: "https://oi.coderli.com/assess/gesp-math-readiness-check"
 source_label: "《数学一般能学C++吗？GESP 1-8级数学门槛与起步自测》"
 excerpt: "打破“没学奥数就不能学C++”的焦虑！对照CCF GESP官方认证标准，3分钟拆清1-4级与5-8级真正用到的校内数学知识点，附高清一图通与免费8题起步自测。"
 description: "面向全体信奥家长，用大白话和带中文注释的C++11实测代码讲透CCF GESP 1-8级到底需要几年级校内数学基础、为什么1-4级不需要奥数、5-8级数学如何帮程序提速，附1640px高清一图通与永久免登录自测。"
-canonical: "https://wiki.coderli.com/parents/gesp-math-threshold-1-to-8-guide/"
 ---
 家长群里隔三差五就会有人忧心忡忡地问：
 

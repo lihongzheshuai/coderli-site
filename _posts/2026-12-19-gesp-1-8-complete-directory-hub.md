@@ -42,7 +42,7 @@ promo_links:
     accent: "slate_blue"
 excerpt: "无卖课、无付费墙！一站式汇总 GESP 1~8 级考纲/真题/练习/源码、考前冲刺避坑、CSP/NOIP 真题、周末科普与 4 大免费工具。"
 description: "OneCoder「亲子编程 GESP」永久置顶全套免费学习总目录：一站式直达 CCF GESP 1~8 级考纲、历年真题、分级练习与源码，考前冲刺与避坑急救攻略，CSP-X/CSP-J/NOIP 真题，周末亲子科普，以及 OI-Game、信奥百科 Wiki、算法可视化实验室与 565 份 C++11 开源源码库。"
-canonical: "https://wiki.coderli.com/parents/gesp-1-8-complete-directory-hub/"
+canonical: "https://www.coderli.com/gesp-1-8-complete-directory-hub/"
 ---
 欢迎来到 **OneCoder「亲子编程 GESP」**！为了方便新老朋友一键检索所有免费资料，这里把 **GESP 1~8 级完整考纲/真题/练习/源码**、**考前冲刺与避坑指南**、**CSP / NOIP 竞赛真题**、**周末亲子科普**、**4 大免费学习平台**以及 **22 个微信公众号专题合集**全部汇总在同一张总地图里。
 
@@ -136,11 +136,11 @@ canonical: "https://wiki.coderli.com/parents/gesp-1-8-complete-directory-hub/"
 - **微信科普合集直达**：[信奥业余科普合集（30篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4422596275498418190#wechat_redirect) · [家长备考与提分指南（20篇）](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4804251492214161409#wechat_redirect)
 - **Wiki 通识连载**：[计算机历史 8 讲](https://wiki.coderli.com/cs/history/) · [C++ 奇妙之旅 21 讲](https://wiki.coderli.com/cs/cpp/)
 - **周末亲子趣味拓展精选**：
-  - [炸掉 3.7 亿美元火箭的 5 个低级 Bug，孩子看完再也不忘开 `long long`](https://wiki.coderli.com/parents/weekend-5-famous-coding-bugs-for-kids/)
-  - [周末不开电脑也能练算法！4 个饭桌就能玩的信奥思维游戏](https://wiki.coderli.com/parents/weekend-4-unplugged-algorithm-family-games/)
-  - [玩扫雷也能学编程？游戏和地铁导航背后的 3 个信奥算法](https://wiki.coderli.com/parents/weekend-algorithms-in-minesweeper-and-subway/)
-  - [别只会算鸡兔同笼！周末 10 分钟带娃用 35 行 C++ 写猜数字游戏](https://wiki.coderli.com/parents/weekend-cpp-35-lines-guess-number-game/)
-  - [考前周末松口气！6 部适合全家看的计算机与数学科普片单](https://wiki.coderli.com/parents/weekend-6-cs-math-documentaries-for-kids/)
+  - [炸掉 3.7 亿美元火箭的 5 个低级 Bug，孩子看完再也不忘开 `long long`](https://www.coderli.com/weekend-5-famous-coding-bugs-for-kids/)
+  - [周末不开电脑也能练算法！4 个饭桌就能玩的信奥思维游戏](https://www.coderli.com/weekend-4-unplugged-algorithm-family-games/)
+  - [玩扫雷也能学编程？游戏和地铁导航背后的 3 个信奥算法](https://www.coderli.com/weekend-algorithms-in-minesweeper-and-subway/)
+  - [别只会算鸡兔同笼！周末 10 分钟带娃用 35 行 C++ 写猜数字游戏](https://www.coderli.com/weekend-cpp-35-lines-guess-number-game/)
+  - [考前周末松口气！6 部适合全家看的计算机与数学科普片单](https://www.coderli.com/weekend-6-cs-math-documentaries-for-kids/)
 
 ## 六、加入学习交流群与电脑端阅读
 

@@ -19,7 +19,6 @@ source_url: "https://oi.coderli.com/assess/parent-companion-prep-plan"
 source_label: "《不懂代码怎么陪考GESP？家长陪考力与亲子共读8题自测》"
 excerpt: "家长完全不懂C++，怎么在家陪娃备考GESP？不用催刷题，记住每天15分钟「5-5-5」陪考法、用“小老师讲错题”和“代小数字排错”，附免费工具清单与8题免登录自测！"
 description: "面向不懂代码的信奥陪考家长，用大白话和带中文注释的C++11实测代码讲透每天15分钟「5-5-5」GESP高效复习法、费曼小老师复盘、零成本免费工具清单与3大避坑误区，附1640px高清一图通与永久免登录自测。"
-canonical: "https://wiki.coderli.com/parents/parent-zero-code-gesp-prep-guide/"
 ---
 距离 **12 月 26 日** CCF GESP 认证越来越近，很多非计算机专业的家长都陷在同一种无力感里：
 

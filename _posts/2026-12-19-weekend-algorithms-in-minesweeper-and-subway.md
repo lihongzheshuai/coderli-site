@@ -39,7 +39,6 @@ promo_links:
     accent: "muted_indigo"
 excerpt: "很多孩子觉得学编程就是枯燥算鸡兔同笼和刷试卷，其实他们每天玩的游戏、出门坐的地铁，底层全是 GESP 和 CSP 正在学的经典算法！周末拆解扫雷八邻域计数、点开大片空白的 BFS 扩散和地铁导航最短路。"
 description: "拆解扫雷数字提示、扫雷空白连锁展开及地铁导航路线规划背后的三大信奥算法：二维数组与方向数组dx/dy、BFS广度优先搜索洪水填充、图论Dijkstra最短路，附可编译C++11八方向扫雷计数代码与可视化体验。"
-canonical: "https://wiki.coderli.com/parents/weekend-algorithms-in-minesweeper-and-subway/"
 ---
 不少刚开始学编程的孩子，心里都会冒出一个问号：“爸爸妈妈，我学这些数组、循环和搜索，除了考试拿证，平时生活里到底用在哪儿呀？”
 

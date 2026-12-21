@@ -14,7 +14,6 @@ previewImg: "/images/gesp_tools_cover.png"
 cover: "gesp_tools_cover.png"
 source_url: "https://wiki.coderli.com/tools/"
 source_label: "《GESP / CSP-J 免费算法可视化工具箱》"
-canonical: "https://wiki.coderli.com/parents/gesp-free-algorithm-visualizer-tools/"
 ---
 距离 **12 月 26 日** CCF GESP 第 16 次认证只剩最后 **10 天** 了。
 

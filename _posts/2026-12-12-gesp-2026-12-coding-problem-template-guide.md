@@ -19,7 +19,6 @@ source_url: "https://oi.coderli.com/assess/gesp-2026-12-coding-problem-template"
 source_label: "《不会满分别交白卷！GESP编程题四步保底拿部分分8题实战测》"
 excerpt: "考场读完 GESP 编程题大脑一片空白怎么办？千万别交白卷！用「四步保底模板」先靠暴力法稳拿 40%–60% 部分分，及格率直接翻倍，附 1640px 高清一图通与免费 8 题实战测！"
 description: "面向 2026 年 12 月 26 日 CCF GESP 1–5 级考生与家长，用通俗例子和带中文注释的 C++11 实测代码拆解编程大题「先写暴力拿部分分」的四步保底模板与考场时间节奏，附 1640px 高清一图通与永久免登录 8 题实战自测。"
-canonical: "https://wiki.coderli.com/parents/gesp-2026-12-coding-problem-template-guide/"
 ---
 距离 **12 月 26 日** CCF GESP 第 16 次认证整整还剩 **14 天**（还没报名的家长注意：**12 月 16 日 24:00 报名截止**，12 月 22 日 9:30 起开放打印准考证）。
 

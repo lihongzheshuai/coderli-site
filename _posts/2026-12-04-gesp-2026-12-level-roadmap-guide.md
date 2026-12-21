@@ -15,7 +15,6 @@ cover: "gesp_roadmap_decision_cover.png"
 source_url: "https://oi.coderli.com/assess/gesp-2026-12-level-readiness"
 source_label: "《3分钟测娃GESP定级与跳级/免初赛准备度》"
 description: "依据 CCF 2026 官方最新规则，一图讲清 GESP 90分跳级与锁级红线、C++ 7级≥80 / 8级≥60免CSP-J初赛门槛、1-8级真实难度陡坡与家长避坑路线，附免费3分钟在线定级自测。"
-canonical: "https://wiki.coderli.com/parents/gesp-2026-12-level-roadmap-guide/"
 ---
 每次 GESP 报名和出分前后，家长群里问得最多的就是这两个问题：
 

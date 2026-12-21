@@ -39,7 +39,6 @@ promo_links:
     accent: "muted_indigo"
 excerpt: "不少孩子学了半年 C++，天天在黑框里算 A+B 和鸡兔同笼，总觉得编程枯燥没成就感。其实只需 GESP 1 级学过的 while 和 if，周末花 10 分钟就能写出一个 35 行的猜数字对战小游戏，拉上爸妈直接开玩！"
 description: "零门槛GESP 1-2级C++11周末实战项目：仅用while循环、if分支和rand随机数写出35行可运行的1到100猜数字终端小游戏，附全中文注释源码、运行示例与3个循序渐进的亲子改造挑战。"
-canonical: "https://wiki.coderli.com/parents/weekend-cpp-35-lines-guess-number-game/"
 ---
 好多家长跟我吐槽：“娃学了几个月 C++ 了，可每天打开电脑敲的不是算长方形周长，就是算鸡兔同笼、打印星星三角形。娃前两天突然问我——学 C++ 什么时候才能做出一个**真的能玩的东西**呀？”
 

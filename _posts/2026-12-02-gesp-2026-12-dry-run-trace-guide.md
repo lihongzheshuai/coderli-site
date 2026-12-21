@@ -12,7 +12,6 @@ previewImg: "/images/gesp_dry_run_cover.png"
 cover: "gesp_dry_run_cover.png"
 source_url: "https://oi.coderli.com/assess/gesp-2026-12-dry-run-trace"
 source_label: "《12 月 GESP 考场“读程序写结果”反直觉防坑测》"
-canonical: "https://wiki.coderli.com/parents/gesp-2026-12-dry-run-trace-guide/"
 ---
 每年 GESP 考完查分，最让家长和孩子拍大腿的往往不是编程压轴题，而是前面 **50 分的客观题（单选 30 分 + 判断 20 分）**。
 

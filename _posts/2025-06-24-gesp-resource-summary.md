@@ -13,7 +13,7 @@ tags: [GESP, C++, 考纲精讲, 真题题解, OI-Game, 备考攻略]
 description: 汇总 OneCoder 信奥全矩阵 740+ 篇 GESP C++ 1-8 级考纲精讲、27 篇家长陪考与考前攻略、2023-2026 历年真题全解、6 大免费算法可视化工具及 OI-Game 代码除虫与 240 关闯关平台。
 ---
 
-> **🚀 2026年12月全站架构升级公告**：为让学习体验更专注、更系统，OneCoder 已将 **GESP / CSP / NOIP 全部最新考纲精讲、每日新增题解、家长备考攻略与 6 大算法可视化工具** 全面升级至独立垂直百科站 👉 [**OneCoder 信奥 Wiki（wiki.coderli.com）**](https://wiki.coderli.com/)！本页将永久保留并同步更新，作为全网一站式总目录为您提供直达入口。
+> **🚀 2026年12月全站架构升级公告**：为让学习体验更专注、更系统，OneCoder 已将 **GESP / CSP / NOIP 全部最新考纲精讲、每日新增题解、6 大算法可视化工具** 全面升级至独立垂直百科站 👉 [**OneCoder 信奥 Wiki（wiki.coderli.com）**](https://wiki.coderli.com/)！本页将永久保留并同步更新，作为全网一站式总目录为您提供直达入口。
 >
 > **📌 资源库状态**：最后更新 **2026年12月19日** ｜ 已收录 **740+ 篇** GESP/CSP 原创文章（含 48 篇考纲梳理、55 篇高频难点精讲、27 篇家长陪考与考场提分指南、历年官方真题全解与 350+ 篇分级题解），配套 **6 大免费算法可视化工具** 与 **OI-Game 240 关免费闯关 & 代码除虫答案库**。建议收藏本页或直接收藏 `wiki.coderli.com`！
 
@@ -26,9 +26,9 @@ description: 汇总 OneCoder 信奥全矩阵 740+ 篇 GESP C++ 1-8 级考纲精�
 | 学习场景 | 平台 / 直达入口 | 核心特点与推荐用法 |
 | --- | --- | --- |
 | **📚 信奥核心主阵地（首推）** | [**OneCoder 信奥 Wiki（wiki.coderli.com）**](https://wiki.coderli.com/) | **每日持续更新**：目录树式电子教材排版，覆盖 `1–8 级考纲精讲 / 每日新增洛谷题解 / 官方真题 / CSP / NOIP`，无干扰沉浸阅读。 |
-| **👨‍👩‍👧 家长陪考与考前冲刺** | [**Wiki · 家长备考独立专栏（wiki.coderli.com/parents/）**](https://wiki.coderli.com/parents/) | **27 篇高赞实战指南**：涵盖报名与跳级规则、考前 7 天冲刺表、零基础家长 15 分钟陪考法、考场排雷清单与周末亲子启蒙。 |
+| **👨‍👩‍👧 家长陪考与考前冲刺** | [**公众号合集 · 家长备考与提分指南**](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4804251492214161409#wechat_redirect) | **27 篇高赞实战指南**：涵盖报名与跳级规则、考前 7 天冲刺表、零基础家长 15 分钟陪考法、考场排雷清单与周末亲子启蒙。 |
 | **🧪 免登录算法可视化实验室** | [**6 大免费算法可视化工具箱（wiki.coderli.com/tools/）**](https://wiki.coderli.com/tools/) | **100% 免费免登录**：进制与原反补码、位运算、ASCII 字符、六大排序与二分动画、迷宫 BFS/DFS 最短路、复杂度防 TLE 演示。 |
-| **🎮 互动刷题与代码除虫** | [**OI-Game 闯关站（oi.coderli.com）**](https://oi.coderli.com/) ｜ [**代码除虫答案库**](https://oi.coderli.com/debug-answers/) | 覆盖 GESP 1–8 级 **240 关** 闯关、**每日悬赏除虫**、全真模考与公众号小绿书《代码除虫》全期逐关解析。[👉 使用指南](https://wiki.coderli.com/parents/oi-game-free-gesp-platform-guide/) |
+| **🎮 互动刷题与代码除虫** | [**OI-Game 闯关站（oi.coderli.com）**](https://oi.coderli.com/) ｜ [**代码除虫答案库**](https://oi.coderli.com/debug-answers/) | 覆盖 GESP 1–8 级 **240 关** 闯关、**每日悬赏除虫**、全真模考与公众号小绿书《代码除虫》全期逐关解析。[👉 使用指南](https://www.coderli.com/oi-game-free-gesp-platform-guide/) |
 | **💻 开源 C++11 参考代码** | [**GitHub · yummy-code**](https://github.com/lihongzheshuai/yummy-code) | 全站题解与考纲示例代码开源托管，统一遵循 **严格 C++11 标准** 并附清晰中文注释，方便本地对照实测。 |
 ---
 
@@ -51,42 +51,42 @@ description: 汇总 OneCoder 信奥全矩阵 740+ 篇 GESP C++ 1-8 级考纲精�
 
 ## 三、家长必看与考前避坑（信奥成长指南）
 
-很多孩子不是学不会算法，而是**路线走偏**或**考场踩了隐形坑**。以下精选实战指南（全集 27 篇均已入驻 [**Wiki 家长备考专栏**](https://wiki.coderli.com/parents/)）按最关心的 3 类场景整理：
+很多孩子不是学不会算法，而是**路线走偏**或**考场踩了隐形坑**。以下精选实战指南（全集 27 篇均已入驻 [**公众号「家长备考与提分指南」合集**](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4804251492214161409#wechat_redirect)）按最关心的 3 类场景整理：
 
 ### 3.1 规划与选路（启蒙、数学门槛与跳级规则）
 
 | 专题方向 | 文章链接 |
 | --- | --- |
-| 路线启蒙 | [小学几年级学 C++ 最合适？别盲报图形化和 Python](https://wiki.coderli.com/parents/child-coding-start-scratch-python-cpp-guide/) |
-| 数学门槛 | [数学一般能学 C++ 和信奥吗？1–8 级门槛一图看懂](https://wiki.coderli.com/parents/gesp-math-threshold-1-to-8-guide/) |
-| 跳级与免初赛 | [GESP 考级值不值得跳级？几级免 CSP-J 初赛？家长一图看懂](https://wiki.coderli.com/parents/gesp-2026-12-level-roadmap-guide/) |
-| 时代认知 | [AI 都会写代码了，孩子还用学 C++ 和 GESP 吗？](https://wiki.coderli.com/parents/ai-era-why-learn-cpp-gesp-guide/) |
-| 亲子实战复盘 | [【亲子编程 GESP CSP】亲子学、教之路的回顾交流](https://wiki.coderli.com/parents/gesp-common-dad-struggle/) |
+| 路线启蒙 | [小学几年级学 C++ 最合适？别盲报图形化和 Python](https://www.coderli.com/child-coding-start-scratch-python-cpp-guide/) |
+| 数学门槛 | [数学一般能学 C++ 和信奥吗？1–8 级门槛一图看懂](https://www.coderli.com/gesp-math-threshold-1-to-8-guide/) |
+| 跳级与免初赛 | [GESP 考级值不值得跳级？几级免 CSP-J 初赛？家长一图看懂](https://www.coderli.com/gesp-2026-12-level-roadmap-guide/) |
+| 时代认知 | [AI 都会写代码了，孩子还用学 C++ 和 GESP 吗？](https://www.coderli.com/ai-era-why-learn-cpp-gesp-guide/) |
+| 亲子实战复盘 | [【亲子编程 GESP CSP】亲子学、教之路的回顾交流](https://www.coderli.com/gesp-common-dad-struggle/) |
 
 ### 3.2 家庭陪考与工具提效
 
 | 专题方向 | 文章链接 |
 | --- | --- |
-| 免费闯关刷题 | [给娃做了个免费信奥闯关平台，刷 GESP 像打游戏！](https://wiki.coderli.com/parents/oi-game-free-gesp-platform-guide/) |
-| 零基础陪考法 | [家长不懂代码怎么陪考 GESP？每天 15 分钟复习法](https://wiki.coderli.com/parents/parent-zero-code-gesp-prep-guide/) |
+| 免费闯关刷题 | [给娃做了个免费信奥闯关平台，刷 GESP 像打游戏！](https://www.coderli.com/oi-game-free-gesp-platform-guide/) |
+| 零基础陪考法 | [家长不懂代码怎么陪考 GESP？每天 15 分钟复习法](https://www.coderli.com/parent-zero-code-gesp-prep-guide/) |
 | 1–5 级全局备考 | [GESP 1–5 级编程题核心考点与备考攻略及真题分类](https://www.coderli.com/gesp-common-levels-1-5-guide/) |
 
 ### 3.3 考前排雷与考场保底拿分
 
 | 专题方向 | 文章链接 |
 | --- | --- |
-| 客观题读程序 | [12 月 GESP 考前必看：50 分客观题总栽在“读程序”？这 6 段反直觉 C++ 代码常算错](https://wiki.coderli.com/parents/gesp-2026-12-dry-run-trace-guide/) |
-| 1–2 级防失误 | [GESP 1–2 级这 6 个低级失误，考场白丢 20 分！](https://wiki.coderli.com/parents/gesp-1-2-silly-mistakes-guide/) |
-| 2 级嵌套破局 | [GESP 2 级循环嵌套总写乱？用电影院选座 3 步秒懂](https://wiki.coderli.com/parents/gesp-2-nested-loop-patterns-guide/) |
-| 3–4 级数组串 | [GESP 3–4 级数组字符串总出错？用储物柜一次讲透](https://wiki.coderli.com/parents/gesp-3-4-array-string-guide/) |
-| 样例过却 0 分 | [样例全过却拿 0 分？GESP 编程题 6 大隐形杀手排雷](https://wiki.coderli.com/parents/gesp-2026-12-wa-re-killers-guide/) |
-| 保底拿部分分 | [不会满分别交白卷！GESP 编程题四步保底拿部分分](https://wiki.coderli.com/parents/gesp-2026-12-coding-problem-template-guide/) |
-| 考前 7 天冲刺 | [距 GESP 剩 7 天别盲刷！60 分保底与 90 分跳级表](https://wiki.coderli.com/parents/gesp-2026-12-last-week-plan-guide/) |
-| 自主排错法 | [代码一报错就喊爸妈？教娃 3 分钟自主排错四步法](https://wiki.coderli.com/parents/gesp-2026-12-self-debug-4steps-guide/) |
-| 考场 10 大函数 | [GESP 写题总慢半拍？考场最救命的 10 个 C++ 函数](https://wiki.coderli.com/parents/gesp-2026-12-cpp-10-essential-functions-sheet/) |
-| 审题防漏条件 | [孩子写题总漏条件？GESP「圈画三要素」1 分钟避坑](https://wiki.coderli.com/parents/gesp-2026-12-reading-constraints-3-steps-guide/) |
-| 可视化神器 | [考前 10 天！给 GESP 孩子做了 6 个免费算法可视化工具](https://wiki.coderli.com/parents/gesp-free-algorithm-visualizer-tools/) |
-| 周末亲子启蒙 | [👉 查看全部 27 篇家长陪考与周末算法启蒙专栏（wiki.coderli.com/parents/）](https://wiki.coderli.com/parents/) |
+| 客观题读程序 | [12 月 GESP 考前必看：50 分客观题总栽在“读程序”？这 6 段反直觉 C++ 代码常算错](https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/) |
+| 1–2 级防失误 | [GESP 1–2 级这 6 个低级失误，考场白丢 20 分！](https://www.coderli.com/gesp-1-2-silly-mistakes-guide/) |
+| 2 级嵌套破局 | [GESP 2 级循环嵌套总写乱？用电影院选座 3 步秒懂](https://www.coderli.com/gesp-2-nested-loop-patterns-guide/) |
+| 3–4 级数组串 | [GESP 3–4 级数组字符串总出错？用储物柜一次讲透](https://www.coderli.com/gesp-3-4-array-string-guide/) |
+| 样例过却 0 分 | [样例全过却拿 0 分？GESP 编程题 6 大隐形杀手排雷](https://www.coderli.com/gesp-2026-12-wa-re-killers-guide/) |
+| 保底拿部分分 | [不会满分别交白卷！GESP 编程题四步保底拿部分分](https://www.coderli.com/gesp-2026-12-coding-problem-template-guide/) |
+| 考前 7 天冲刺 | [距 GESP 剩 7 天别盲刷！60 分保底与 90 分跳级表](https://www.coderli.com/gesp-2026-12-last-week-plan-guide/) |
+| 自主排错法 | [代码一报错就喊爸妈？教娃 3 分钟自主排错四步法](https://www.coderli.com/gesp-2026-12-self-debug-4steps-guide/) |
+| 考场 10 大函数 | [GESP 写题总慢半拍？考场最救命的 10 个 C++ 函数](https://www.coderli.com/gesp-2026-12-cpp-10-essential-functions-sheet/) |
+| 审题防漏条件 | [孩子写题总漏条件？GESP「圈画三要素」1 分钟避坑](https://www.coderli.com/gesp-2026-12-reading-constraints-3-steps-guide/) |
+| 可视化神器 | [考前 10 天！给 GESP 孩子做了 6 个免费算法可视化工具](https://www.coderli.com/gesp-free-algorithm-visualizer-tools/) |
+| 周末亲子启蒙 | [👉 查看全部 27 篇公众号「家长备考与提分指南」合集](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNzcyNTk3NA==&action=getalbum&album_id=4804251492214161409#wechat_redirect) |
 
 ---
 
@@ -499,7 +499,7 @@ description: 汇总 OneCoder 信奥全矩阵 740+ 篇 GESP C++ 1-8 级考纲精�
 
 1. **交互式刷题 & 全真模考（最高效）**：直接前往 [**OI-Game 免费信奥闯关平台（oi.coderli.com）**](https://oi.coderli.com/)，支持自动判分、逐题详解、错题本反复重刷与 90/120 分钟计时模考。
 2. **本站精选客观题解析**：
-   - [12 月 GESP 考前必看：50 分客观题总栽在“读程序”？这 6 段反直觉 C++ 代码常算错](https://wiki.coderli.com/parents/gesp-2026-12-dry-run-trace-guide/)
+   - [12 月 GESP 考前必看：50 分客观题总栽在“读程序”？这 6 段反直觉 C++ 代码常算错](https://www.coderli.com/gesp-2026-12-dry-run-trace-guide/)
    - [【GESP】C++ 2025年6月一级考试-客观题真题解析](https://www.coderli.com/gesp-1-analysis-of-real-questions-202506/)
    - [【GESP】C++ 2025年3月三级考试-客观题真题解析](https://www.coderli.com/gesp-3-analysis-of-real-questions-202503/)
 
