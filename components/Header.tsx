@@ -189,7 +189,7 @@ export default function Header(_props: HeaderProps) {
               <span className="flex items-center gap-2 min-w-0">
                 <Search className="w-3.5 h-3.5 flex-shrink-0" />
                 <span className="truncate">
-                  搜索文章、技术栈或题号…
+                  搜索全站…
                 </span>
               </span>
               <kbd className="wb-kbd">⌘K</kbd>
