@@ -287,9 +287,9 @@ async function publishNewspicDraft({
   }
 
   const cleanTitle = fitNewspicTitle(title, 20);
-  // Newspic body supports pure plain text (strip accidental HTML tags, normalize line endings)
+  // Newspic body supports pure plain text (strip accidental HTML tags without eating C++ << / >> or templates)
   const cleanContent = String(content || '')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<\/?(?:p|div|span|section|br|hr|strong|em|b|i|u|a|img|ul|ol|li|h[1-6]|pre|code|blockquote|table|thead|tbody|tr|td|th|style|script)\b[^>]*\/?>/gi, '')
     .replace(/\r\n/g, '\n')
     .trim();
 
