@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { BookOpen, Trophy, Code2, Cpu, Monitor, Database } from 'lucide-react';
+import { BookOpen, Trophy, Code2, Cpu, Monitor, Database, ArrowUpRight } from 'lucide-react';
 import { getAllPosts, sortPostsWithPinnedFirst, toPostCardMeta } from '@/lib/posts';
 import GoogleAd from '@/components/GoogleAd';
 import TopicPostList from '@/components/TopicPostList';
@@ -197,6 +197,62 @@ export default function TopicPage({ params }: { params: { topic: string } }) {
         <span>/</span>
         <span className="text-[var(--ink-primary)] font-medium">{meta.name}</span>
       </nav>
+
+      {/* Prominent Migration Banner for Historical GESP / CSP Topic Archives */}
+      {(params.topic === 'gesp' || params.topic === 'csp') && (
+        <section
+          aria-label="信奥专栏已迁至独立新站"
+          className="rounded-[10px] px-4 py-3.5 sm:px-5 sm:py-4 mb-5 border-l-[4px]"
+          style={{
+            backgroundColor: 'var(--contest-bg)',
+            borderLeftColor: 'var(--contest-fg)',
+            boxShadow: 'inset 0 0 0 1px var(--contest-bd)',
+          }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-amber-700 text-white dark:bg-amber-400 dark:text-slate-950"
+                >
+                  旧站归档专栏
+                </span>
+                <strong className="text-[14px] font-bold text-[var(--ink-primary)]">
+                  本页仅保留历史文章归档，最新 GESP / CSP / NOIP 内容已整体迁至 OneCoder 信奥 Wiki
+                </strong>
+              </div>
+              <p className="text-[12.5px] text-[var(--ink-secondary)] leading-relaxed">
+                新站按 1–8 级电子教材目录排版，每日持续更新考纲精讲与洛谷题解，并配套 6 大免费算法可视化交互工具与 OI-Game 240 关闯关。
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={params.topic === 'csp' ? 'https://wiki.coderli.com/csp/?utm_source=coderli_topic' : 'https://wiki.coderli.com/gesp/?utm_source=coderli_topic'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[7px] text-[12.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-90"
+                style={{
+                  backgroundColor: 'var(--brand)',
+                  color: 'var(--brand-cta-text)',
+                }}
+              >
+                <span>前往信奥 Wiki 新站</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://oi.coderli.com/?utm_source=coderli_topic"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-[7px] text-[12.5px] font-semibold whitespace-nowrap bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:text-[var(--brand)] transition-colors"
+                style={{ boxShadow: '0 0 0 1px var(--border-strong)' }}
+              >
+                <span>OI-Game 刷题</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Topic Header */}
       <div className="wb-card p-5 sm:p-6 mb-6">

@@ -357,7 +357,7 @@ export default function WorkbenchHome({
                   OneCoder 信奥 Wiki
                 </div>
                 <div className="text-[11px] text-[var(--ink-muted)] truncate mt-0.5">
-                  GESP/CSP 考纲 · 真题 · 家长备考
+                  GESP/CSP 考纲 · 真题 · 算法工具
                 </div>
               </div>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--brand)] flex-shrink-0 mt-0.5" />
@@ -425,6 +425,69 @@ export default function WorkbenchHome({
           RIGHT MAIN PURE ENGINEERING WORKBENCH PANE
          ========================================================= */}
       <div className="px-3 sm:px-5 lg:px-7 py-4 lg:py-5 min-w-0">
+        {/* Global Pinned Migration Notice Banner (Visible Above the Fold on Desktop & Mobile) */}
+        <section
+          aria-label="信奥专栏迁移公告"
+          className="rounded-[10px] px-4 py-3.5 sm:px-5 sm:py-4 mb-4 border-l-[4px]"
+          style={{
+            backgroundColor: 'var(--contest-bg)',
+            borderLeftColor: 'var(--contest-fg)',
+            boxShadow: 'inset 0 0 0 1px var(--contest-bd)',
+          }}
+        >
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-bold tracking-[0.02em] bg-amber-700 text-white dark:bg-amber-400 dark:text-slate-950"
+                >
+                  站点分流公告
+                </span>
+                <span className="text-[14px] sm:text-[14.5px] font-bold text-[var(--ink-primary)] leading-snug">
+                  寻找 GESP / CSP / NOIP 考纲与题解？信奥专栏已整体升级至独立百科新站
+                </span>
+              </div>
+              <p className="text-[12.5px] text-[var(--ink-secondary)] leading-relaxed">
+                主站 <strong className="font-mono text-[var(--ink-primary)]">www.coderli.com</strong> 现专注 AI 工程、Java/Spring 与数据库后端实战；全部最新 GESP 1–8 级考纲、每日洛谷题解与 6 大免费算法可视化工具均集中更新于{' '}
+                <strong className="font-mono text-[var(--brand)]">wiki.coderli.com</strong>，本站保留历史信奥归档供查阅。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href="https://wiki.coderli.com/?utm_source=coderli_home_notice"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[7px] text-[12.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-90"
+                style={{
+                  backgroundColor: 'var(--brand)',
+                  color: 'var(--brand-cta-text)',
+                }}
+              >
+                <span>前往信奥 Wiki（新站）</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://oi.coderli.com/?utm_source=coderli_home_notice"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-[7px] text-[12.5px] font-semibold whitespace-nowrap bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:text-[var(--brand)] transition-colors"
+                style={{ boxShadow: '0 0 0 1px var(--border-strong)' }}
+              >
+                <span>OI-Game 刷题</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <Link
+                href="/topics/gesp/"
+                prefetch={false}
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-[7px] text-[12px] font-semibold whitespace-nowrap text-[var(--contest-fg)] hover:underline"
+              >
+                <span>历史信奥归档（旧 · {legacyOiTotal} 篇）→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Editorial Engineering Masthead + KPI Tiles */}
         <div className="wb-masthead p-4 sm:p-5 lg:p-6 mb-5">
           <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-4">

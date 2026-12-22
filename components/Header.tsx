@@ -116,6 +116,10 @@ export default function Header(_props: HeaderProps) {
   const isAi = pathname.startsWith('/topics/ai');
   const isJava = pathname.startsWith('/topics/java');
   const isDatabase = pathname.startsWith('/topics/database');
+  const isGespLegacy =
+    pathname.startsWith('/topics/gesp') ||
+    pathname.startsWith('/topics/csp') ||
+    pathname.startsWith('/categories/GESP');
   const isArchives = pathname.startsWith('/archives');
   const isCustomScale = fontScale !== DEFAULT_FONT_SCALE;
   const canShrink = fontScale > MIN_SCALE;
@@ -185,7 +189,7 @@ export default function Header(_props: HeaderProps) {
               <span className="flex items-center gap-2 min-w-0">
                 <Search className="w-3.5 h-3.5 flex-shrink-0" />
                 <span className="truncate">
-                  搜索 AI Agent、Spring Boot、SQL 优化、JVM…
+                  搜索文章、技术栈或题号…
                 </span>
               </span>
               <kbd className="wb-kbd">⌘K</kbd>
@@ -253,9 +257,32 @@ export default function Header(_props: HeaderProps) {
               SQL / 数据库
             </Link>
             <Link
+              href="/topics/gesp/"
+              prefetch={false}
+              title="本站历史 GESP / CSP 信奥归档（新文章已迁至 wiki.coderli.com）"
+              className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] wb-nav-link transition-colors whitespace-nowrap ${
+                isGespLegacy
+                  ? 'font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)]'
+                  : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
+              }`}
+              style={isGespLegacy ? { boxShadow: '0 0 0 1px var(--border-hairline)' } : undefined}
+            >
+              <span>GESP/信奥</span>
+              <span
+                className="inline-flex items-center px-1 py-[1px] rounded-[4px] text-[10px] font-bold leading-none"
+                style={{
+                  backgroundColor: 'var(--contest-bg)',
+                  color: 'var(--contest-fg)',
+                  boxShadow: 'inset 0 0 0 1px var(--contest-bd)',
+                }}
+              >
+                旧
+              </span>
+            </Link>
+            <Link
               href="/archives/"
               prefetch={false}
-              className={`hidden md:inline-flex items-center px-2.5 py-1.5 rounded-[6px] wb-nav-link transition-colors ${
+              className={`hidden xl:inline-flex items-center px-2.5 py-1.5 rounded-[6px] wb-nav-link transition-colors ${
                 isArchives
                   ? 'font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)]'
                   : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
@@ -341,11 +368,11 @@ export default function Header(_props: HeaderProps) {
               href="https://wiki.coderli.com/?utm_source=coderli_header"
               target="_blank"
               rel="noopener noreferrer"
+              title="GESP / CSP / NOIP 最新考纲精讲、真题与算法可视化已迁至独立新站"
               className="inline-flex items-center gap-1 ml-0.5 px-2.5 py-1.5 rounded-[7px] text-[12.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-90"
               style={{
-                backgroundColor: 'var(--brand-surface)',
-                color: 'var(--brand)',
-                boxShadow: '0 0 0 1px var(--brand-border)',
+                backgroundColor: 'var(--brand)',
+                color: 'var(--brand-cta-text)',
               }}
             >
               <span>信奥 Wiki</span>
@@ -461,6 +488,22 @@ export default function Header(_props: HeaderProps) {
                   <span>Python 数据</span>
                 </span>
               </Link>
+              <Link href="/topics/gesp/" prefetch={false} className="wb-sb-item" data-active={isGespLegacy}>
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <Archive className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span className="truncate">GESP/信奥</span>
+                  <span
+                    className="inline-flex items-center px-1 py-[1px] rounded-[4px] text-[10px] font-bold leading-none flex-shrink-0"
+                    style={{
+                      backgroundColor: 'var(--contest-bg)',
+                      color: 'var(--contest-fg)',
+                      boxShadow: 'inset 0 0 0 1px var(--contest-bd)',
+                    }}
+                  >
+                    旧
+                  </span>
+                </span>
+              </Link>
               <Link href="/archives/" prefetch={false} className="wb-sb-item" data-active={isArchives}>
                 <span className="flex items-center gap-2">
                   <Archive className="w-3.5 h-3.5" />
@@ -486,8 +529,8 @@ export default function Header(_props: HeaderProps) {
                   style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
                 >
                   <div>
-                    <div className="font-semibold text-[var(--ink-primary)]">OneCoder 信奥 Wiki</div>
-                    <div className="text-[11px] text-[var(--ink-muted)]">GESP/CSP 考纲 · 真题 · 家长备考</div>
+                    <div className="font-semibold text-[var(--ink-primary)]">OneCoder 信奥 Wiki（新站）</div>
+                    <div className="text-[11px] text-[var(--ink-muted)]">GESP/CSP 考纲 · 真题 · 6 大算法工具</div>
                   </div>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[var(--brand)] flex-shrink-0" />
                 </a>

@@ -108,6 +108,10 @@ export default async function PostPage({ params }: PageProps) {
   const problemId = extractProblemId(post.title, post.slug);
   const isOiTrack = post.topic === 'gesp' || post.topic === 'csp' || post.topic === 'algo';
   const wikiDeepUrl = getWikiDeepUrl(post.topic, post.subtopic);
+  const exactWikiTarget =
+    post.canonical && post.canonical.includes('wiki.coderli.com')
+      ? post.canonical
+      : wikiDeepUrl;
 
   const canonicalUrl = `https://www.coderli.com/${post.slug}/`;
   const markdownUrl = `https://www.coderli.com/md/${post.slug}.md`;
@@ -415,32 +419,60 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Gentle Migration Banner on Historical GESP/CSP Posts -> Channel Organic Search to wiki.coderli.com */}
+        {/* Prominent Migration Banner on Historical GESP/CSP Posts -> Channel Organic Search to wiki.coderli.com */}
         {isOiTrack && (
-          <a
-            href={
-              post.canonical && post.canonical.includes('wiki.coderli.com')
-                ? post.canonical
-                : wikiDeepUrl
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 mb-4 rounded-[8px] text-[12.5px] transition-colors"
+          <div
+            className="rounded-[10px] px-4 py-3.5 mb-5 border-l-[4px]"
             style={{
-              backgroundColor: 'var(--brand-surface)',
-              boxShadow: '0 0 0 1px var(--brand-border)',
+              backgroundColor: 'var(--contest-bg)',
+              borderLeftColor: 'var(--contest-fg)',
+              boxShadow: 'inset 0 0 0 1px var(--contest-bd)',
             }}
           >
-            <span className="text-[var(--ink-secondary)] leading-snug">
-              <strong className="text-[var(--brand)] font-semibold">信奥专栏已升级独立站点：</strong>
-              最新 GESP / CSP 考纲精讲、每日题解与家长备考指南均集中更新于{' '}
-              <strong className="text-[var(--ink-primary)] font-mono">wiki.coderli.com</strong>
-            </span>
-            <span className="inline-flex items-center gap-1 font-semibold text-[var(--brand)] whitespace-nowrap flex-shrink-0">
-              <span>前往信奥 Wiki</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </span>
-          </a>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold bg-amber-700 text-white dark:bg-amber-400 dark:text-slate-950"
+                  >
+                    旧站归档 · 已迁移升级
+                  </span>
+                  <strong className="text-[13.5px] font-bold text-[var(--ink-primary)]">
+                    信奥 / GESP 专栏已迁至独立百科新站 OneCoder 信奥 Wiki
+                  </strong>
+                </div>
+                <p className="text-[12.5px] text-[var(--ink-secondary)] leading-relaxed">
+                  本文保留于主站历史归档；最新 GESP 1–8 级考纲精讲、每日洛谷题解、历年真题与 6 大算法可视化工具均集中更新于{' '}
+                  <strong className="font-mono text-[var(--brand)]">wiki.coderli.com</strong>。
+                </p>
+              </div>
+              <div className="flex flex-wrap sm:flex-col items-stretch gap-1.5 shrink-0">
+                <a
+                  href={exactWikiTarget}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-[7px] text-[12.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-90"
+                  style={{
+                    backgroundColor: 'var(--brand)',
+                    color: 'var(--brand-cta-text)',
+                  }}
+                >
+                  <span>去信奥 Wiki 看新版</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://oi.coderli.com/?utm_source=coderli_post_banner"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-[7px] text-[12px] font-semibold whitespace-nowrap bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:text-[var(--brand)] transition-colors"
+                  style={{ boxShadow: '0 0 0 1px var(--border-strong)' }}
+                >
+                  <span>OI-Game 免费刷题</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Horizontal Series Progress Banner (Stitch Editorial Pattern) */}
@@ -716,9 +748,99 @@ export default async function PostPage({ params }: PageProps) {
         className="hidden lg:flex flex-col gap-3.5 px-4 py-5 border-l sticky top-[52px] h-[calc(100vh-52px)] overflow-y-auto"
         style={{ borderColor: 'var(--border-hairline)' }}
       >
-        <div className="max-h-[30vh] overflow-y-auto pr-1 flex-shrink-0">
+        <div className="max-h-[26vh] overflow-y-auto pr-1 flex-shrink-0">
           <TOC toc={post.toc} />
         </div>
+
+        {/* Sticky Right-Rail Migration & Cross-Site Referral Card */}
+        {isOiTrack ? (
+          <div
+            className="rounded-[9px] p-3.5 border-l-[3px] flex-shrink-0 space-y-2"
+            style={{
+              backgroundColor: 'var(--contest-bg)',
+              borderLeftColor: 'var(--contest-fg)',
+              boxShadow: 'inset 0 0 0 1px var(--contest-bd)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <span
+                className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] text-[10.5px] font-bold bg-amber-700 text-white dark:bg-amber-400 dark:text-slate-950"
+              >
+                新站迁移提示
+              </span>
+              <span className="font-mono text-[10.5px] font-semibold text-[var(--contest-fg)]">
+                wiki.coderli.com
+              </span>
+            </div>
+            <p className="text-[12px] text-[var(--ink-secondary)] leading-relaxed">
+              最新 GESP 1–8 级考纲精讲、历年真题与每日题解已整体迁移至独立站 <strong className="text-[var(--ink-primary)]">OneCoder 信奥 Wiki</strong>。
+            </p>
+            <a
+              href={exactWikiTarget}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1 w-full py-1.5 px-3 rounded-[6px] text-[12px] font-semibold transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--brand)',
+                color: 'var(--brand-cta-text)',
+              }}
+            >
+              <span>直达信奥 Wiki 新版</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://wiki.coderli.com/tools/?utm_source=coderli_post_rail"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1 w-full px-2.5 py-1.5 rounded-[6px] text-[11.5px] font-medium bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--brand)] transition-colors"
+              style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+            >
+              <span>6 大免费算法可视化工具</span>
+              <ArrowUpRight className="w-3 h-3 flex-shrink-0" />
+            </a>
+          </div>
+        ) : (
+          <div
+            className="rounded-[9px] p-3 flex-shrink-0 space-y-2"
+            style={{
+              backgroundColor: 'var(--brand-surface)',
+              boxShadow: 'inset 0 0 0 1px var(--brand-border)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[11.5px] font-bold text-[var(--brand)]">
+                寻找 GESP / 信奥内容？
+              </span>
+              <span className="font-mono text-[10px] text-[var(--ink-muted)]">已迁至新站</span>
+            </div>
+            <p className="text-[11.5px] text-[var(--ink-secondary)] leading-snug">
+              GESP 1–8 级考纲、真题与题解已独立迁至信奥 Wiki，本站专注后端工程。
+            </p>
+            <div className="grid grid-cols-2 gap-1.5">
+              <a
+                href="https://wiki.coderli.com/?utm_source=coderli_eng_rail"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-0.5 py-1.5 px-2 rounded-[6px] text-[11.5px] font-semibold transition-opacity hover:opacity-90"
+                style={{
+                  backgroundColor: 'var(--brand)',
+                  color: 'var(--brand-cta-text)',
+                }}
+              >
+                <span>信奥 Wiki</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+              <Link
+                href="/topics/gesp/"
+                prefetch={false}
+                className="flex items-center justify-center py-1.5 px-2 rounded-[6px] text-[11.5px] font-medium bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--brand)] transition-colors"
+                style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+              >
+                历史归档(旧)
+              </Link>
+            </div>
+          </div>
+        )}
 
         {/* Google Ad Slot 4: Desktop sticky right-rail ad positioned above the fold directly below TOC */}
         <GoogleAd
