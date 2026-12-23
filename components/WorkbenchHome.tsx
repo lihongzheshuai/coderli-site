@@ -339,8 +339,47 @@ export default function WorkbenchHome({
           )}
         </div>
 
-        {/* Bottom: Clean Sibling Ecosystem Referral Card (Wiki + Invest + OI-Game) + AdSense */}
+        {/* Bottom: Developer Community Card + Sibling Ecosystem Referral Card + AdSense */}
         <div className="space-y-2.5 flex-shrink-0 pt-1">
+          <div className="wb-card p-3 space-y-2">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[11px] font-bold tracking-[0.03em] text-[var(--ink-muted)]">
+                开发者技术交流社群
+              </span>
+              <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--brand-surface)] text-[var(--brand)]">
+                免费开放
+              </span>
+            </div>
+            <p className="text-[11.5px] text-[var(--ink-muted)] leading-snug">
+              AI 工程、Java / Spring 架构、达梦 SQL 与实战源码交流，每日同步新文章。
+            </p>
+            <div className="flex flex-col gap-1.5">
+              <a
+                href="https://pd.qq.com/s/ctfe3n3i9t"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-2.5 py-1.5 rounded-[7px] text-[12px] font-semibold transition-opacity hover:opacity-90"
+                style={{
+                  backgroundColor: 'var(--brand)',
+                  color: 'var(--brand-cta-text)',
+                }}
+              >
+                <span>QQ 频道 · Java C++开发者乐园</span>
+                <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
+              </a>
+              <a
+                href="https://qm.qq.com/q/qwy4BSW9La"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-2.5 py-1.5 rounded-[7px] text-[12px] font-semibold bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:text-[var(--brand)] transition-colors"
+                style={{ boxShadow: '0 0 0 1px var(--border-strong)' }}
+              >
+                <span>Java / AI QQ 群（982860385）</span>
+                <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
+              </a>
+            </div>
+          </div>
+
           <div className="wb-card p-3 space-y-1.5">
             <div className="text-[11px] font-bold tracking-[0.03em] text-[var(--ink-muted)] mb-1">
               旗下独立站点生态
@@ -372,10 +411,10 @@ export default function WorkbenchHome({
             >
               <div className="min-w-0">
                 <div className="text-[12.5px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand)] transition-colors">
-                  OneCoder 投资洞察
+                  投资数据实验室
                 </div>
                 <div className="text-[11px] text-[var(--ink-muted)] truncate mt-0.5">
-                  基金持仓 · 龙虎榜 · 盘面数据
+                  龙虎榜 · 公募重仓 · 期货与宏观
                 </div>
               </div>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--contest-fg)] flex-shrink-0 mt-0.5" />
@@ -1016,28 +1055,50 @@ export default function WorkbenchHome({
             </div>
           </div>
 
-          <div className="wb-card p-3.5 flex flex-col justify-between gap-2">
-            <div>
+          <div className="wb-card p-3.5 flex items-center gap-3.5">
+            <img
+              src="/images/java_qq_channel_qr.png"
+              alt="Java C++开发者乐园 QQ频道二维码"
+              loading="lazy"
+              className="w-14 h-14 rounded-[6px] flex-shrink-0 object-contain bg-white p-0.5"
+              style={{ boxShadow: '0 0 0 1px var(--border-hairline)' }}
+            />
+            <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                开发者交流与源码仓库
+                开发者交流（QQ 频道 &amp; QQ 群）
               </div>
               <p className="text-[12px] text-[var(--ink-muted)] mt-0.5 leading-snug">
-                Java / Spring / AI 开发者群（982860385）· 全套实战源码开源维护
+                QQ 频道号 <span className="font-mono text-[var(--ink-primary)]">coderlicom</span> · Java / AI QQ 群 <span className="font-mono text-[var(--ink-primary)]">982860385</span>
               </p>
-            </div>
-            <div className="flex items-center gap-3 text-[12px] font-medium">
-              <a
-                href="https://github.com/lihongzheshuai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-[var(--brand)] hover:underline"
-              >
-                <span>GitHub 主页</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <Link href="/archives/" prefetch={false} className="text-[var(--ink-secondary)] hover:text-[var(--brand)]">
-                全站归档（{stats.total.toLocaleString()} 篇）→
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[12px] font-medium">
+                <a
+                  href="https://pd.qq.com/s/ctfe3n3i9t"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[var(--brand)] hover:underline"
+                >
+                  <span>加入 QQ 频道</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://qm.qq.com/q/qwy4BSW9La"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[var(--ink-secondary)] hover:text-[var(--brand)] hover:underline"
+                >
+                  <span>一键加群</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://github.com/lihongzheshuai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[var(--ink-muted)] hover:text-[var(--brand)]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -1047,7 +1108,7 @@ export default function WorkbenchHome({
                 OneCoder 独立子站矩阵
               </div>
               <p className="text-[12px] text-[var(--ink-muted)] mt-0.5 leading-snug">
-                信奥考级、互动刷题与投资观察均已拆分独立垂直站点运行。
+                信奥考级、互动刷题与公开市场数据均已拆分独立垂直站点运行。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-medium">
@@ -1066,7 +1127,7 @@ export default function WorkbenchHome({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-0.5 text-[var(--contest-fg)] hover:underline"
               >
-                <span>投资洞察</span>
+                <span>投资数据实验室</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
