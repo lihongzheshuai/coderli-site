@@ -61,6 +61,29 @@ async function submitBatch(urlList) {
   }
 }
 
+async function submitBaidu(urlList) {
+  try {
+    const envPath = '/home/ubuntu/.baidu_zz_env';
+    let token = process.env.BAIDU_ZZ_TOKEN || '';
+    if (!token && fs.existsSync(envPath)) {
+      const m = fs.readFileSync(envPath, 'utf8').match(/^BAIDU_ZZ_TOKEN=(.+)$/m);
+      if (m) token = m[1].trim().replace(/^["']|["']$/g, '');
+    }
+    if (!token) return;
+    const clean = urlList.filter(u => u.startsWith(`https://${HOST}/`)).slice(0, 20);
+    if (!clean.length) return;
+    const res = await fetch(`http://data.zz.baidu.com/urls?site=https://${HOST}&token=${token}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: clean.join('\n'),
+    });
+    const text = await res.text();
+    console.log(`[Baidu] Submitted ${clean.length} URLs -> HTTP ${res.status} (${text.slice(0, 120)})`);
+  } catch (err) {
+    console.error('[Baidu] Notice (non-fatal):', err?.message || err);
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   let urls = [];
@@ -102,6 +125,7 @@ async function main() {
     const ok = await submitBatch(urls.slice(i, i + 500));
     if (!ok) allOk = false;
   }
+  await submitBaidu(urls);
   process.exit(allOk ? 0 : 1);
 }
 
