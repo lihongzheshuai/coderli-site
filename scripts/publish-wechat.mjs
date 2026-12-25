@@ -37,8 +37,8 @@ const mathDoc = mathjax.document('', { InputJax: tex, OutputJax: svgJax });
 
 function convertExToPx(svgStr) {
   return svgStr
-    .replace(/(width|height)=["']([0-9\.]+)ex["']/g, (_, prop, val) => `${prop}="${(parseFloat(val) * 8.5).toFixed(1)}px"`)
-    .replace(/vertical-align:\s*(-?[0-9\.]+)ex/g, (_, val) => `vertical-align: ${(parseFloat(val) * 8.5).toFixed(1)}px`);
+    .replace(/(width|height)=["']([0-9\.]+)ex["']/g, (_, prop, val) => `${prop}="${(parseFloat(val) * 9.2).toFixed(1)}px"`)
+    .replace(/vertical-align:\s*(-?[0-9\.]+)ex/g, (_, val) => `vertical-align: ${(parseFloat(val) * 9.2).toFixed(1)}px`);
 }
 
 function renderLatexToSvg(rawLatex, display = false) {
@@ -808,13 +808,13 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
     'hljs-type': 'color: #b392f0; font-weight: bold;',
     'hljs-number': 'color: #79b8ff;',
     'hljs-string': 'color: #9ecbff;',
-    'hljs-comment': 'color: #6a737d; font-style: italic;',
+    'hljs-comment': 'color: #8b949e; font-style: italic;',
     'hljs-title': 'color: #b392f0; font-weight: bold;',
     'hljs-meta': 'color: #f97583; font-weight: bold;',
     'hljs-meta-keyword': 'color: #f97583; font-weight: bold;',
     'hljs-meta-string': 'color: #9ecbff;',
-    'hljs-params': 'color: #e1e4e8;',
-    'hljs-function': 'color: #e1e4e8;',
+    'hljs-params': 'color: #e6edf3;',
+    'hljs-function': 'color: #e6edf3;',
     'hljs-variable': 'color: #79b8ff;',
     'hljs-literal': 'color: #79b8ff;',
   };
@@ -832,7 +832,7 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
     const lines = cleanCode.split('\n');
 
     // Special handling for Sample Data (text / plaintext / sample / input / output)
-    // Clean, GitHub-style light gray background box (#f6f8fa), strictly left-aligned
+    // Translucent neutral tint adapts natively to BOTH Light Mode and WeChat Dark Mode
     if (['text', 'plaintext', 'output', 'input', 'sample'].includes(lang)) {
       const cleanLines = lines.map((l) => {
         if (!l || l.trim() === '') return '&nbsp;';
@@ -841,12 +841,12 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
 
       // IMPORTANT: Never put single quotes (e.g. 'Courier New') inside style="..." —
       // WeChat's server-side sanitizer wipes the entire style attribute to style="" whenever single quotes appear!
-      const sampleBox = `<section style="margin: 8px 0 14px 0; padding: 8px 12px; background-color: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; text-align: left; font-family: Consolas, Monaco, Menlo, monospace; font-size: 13px; line-height: 1.55; color: #24292e;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, Menlo, monospace; font-size: 13px; line-height: 1.55; color: #24292e; text-align: left; word-break: break-all;">${cleanLines}</p></section>`;
+      const sampleBox = `<section style="margin: 10px 0 18px 0; padding: 12px 14px; background-color: rgba(128, 128, 128, 0.09); border: 1px solid rgba(128, 128, 128, 0.24); border-radius: 6px; text-align: left; font-family: Consolas, Monaco, Menlo, monospace; font-size: 14px; line-height: 1.65; color: #262626;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, Menlo, monospace; font-size: 14px; line-height: 1.65; color: #262626; text-align: left; word-break: break-all;">${cleanLines}</p></section>`;
       html = html.replace(fullMatch, () => sampleBox);
       continue;
     }
 
-    const defaultCodeStyle = 'color: #e1e4e8;';
+    const defaultCodeStyle = 'color: #e6edf3;';
     const highlightedLines = lines.map((line) => {
       if (!line || line.trim() === '') {
         return `<span style="${defaultCodeStyle}">&nbsp;</span>`;
@@ -910,14 +910,14 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
       }
 
       return mergedTokens
-        .map((tok) => `<span style="${tok.style} font-size: 12.5px; font-family: Consolas, Monaco, Menlo, monospace;">${tok.text.replace(/ /g, '&nbsp;')}</span>`)
+        .map((tok) => `<span style="${tok.style} font-size: 13.5px; font-family: Consolas, Monaco, Menlo, monospace;">${tok.text.replace(/ /g, '&nbsp;')}</span>`)
         .join('');
     });
 
     const codeBody = highlightedLines.join('<br/>');
 
     // IMPORTANT: Never use single quotes inside style="..." (WeChat strips the whole style attribute to style="").
-    const macCodeCard = `<section style="margin: 14px 0 18px 0; border-radius: 6px; overflow: hidden; background-color: #24292e; border: 1px solid #1b1f23; box-shadow: 0 2px 6px rgba(0,0,0,0.12);"><section style="padding: 8px 14px; background-color: #1f2428; border-bottom: 1px solid #2f363d; text-align: left; line-height: 1.2;"><p style="margin: 0; padding: 0; line-height: 1.2; text-align: left;"><span style="color: #ff5f56; font-size: 12px; margin-right: 6px;">●</span><span style="color: #ffbd2e; font-size: 12px; margin-right: 6px;">●</span><span style="color: #27c93f; font-size: 12px; margin-right: 10px;">●</span><span style="color: #8b949e; font-size: 11px; font-family: Consolas, Monaco, Menlo, monospace; text-transform: uppercase; font-weight: 600;">${lang}</span></p></section><section style="margin: 0; padding: 12px 14px; overflow-x: auto; background-color: #24292e; text-align: left; font-family: Consolas, Monaco, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: #e1e4e8;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: #e1e4e8; text-align: left; word-break: break-all;">${codeBody}</p></section></section>`;
+    const macCodeCard = `<section style="margin: 16px 0 22px 0; border-radius: 8px; overflow: hidden; background-color: #1e242b; border: 1px solid rgba(128, 128, 128, 0.28);"><section style="padding: 9px 14px; background-color: #171c22; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left; line-height: 1.2;"><p style="margin: 0; padding: 0; line-height: 1.2; text-align: left;"><span style="color: #ff5f56; font-size: 12px; margin-right: 6px;">●</span><span style="color: #ffbd2e; font-size: 12px; margin-right: 6px;">●</span><span style="color: #27c93f; font-size: 12px; margin-right: 10px;">●</span><span style="color: #8b949e; font-size: 11.5px; font-family: Consolas, Monaco, Menlo, monospace; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">${lang}</span></p></section><section style="margin: 0; padding: 14px 16px; overflow-x: auto; background-color: #1e242b; text-align: left; font-family: Consolas, Monaco, Menlo, monospace; font-size: 13.5px; line-height: 1.65; color: #e6edf3;"><p style="margin: 0; padding: 0; font-family: Consolas, Monaco, Menlo, monospace; font-size: 13.5px; line-height: 1.65; color: #e6edf3; text-align: left; word-break: break-all;">${codeBody}</p></section></section>`;
 
     html = html.replace(fullMatch, () => macCodeCard);
   }
@@ -958,15 +958,32 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
     html = html.replace(fullImg, () => fallbackTag);
   }
 
-  // 6. Typography Styling optimized for Mobile WeChat
-  html = html.replace(/<h2>(.*?)<\/h2>/g, '<h2 style="font-size: 16.5px; font-weight: bold; color: #0d9488; border-left: 4px solid #0d9488; padding-left: 9px; margin: 26px 0 12px 0; line-height: 1.4; letter-spacing: 0.3px;">$1</h2>');
-  html = html.replace(/<h3>(.*?)<\/h3>/g, '<h3 style="font-size: 15px; font-weight: bold; color: #1e293b; margin: 20px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #f1f5f9;">🔹 $1</h3>');
-  html = html.replace(/<h4>(.*?)<\/h4>/g, '<h4 style="font-size: 14px; font-weight: 600; color: #334155; margin: 14px 0 6px 0;">$1</h4>');
-  html = html.replace(/<h5>(.*?)<\/h5>/g, '<p style="font-size: 14px; font-weight: bold; color: #334155; margin: 14px 0 4px 0; text-align: left;">$1</p>');
+  // 6. Clean Editorial Typography optimized for Mobile WeChat (Dual Light & Dark Mode Native)
+  // - Larger, breathable 16.5px body type (left-aligned, no justify rivers)
+  // - Translucent RGBA tints & hairline borders so WeChat Dark Mode blends natively without glaring white slabs
+  // - Zero decorative clutter (no opening headerCard, no emoji prefixes on headings)
+  html = html.replace(/<h2>(.*?)<\/h2>/g, '<h2 style="font-size: 19px; font-weight: 700; color: #0d9488; border-left: 3.5px solid #0d9488; padding-left: 11px; margin: 32px 0 14px 0; line-height: 1.4; letter-spacing: 0.4px;">$1</h2>');
+  html = html.replace(/<h3>(.*?)<\/h3>/g, '<h3 style="font-size: 17px; font-weight: 700; color: #1a1a1a; margin: 24px 0 10px 0; padding-bottom: 6px; border-bottom: 1px solid rgba(128, 128, 128, 0.22); line-height: 1.45; letter-spacing: 0.3px;">$1</h3>');
+  html = html.replace(/<h4>(.*?)<\/h4>/g, '<h4 style="font-size: 16px; font-weight: 700; color: #262626; margin: 18px 0 8px 0; line-height: 1.45;">$1</h4>');
+  html = html.replace(/<h5>(.*?)<\/h5>/g, '<p style="font-size: 15.5px; font-weight: 700; color: #262626; margin: 14px 0 6px 0; text-align: left; line-height: 1.5;">$1</p>');
 
-  html = html.replace(/<p>(.*?)<\/p>/g, '<p style="font-size: 15px; line-height: 1.8; color: #334155; margin: 12px 0; letter-spacing: 0.5px; text-align: justify; word-break: break-word;">$1</p>');
-  // Use <section> instead of <blockquote> to avoid WeChat Web Editor's 300-character blockquote limit
-  html = html.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, '<section style="border-left: 3.5px solid #0d9488; background-color: #f0fdfa; padding: 10px 14px; margin: 14px 0; color: #0f766e; font-size: 14px; border-radius: 0 4px 4px 0; line-height: 1.7;">$1</section>');
+  html = html.replace(/<hr\s*\/?>/gi, '<section style="border-top: 1px solid rgba(128, 128, 128, 0.22); margin: 26px 0; height: 1px; line-height: 1px;">&nbsp;</section>');
+
+  // Use <section> instead of <blockquote> to avoid WeChat Web Editor's 300-character blockquote limit,
+  // with translucent teal wash that renders gracefully in both Light Mode and Dark Mode.
+  html = html.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, (_, inner) => {
+    const styledInner = inner.replace(/<p>([\s\S]*?)<\/p>/g, '<p style="font-size: 15.5px; line-height: 1.8; color: #2c2c2c; margin: 6px 0; letter-spacing: 0.4px; text-align: left; word-break: break-word;">$1</p>');
+    return `<section style="border-left: 3.5px solid #0d9488; background-color: rgba(13, 148, 136, 0.08); padding: 12px 16px; margin: 18px 0; color: #2c2c2c; font-size: 15.5px; border-radius: 0 6px 6px 0; line-height: 1.8;">${styledInner}</section>`;
+  });
+
+  html = html.replace(/<p>([\s\S]*?)<\/p>/g, '<p style="font-size: 16.5px; line-height: 1.85; color: #262626; margin: 16px 0; letter-spacing: 0.5px; text-align: left; word-break: break-word;">$1</p>');
+  // CommonMark CJK punctuation fix: remark-parse leaves **...）**字 unparsed when closing ** touches CJK punctuation + CJK char.
+  // Safely convert stray **...** inside text nodes (never touching tags, <svg>, or <code>).
+  html = html.replace(/(<(?:svg|code)\b[\s\S]*?<\/(?:svg|code)>|<[^>]+>)|(\*\*([^*\n<]{1,80}?)\*\*)/gi, (full, tagOrBlock, boldMatch, inner) => {
+    if (tagOrBlock) return tagOrBlock;
+    return `<strong style="font-weight: 700; color: #1a1a1a;">${inner}</strong>`;
+  });
+  html = html.replace(/<strong>([\s\S]*?)<\/strong>/g, '<strong style="font-weight: 700; color: #1a1a1a;">$1</strong>');
 
   // 6b. WeChat external-link policy: WeChat articles do NOT allow clicking external non-WeChat <a> links
   // in body text (actionable external URLs live in "阅读原文" / content_source_url),
@@ -976,39 +993,30 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
       return `<a href="${href}" style="color: #0d9488; font-weight: 600; text-decoration: underline;">${text}</a>`;
     }
     const cleanText = text.replace(/^(?:点击直达|点击查看|点击进入|点击访问)\s*/u, '');
-    return `<strong style="color: #0f766e;">${cleanText}</strong>`;
+    return `<strong style="color: #0d9488; font-weight: 700;">${cleanText}</strong>`;
   });
   html = html.replace(/[（(]\s*(?:<code[^>]*>)?https?:\/\/[^\s<）)]+(?:<\/code>)?\s*[）)]/gi, '');
   // Clean web-only "在网站阅读的同学也可直接点击..." parentheticals from WeChat output
   html = html.replace(/[（(]在网站阅读的同学也可直接点击[^）)]*[）)]/gi, '');
 
-  // 7. CRITICAL FIX: Eliminate phantom bullets in lists
-  html = html.replace(/<ul([^>]*)>[\s\r\n]*/gi, '<ul$1 style="padding-left: 20px; margin: 10px 0; font-size: 14.5px; color: #334155; line-height: 1.75;">');
+  // 7. CRITICAL FIX: Eliminate phantom bullets in lists (larger 16px legible list scale)
+  html = html.replace(/<ul([^>]*)>[\s\r\n]*/gi, '<ul$1 style="padding-left: 22px; margin: 14px 0; font-size: 16px; color: #262626; line-height: 1.85; letter-spacing: 0.4px;">');
   html = html.replace(/[\s\r\n]*<\/ul>/gi, '</ul>');
-  html = html.replace(/<ol([^>]*)>[\s\r\n]*/gi, '<ol$1 style="padding-left: 20px; margin: 10px 0; font-size: 14.5px; color: #334155; line-height: 1.75;">');
+  html = html.replace(/<ol([^>]*)>[\s\r\n]*/gi, '<ol$1 style="padding-left: 22px; margin: 14px 0; font-size: 16px; color: #262626; line-height: 1.85; letter-spacing: 0.4px;">');
   html = html.replace(/[\s\r\n]*<\/ol>/gi, '</ol>');
   html = html.replace(/<\/li>[\s\r\n]*<li\b/gi, '</li><li');
-  html = html.replace(/<li(\b[^>]*)>[\s\r\n]*/gi, '<li$1 style="margin: 4px 0;">');
+  html = html.replace(/<li(\b[^>]*)>[\s\r\n]*/gi, '<li$1 style="margin: 8px 0;">');
   html = html.replace(/[\s\r\n]*<\/li>/gi, '</li>');
 
-  // Tables
-  html = html.replace(/<table>([\s\S]*?)<\/table>/g, '<section style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid #e2e8f0; border-radius: 6px;"><table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; background-color: #ffffff;">$1</table></section>');
-  html = html.replace(/<th>(.*?)<\/th>/g, '<th style="padding: 8px 10px; background-color: #f8fafc; font-weight: 600; color: #1e293b; border-bottom: 1px solid #e2e8f0;">$1</th>');
-  html = html.replace(/<td>(.*?)<\/td>/g, '<td style="padding: 7px 10px; border-bottom: 1px solid #f1f5f9; color: #475569;">$1</td>');
+  // Tables (transparent background + translucent header & hairlines for Light/Dark native parity)
+  html = html.replace(/<table>([\s\S]*?)<\/table>/g, '<section style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0; border: 1px solid rgba(128, 128, 128, 0.24); border-radius: 8px;"><table style="width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.65; text-align: left; background-color: transparent;">$1</table></section>');
+  html = html.replace(/<th>(.*?)<\/th>/g, '<th style="padding: 10px 12px; background-color: rgba(128, 128, 128, 0.10); font-weight: 700; color: #1a1a1a; border-bottom: 1px solid rgba(128, 128, 128, 0.24);">$1</th>');
+  html = html.replace(/<td>(.*?)<\/td>/g, '<td style="padding: 9px 12px; border-bottom: 1px solid rgba(128, 128, 128, 0.14); color: #262626;">$1</td>');
 
-  // Inline code snippets
-  html = html.replace(/<code>([^<]+)<\/code>/g, '<code style="background-color: #f1f5f9; color: #0f766e; padding: 2px 5px; border-radius: 3px; font-family: Consolas, Monaco, monospace; font-size: 13px; margin: 0 2px;">$1</code>');
+  // Inline code snippets (translucent teal tint adapts cleanly to Light & Dark)
+  html = html.replace(/<code>([^<]+)<\/code>/g, '<code style="background-color: rgba(13, 148, 136, 0.11); color: #0d9488; padding: 2px 6px; border-radius: 4px; font-family: Consolas, Monaco, Menlo, monospace; font-size: 14.5px; margin: 0 2px;">$1</code>');
 
-  // 8. Minimal, High-Value Header Card
-  const headerCard = `
-    <section style="margin-bottom: 22px; padding: 14px 18px; background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%); border-radius: 6px; border: 1px solid #ccfbf1;">
-      <p style="font-size: 12px; color: #0d9488; font-weight: 600; letter-spacing: 0.5px; margin: 0 0 4px 0; line-height: 1.4;">💡 GESP 考级与信奥算法精选</p>
-      <p style="font-size: 18px; font-weight: bold; color: #0f172a; line-height: 1.4; margin: 0 0 8px 0;">${metadata.title || ''}</p>
-      <p style="font-size: 12px; color: #64748b; margin: 0; line-height: 1.4;"><span>✍️ 作者：${metadata.author || 'OneCoder'}</span><span style="margin: 0 6px;">•</span><span>🏷️ 分类：${(metadata.categories || []).join(' / ')}</span></p>
-    </section>
-  `;
-
-  // 9. Clean Multi-Link Direct QR Cards + Footer Call-to-Action (solves the single-"阅读原文" bottleneck!)
+  // 8. Clean Multi-Link Direct QR Cards + Footer Call-to-Action (no redundant opening header card)
   const promoSpecs = collectPromoQrSpecs(rawContent, metadata);
   const renderedQrCards = await renderAndUploadPromoQrCards(token, promoSpecs, { dryRun: Boolean(metadata.dryRun) });
 
@@ -1024,29 +1032,28 @@ async function formatMarkdownForWechat(rawContent, token, metadata = {}) {
       const safeUrl = (card.imgUrl || '').replace(/^http:\/\//i, 'https://');
       return `<p style="margin: 10px 0; text-align: center;"><img class="rich_pages wxw-img" data-type="png" src="${safeUrl}" alt="${card.title}" data-w="900" data-ratio="0.244444" style="width: 100%; max-width: 100%; height: auto; border-radius: 8px; display: block;" /></p>`;
     }).join('');
-    qrCardsHtml = `<section style="margin-bottom: 18px; padding: 14px 14px 10px 14px; background-color: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: left;">` +
-      `<p style="font-size: 14.5px; font-weight: bold; color: #1e293b; margin: 0 0 4px 0; line-height: 1.45;">📌 本文配套直达通道（长按识别对应二维码）</p>` +
-      `<p style="font-size: 12.5px; color: #64748b; margin: 0 0 10px 0; line-height: 1.55;">微信正文不支持直接点击外链，每张卡片已生成独立直达二维码，<strong>长按对应卡片</strong>即可直达；左下角<strong>「阅读原文」</strong>同步绑定${sourceTitle}。</p>` +
+    qrCardsHtml = `<section style="margin-bottom: 20px; padding: 16px 16px 12px 16px; background-color: rgba(128, 128, 128, 0.06); border-radius: 10px; border: 1px solid rgba(128, 128, 128, 0.20); text-align: left;">` +
+      `<p style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 6px 0; line-height: 1.45;">本文配套直达通道（长按识别二维码）</p>` +
+      `<p style="font-size: 14px; color: #666666; margin: 0 0 12px 0; line-height: 1.65;">微信正文不支持直接点击外链，每张卡片已配独立二维码，长按即可直达；左下角<strong style="color: #0d9488; font-weight: 700;">「阅读原文」</strong>同步绑定${sourceTitle}。</p>` +
       `${cardsMarkup}` +
       `</section>`;
   } else {
     qrCardsHtml = hasCustomSource
-      ? `<section style="margin-bottom: 18px; padding: 15px 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #3b5b8c; text-align: left;">
-          <p style="font-size: 14.5px; font-weight: bold; color: #1e293b; margin: 0 0 6px 0; line-height: 1.5;">🎯 温馨提示：如何进入${sourceTitle}？</p>
-          <p style="font-size: 13.5px; color: #475569; margin: 0 0 6px 0; line-height: 1.65;">请滑至本文最底部，点击左下角蓝字<strong>「阅读原文」</strong>即可 1 秒免登录直达。</p>
+      ? `<section style="margin-bottom: 20px; padding: 16px 18px; background-color: rgba(13, 148, 136, 0.08); border-radius: 8px; border-left: 3.5px solid #0d9488; text-align: left;">
+          <p style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 6px 0; line-height: 1.5;">如何进入${sourceTitle}？</p>
+          <p style="font-size: 15px; color: #475569; margin: 0; line-height: 1.7;">请滑至本文最底部，点击左下角蓝字<strong style="color: #0d9488; font-weight: 700;">「阅读原文」</strong>即可 1 秒免登录直达。</p>
         </section>`
-      : `<section style="margin-bottom: 18px; padding: 14px 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 4px solid #2b6e68; text-align: left;">
-          <p style="font-size: 14px; font-weight: bold; color: #1e293b; margin: 0 0 6px 0; line-height: 1.5;">📚 温馨提示：查看完整网页版与往期系统真题</p>
-          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.65;">请滑至文末点击左下角蓝字<strong>「阅读原文」</strong>，支持电脑端全局搜索与一键复制代码。</p>
+      : `<section style="margin-bottom: 20px; padding: 16px 18px; background-color: rgba(13, 148, 136, 0.08); border-radius: 8px; border-left: 3.5px solid #0d9488; text-align: left;">
+          <p style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 6px 0; line-height: 1.5;">查看完整网页版与往期系统真题</p>
+          <p style="font-size: 15px; color: #475569; margin: 0; line-height: 1.7;">请滑至文末点击左下角蓝字<strong style="color: #0d9488; font-weight: 700;">「阅读原文」</strong>，支持电脑端全局搜索与一键复制代码。</p>
         </section>`;
   }
 
   const safeQrUrl = metadata.qrcodeUrl ? metadata.qrcodeUrl.replace(/^http:\/\//i, 'https://') : '';
-  const footerCard = `<section style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center;">${qrCardsHtml}${safeQrUrl ? `<p style="margin: 14px 0 4px 0;"><img class="rich_pages wxw-img" data-type="jpeg" src="${safeQrUrl}" data-w="258" data-ratio="1.000000" style="width: 130px; height: 130px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);" /><br/><span style="font-size: 12px; color: #64748b;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</span></p>` : ''}</section>`;
+  const footerCard = `<section style="margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(128, 128, 128, 0.22); text-align: center;">${qrCardsHtml}${safeQrUrl ? `<p style="margin: 18px 0 6px 0; text-align: center;"><img class="rich_pages wxw-img" data-type="jpeg" src="${safeQrUrl}" data-w="258" data-ratio="1.000000" style="width: 136px; height: 136px; padding: 6px; background-color: #ffffff; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.20); display: inline-block;" /></p><p style="margin: 6px 0 0 0; font-size: 13.5px; color: #666666; line-height: 1.6; text-align: center;">长按关注「亲子编程 GESP」公众号 · 每日 GESP / CSP 备考干货</p>` : ''}</section>`;
 
   return `
-    <section style="font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 15px; color: #334155; line-height: 1.8; max-width: 100%; margin: 0 auto; padding: 0 4px; box-sizing: border-box; word-break: break-word;">
-      ${headerCard}
+    <section style="font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 16.5px; color: #262626; line-height: 1.85; letter-spacing: 0.5px; max-width: 100%; margin: 0 auto; padding: 0 6px; box-sizing: border-box; word-break: break-word;">
       ${html}
       ${footerCard}
     </section>
