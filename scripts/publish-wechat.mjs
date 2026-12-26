@@ -1071,8 +1071,13 @@ function normalizePromoUrl(rawUrl) {
     const u = new URL(String(rawUrl || '').trim());
     if (!['http:', 'https:'].includes(u.protocol)) return '';
     u.hash = '';
+    const host = u.host.toLowerCase();
+    // Preserve exact path for QQ short links (trailing slash causes HTTP 404 on qm.qq.com / pd.qq.com!)
+    if (host === 'qm.qq.com' || host === 'pd.qq.com') {
+      return `${u.protocol}//${host}${u.pathname}${u.search}`;
+    }
     const pathname = u.pathname === '/' ? '/' : u.pathname.replace(/\/+$/, '/');
-    return `${u.protocol}//${u.host.toLowerCase()}${pathname}${u.search}`;
+    return `${u.protocol}//${host}${pathname}${u.search}`;
   } catch {
     return '';
   }
@@ -1160,6 +1165,17 @@ function classifyPromoLink(url, hintLabel = '', metadata = {}) {
     };
   }
 
+  if (host === 'qm.qq.com') {
+    return {
+      url,
+      tag: '免费交流群',
+      title: cleanLabel && cleanLabel.length <= 20 ? cleanLabel : 'GESP / CSP 信奥交流 QQ 群',
+      desc: '群号 688906745 · 真题答疑、考情互助与每日速递',
+      accent: 'muted_teal',
+      bucket: 'qq_group',
+    };
+  }
+
   if (host === 'invest.coderli.com') {
     return {
       url,
@@ -1229,8 +1245,16 @@ function collectPromoQrSpecs(markdownContent, metadata = {}) {
     addSpec({ url: metadata.sourceUrl, title: metadata.sourceLabel || '' });
   }
 
-  // 2b. Prioritize this article's own full web permalink over random other blog links in prose
-  if (metadata.blogPermalink && !seenBucket.has('blog')) {
+  // 2b. Prioritize this article's own full web permalink ONLY for non-OI blog posts (never leak www into OI/GESP drafts)
+  const preTopicText = [
+    metadata.title || '',
+    metadata.slug || '',
+    ...(Array.isArray(metadata.tags) ? metadata.tags : []),
+    ...(Array.isArray(metadata.categories) ? metadata.categories : []),
+  ].join(' ');
+  const isOiHint = /GESP|CSP|NOIP|信奥|算法|C\+\+|编程|oi\.coderli|wiki\.coderli/i.test(preTopicText)
+    || seenBucket.has('oi') || seenBucket.has('oi_assess') || seenBucket.has('wiki') || seenBucket.has('wiki_tools');
+  if (!isOiHint && metadata.blogPermalink && !seenBucket.has('blog')) {
     addSpec({ url: metadata.blogPermalink });
   }
 
@@ -1247,13 +1271,7 @@ function collectPromoQrSpecs(markdownContent, metadata = {}) {
   }
 
   // 4. Smart ecosystem completion for GESP / CSP / NOIP / OI articles
-  const topicText = [
-    metadata.title || '',
-    metadata.slug || '',
-    ...(Array.isArray(metadata.tags) ? metadata.tags : []),
-    ...(Array.isArray(metadata.categories) ? metadata.categories : []),
-  ].join(' ');
-  const isOiArticle = /GESP|CSP|NOIP|信奥|算法|C\+\+|编程|oi\.coderli|wiki\.coderli/i.test(topicText) || seenBucket.has('oi') || seenBucket.has('oi_assess') || seenBucket.has('wiki') || seenBucket.has('wiki_tools');
+  const isOiArticle = isOiHint || seenBucket.has('oi') || seenBucket.has('oi_assess') || seenBucket.has('wiki') || seenBucket.has('wiki_tools');
 
   if (isOiArticle) {
     // Ensure OI-Game practice entry exists
@@ -1263,13 +1281,18 @@ function collectPromoQrSpecs(markdownContent, metadata = {}) {
     // Ensure Wiki interactive tools / knowledge base entry exists
     if (!seenBucket.has('wiki_tools') && !seenBucket.has('wiki')) {
       addSpec({ url: 'https://wiki.coderli.com/tools/' });
-    } else if (seenBucket.has('wiki') && !seenBucket.has('wiki_tools') && cards.length < 3) {
-      addSpec({ url: 'https://wiki.coderli.com/tools/' });
     }
-    // Ensure this article's full web permalink exists (for desktop code copy & search)
-    if (!seenBucket.has('blog') && metadata.blogPermalink) {
-      addSpec({ url: metadata.blogPermalink });
+    // Always include direct GESP QQ Group QR card (no verbose group-number prose needed in body!)
+    if (!seenBucket.has('qq_group')) {
+      addSpec({ url: 'https://qm.qq.com/q/kJZQQiRMSk' });
     }
+  }
+
+  // Ensure qq_group card is preserved inside the 4-card cap for OI articles
+  if (isOiArticle && cards.length > 4) {
+    const qqCard = cards.find((c) => c.bucket === 'qq_group');
+    const rest = cards.filter((c) => c.bucket !== 'qq_group').slice(0, qqCard ? 3 : 4);
+    return qqCard ? [...rest, qqCard] : rest;
   }
 
   return cards.slice(0, 4);
